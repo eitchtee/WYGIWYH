@@ -36,25 +36,24 @@
               <td class="text-end tabular-nums {% if row.off %}text-warning{% endif %}">{{ row.share|floatformat:1 }}%</td>
               <td class="text-end tabular-nums text-base-content/70">{{ row.target|floatformat:"-2" }}%</td>
               <td class="text-end tabular-nums whitespace-nowrap">
-                {% if row.move > 0 %}
-                  <span class="text-success">{% translate 'Buy' %}</span> <c-amount.display :amount="row.size" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
-                {% elif row.move < 0 %}
-                  <span class="text-error">{% translate 'Sell' %}</span> <c-amount.display :amount="row.size" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
-                {% else %}
-                  <span class="text-base-content/50">-</span>
-                {% endif %}
+                {% include "investments/fragments/_rebalance_move.html" with item=row %}
               </td>
             </tr>
+              {% for asset in row.assets %}
+                <tr class="text-sm text-base-content/70">
+                  <td class="ps-8">{{ asset.account.name }}</td>
+                  <td class="text-end tabular-nums whitespace-nowrap"><c-amount.display :amount="asset.value" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display></td>
+                  <td class="text-end tabular-nums">{{ asset.share|floatformat:1 }}%</td>
+                  <td class="text-end tabular-nums">{% if asset.target is not None %}{{ asset.target|floatformat:"-2" }}%{% else %}<span class="text-base-content/50">-</span>{% endif %}</td>
+                  <td class="text-end tabular-nums whitespace-nowrap">
+                    {% include "investments/fragments/_rebalance_move.html" with item=asset %}
+                  </td>
+                </tr>
+              {% endfor %}
           {% endfor %}
           </tbody>
         </table>
       </div>
-      {% if plan.left_out %}
-        <div class="text-xs text-base-content/60 px-5 pb-4">
-          {% translate 'Left out: investments without an asset class or a target' %} ·
-          <c-amount.display :amount="plan.left_out" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
-        </div>
-      {% endif %}
     </div>
     {% endwith %}
   {% endfor %}
