@@ -20,6 +20,7 @@ from apps.transactions.utils.calculations import (
     calculate_percentage_distribution,
     calculate_account_totals,
 )
+from apps.transactions.utils.changed_rows import LIST_PREFETCH, changed_rows
 from apps.transactions.utils.default_ordering import default_order
 
 
@@ -83,23 +84,7 @@ def transactions_list(request, month: int, year: int):
     transactions_filtered = f.qs.filter(
         reference_date__year=year,
         reference_date__month=month,
-    ).collapse_transfers().prefetch_related(
-        "account",
-        "account__group",
-        "category",
-        "tags",
-        "account__exchange_currency",
-        "account__currency",
-        "installment_plan",
-        "entities",
-        "dca_expense_entries",
-        "sub_transactions",
-        "dca_income_entries",
-        "linked_transaction__account__currency",
-        "linked_transaction__account__group",
-        "linked_transaction__category",
-        "linked_transaction__tags",
-    )
+    ).collapse_transfers()
 
     # Late transactions: date < today and is_paid = False (only shown for default ordering)
     late_transactions = None
@@ -115,6 +100,13 @@ def transactions_list(request, month: int, year: int):
         )
 
     transactions_filtered = default_order(transactions_filtered, order=order)
+
+    if "only" in request.GET:
+        return changed_rows(request, transactions_filtered, late=late_transactions)
+
+    if late_transactions is not None:
+        late_transactions = late_transactions.prefetch_related(*LIST_PREFETCH)
+    transactions_filtered = transactions_filtered.prefetch_related(*LIST_PREFETCH)
 
     return render(
         request,

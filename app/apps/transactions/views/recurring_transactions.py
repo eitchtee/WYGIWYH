@@ -12,6 +12,7 @@ from apps.common.decorators.htmx import only_htmx
 from apps.transactions.forms import RecurringTransactionForm
 from apps.transactions.models import RecurringTransaction
 from apps.transactions.tasks import generate_recurring_transactions
+from apps.transactions.utils.changed_rows import changed_rows
 
 
 @login_required
@@ -93,6 +94,9 @@ def recurring_transaction_transactions(request, recurring_transaction_id):
     transactions = recurring_transaction.transactions.collapse_transfers().prefetch_related("sub_transactions").order_by(
         "reference_date", "id"
     )
+
+    if "only" in request.GET:
+        return changed_rows(request, transactions, grouped=False)
 
     return render(
         request,

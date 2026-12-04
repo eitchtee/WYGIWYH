@@ -19,6 +19,7 @@ from apps.transactions.utils.calculations import (
     calculate_currency_totals,
     calculate_percentage_distribution,
 )
+from apps.transactions.utils.changed_rows import LIST_PREFETCH, changed_rows
 from apps.transactions.utils.default_ordering import default_order
 from apps.transactions.utils.select_search import (
     search_transactions,
@@ -40,6 +41,21 @@ from django.views.decorators.http import require_http_methods
 
 def _get_accessible_transaction_or_404(transaction_id):
     return get_object_or_404(Transaction.objects, id=transaction_id)
+
+
+def _transactions_changed(*transactions, hide_offcanvas=True):
+    """HX-Trigger for saved transactions. Lists with transaction_mover move just
+    these rows instead of re-rendering, other pages fall back to a full "updated".
+    See templates/includes/scripts/hyperscript/transactions.html"""
+    ids = set()
+    for transaction in transactions:
+        ids.add(str(transaction.pk))
+        if transaction.linked_transaction_id:
+            ids.add(str(transaction.linked_transaction_id))
+    trigger = {"transactions_changed": {"ids": sorted(ids)}, "toasts": None}
+    if hide_offcanvas:
+        trigger["hide_offcanvas"] = None
+    return json.dumps(trigger)
 
 
 def _get_accessible_attachment_or_404(attachment_id):
@@ -159,7 +175,7 @@ def transaction_add(request):
             if "submit" in request.POST:
                 return HttpResponse(
                     status=204,
-                    headers={"HX-Trigger": "updated, hide_offcanvas"},
+                    headers={"HX-Trigger": _transactions_changed(saved_instance)},
                 )
             elif "submit_and_another" in request.POST:
                 form = TransactionForm(
@@ -229,7 +245,9 @@ def transaction_add(request):
         {"form": form},
     )
     if update:
-        response["HX-Trigger"] = "updated"
+        response["HX-Trigger"] = _transactions_changed(
+            saved_instance, hide_offcanvas=False
+        )
 
     return response
 
@@ -367,12 +385,12 @@ def transaction_edit(request, transaction_id, **kwargs):
     if request.method == "POST":
         form = TransactionForm(request.POST, instance=transaction)
         if form.is_valid():
-            form.save()
+            saved_instance = form.save()
             messages.success(request, _("Transaction updated successfully"))
 
             return HttpResponse(
                 status=204,
-                headers={"HX-Trigger": "updated, hide_offcanvas"},
+                headers={"HX-Trigger": _transactions_changed(saved_instance)},
             )
     else:
         form = TransactionForm(instance=transaction)
@@ -548,11 +566,11 @@ def transactions_transfer(request):
     if request.method == "POST":
         form = TransferForm(request.POST)
         if form.is_valid():
-            form.save()
+            saved = form.save()
             messages.success(request, _("Transfer added successfully"))
             return HttpResponse(
                 status=204,
-                headers={"HX-Trigger": "updated, hide_offcanvas"},
+                headers={"HX-Trigger": _transactions_changed(*saved)},
             )
     else:
         form = TransferForm(
@@ -578,11 +596,11 @@ def transaction_transfer_edit(request, transaction_id):
     if request.method == "POST":
         form = TransferForm(request.POST, instance=transaction)
         if form.is_valid():
-            form.save()
+            saved = form.save()
             messages.success(request, _("Transfer updated successfully"))
             return HttpResponse(
                 status=204,
-                headers={"HX-Trigger": "updated, hide_offcanvas"},
+                headers={"HX-Trigger": _transactions_changed(*saved)},
             )
     else:
         form = TransferForm(instance=transaction)
@@ -825,25 +843,7 @@ def transaction_all_list(request):
 
     today = timezone.localdate(timezone.now())
 
-    transactions = Transaction.objects.prefetch_related(
-        "account",
-        "account__group",
-        "category",
-        "tags",
-        "account__exchange_currency",
-        "account__currency",
-        "installment_plan",
-        "entities",
-        "dca_expense_entries",
-        "sub_transactions",
-        "dca_income_entries",
-        "linked_transaction__account__currency",
-        "linked_transaction__account__group",
-        "linked_transaction__category",
-        "linked_transaction__tags",
-    ).all()
-
-    f = TransactionsFilter(request.GET, queryset=transactions)
+    f = TransactionsFilter(request.GET, queryset=Transaction.objects.all())
 
     # Late transactions: date < today and is_paid = False (only shown for default ordering on first page)
     late_transactions = None
@@ -863,6 +863,19 @@ def transaction_all_list(request):
         main_transactions = filtered
 
     main_transactions = default_order(main_transactions, order=order)
+
+    if "only" in request.GET:
+        return changed_rows(
+            request,
+            main_transactions,
+            late=late_transactions,
+            paginate_by=100,
+            page=page_number,
+        )
+
+    if late_transactions is not None:
+        late_transactions = late_transactions.prefetch_related(*LIST_PREFETCH)
+    main_transactions = main_transactions.prefetch_related(*LIST_PREFETCH)
 
     paginator = Paginator(main_transactions, 100)
     page_obj = paginator.get_page(page_number)
@@ -895,7 +908,7 @@ def transaction_all_summary(request):
         "dca_income_entries",
     ).all()
 
-    f = TransactionsFilter(request.GET, queryset=transactions)
+    f = TransactionsFilter(request.GET, queryset=Transaction.objects.all())
 
     currency_data = calculate_currency_totals(f.qs.all(), ignore_empty=True)
     currency_percentages = calculate_percentage_distribution(currency_data)
@@ -929,7 +942,7 @@ def transaction_all_account_summary(request):
         "dca_income_entries",
     ).all()
 
-    f = TransactionsFilter(request.GET, queryset=transactions)
+    f = TransactionsFilter(request.GET, queryset=Transaction.objects.all())
 
     account_data = calculate_account_totals(transactions_queryset=f.qs.all())
     account_percentages = calculate_percentage_distribution(account_data)
@@ -959,7 +972,7 @@ def transaction_all_currency_summary(request):
         "dca_income_entries",
     ).all()
 
-    f = TransactionsFilter(request.GET, queryset=transactions)
+    f = TransactionsFilter(request.GET, queryset=Transaction.objects.all())
 
     currency_data = calculate_currency_totals(
         f.qs.exclude(account__in=request.user.untracked_accounts.all()),
