@@ -469,6 +469,7 @@
   white-space: nowrap;
 }
 
+.ts-tx-date,
 .ts-tx-desc,
 .ts-tx-account {
   overflow: hidden;
@@ -490,7 +491,9 @@
   background-color: transparent;
 }
 
-.ts-control > .item:has(.ts-tx) {
+.ts-control > .ts-tx {
   flex: 1 1 auto;
   min-width: 0;
+  /* Its nowrap text would otherwise set the fieldset's min-content width and push the field off-screen */
+  contain: inline-size;
 }
