@@ -805,8 +805,6 @@ def _handle_expense_delete(request, actor: SplitActor, expense_id: int):
     ):
         raise PermissionDenied
 
-    for att in expense.attachments.all():
-        att.file.delete(save=False)
     expense.delete()
     messages.success(request, _("Expense deleted successfully"))
     return HttpResponse(
@@ -919,8 +917,6 @@ def _handle_payment_delete(request, actor: SplitActor, payment_id: int):
     ):
         raise PermissionDenied
 
-    for att in payment.attachments.all():
-        att.file.delete(save=False)
     payment.delete()
     messages.success(request, _("Payment deleted successfully"))
     return HttpResponse(
@@ -967,7 +963,6 @@ def _handle_attachment_delete(request, actor: SplitActor, attachment_id):
     if not can_delete:
         raise PermissionDenied
 
-    att.file.delete(save=False)
     att.delete()
     messages.success(request, _("Attachment deleted"))
     return HttpResponse(

@@ -1,12 +1,20 @@
 import json
+import tempfile
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
 from rest_framework.test import APITestCase
 
 from apps.currencies.models import Currency
-from apps.splits.models import SplitEvent, SplitExpense, SplitParticipant, SplitPayment
+from apps.splits.models import (
+    SplitAttachment,
+    SplitEvent,
+    SplitExpense,
+    SplitParticipant,
+    SplitPayment,
+)
 from apps.users.models import APIToken
 
 User = get_user_model()
@@ -102,6 +110,31 @@ class SplitsAPITests(APITestCase):
         self.assertEqual(self.client.get("/api/splits/events/").json()["count"], 0)
         # The organizer can't leave
         self.assertEqual(self._post(f"/api/splits/events/{self.event.id}/leave/", {}, user=self.alice).status_code, 403)
+
+    def test_organizer_deletes_event_with_expenses_and_payments(self):
+        storage = SplitAttachment._meta.get_field("file").storage
+        orig_location = storage._location
+        storage._location = tempfile.mkdtemp()
+        storage.__dict__.pop("location", None)
+        try:
+            expense = self._post("/api/splits/expenses/", {"event": self.event.id, "description": "x", "amount": "9", "date": "2026-11-20", "paid_by": self.p_ana}).json()
+            self._post("/api/splits/payments/", {"event": self.event.id, "amount": "3", "date": "2026-11-20", "from_participant": self.p_bob, "to_participant": self.p_ana})
+            receipt = SplitAttachment.objects.create(
+                event=self.event, expense_id=expense["id"], original_name="r.txt",
+                file=SimpleUploadedFile("r.txt", b"x"),
+            )
+            # Only the organizer can delete it
+            self.client.force_authenticate(self.bob)
+            self.assertEqual(self.client.delete(f"/api/splits/events/{self.event.id}/").status_code, 403)
+            self.client.force_authenticate(self.alice)
+            self.assertEqual(self.client.delete(f"/api/splits/events/{self.event.id}/").status_code, 204)
+            self.assertFalse(SplitEvent.objects.exists())
+            self.assertFalse(SplitExpense.objects.exists())
+            self.assertFalse(SplitPayment.objects.exists())
+            self.assertFalse(storage.exists(receipt.file.name))
+        finally:
+            storage._location = orig_location
+            storage.__dict__.pop("location", None)
 
     @override_settings(MCP_ENABLED=True, PUBLIC_BASE_URL="https://money.example")
     def test_reachable_over_mcp(self):

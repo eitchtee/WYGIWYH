@@ -9,6 +9,8 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -209,9 +211,11 @@ class SplitExpense(models.Model):
         related_name="expenses",
         verbose_name=_("Event"),
     )
+    # RESTRICT, here and on the other links to participants: someone with
+    # expenses or payments can't be deleted alone, but goes with the event
     paid_by = models.ForeignKey(
         SplitParticipant,
-        on_delete=models.PROTECT,
+        on_delete=models.RESTRICT,
         related_name="expenses_paid",
         verbose_name=_("Paid by"),
     )
@@ -267,7 +271,7 @@ class SplitExpenseShare(models.Model):
     )
     participant = models.ForeignKey(
         SplitParticipant,
-        on_delete=models.PROTECT,
+        on_delete=models.RESTRICT,
         related_name="expense_shares",
         verbose_name=_("Participant"),
     )
@@ -317,13 +321,13 @@ class SplitPayment(models.Model):
     )
     from_participant = models.ForeignKey(
         SplitParticipant,
-        on_delete=models.PROTECT,
+        on_delete=models.RESTRICT,
         related_name="payments_sent",
         verbose_name=_("From"),
     )
     to_participant = models.ForeignKey(
         SplitParticipant,
-        on_delete=models.PROTECT,
+        on_delete=models.RESTRICT,
         related_name="payments_received",
         verbose_name=_("To"),
     )
@@ -444,6 +448,14 @@ class SplitAttachment(models.Model):
             raise ValidationError(
                 _("An attachment must belong to either an expense or a payment.")
             )
+
+
+# Covers every way an attachment goes, including cascades from its expense,
+# payment, event or the event's organizer
+@receiver(post_delete, sender=SplitAttachment)
+def delete_split_attachment_file(sender, instance, **kwargs):
+    if instance.file.name:
+        instance.file.storage.delete(instance.file.name)
 
 
 class SplitTransactionLink(models.Model):

@@ -216,8 +216,6 @@ class SplitExpenseViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
             created_by_id=instance.created_by_participant_id,
             primary_participant_id=instance.paid_by_id,
         )
-        for attachment in instance.attachments.all():
-            attachment.file.delete(save=False)
         instance.delete()
 
 
@@ -259,6 +257,4 @@ class SplitPaymentViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
             created_by_id=instance.created_by_participant_id,
             primary_participant_id=instance.from_participant_id,
         )
-        for attachment in instance.attachments.all():
-            attachment.file.delete(save=False)
         instance.delete()
