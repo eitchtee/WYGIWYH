@@ -39,6 +39,14 @@ from apps.export_app.resources.rules import (
     TransactionRuleActionResource,
     UpdateOrCreateTransactionRuleResource,
 )
+from apps.export_app.resources.splits import (
+    SplitEventResource,
+    SplitExpenseResource,
+    SplitExpenseShareResource,
+    SplitParticipantResource,
+    SplitPaymentResource,
+    SplitTransactionLinkResource,
+)
 from apps.export_app.resources.transactions import (
     TransactionResource,
     TransactionTagResource,
@@ -188,6 +196,24 @@ def export_form(request):
                             "dca_entries",
                         )
                     )
+                if form.cleaned_data.get("splits"):
+                    exports.append((SplitEventResource().export(), "split_events"))
+                    exports.append(
+                        (SplitParticipantResource().export(), "split_participants")
+                    )
+                    exports.append((SplitExpenseResource().export(), "split_expenses"))
+                    exports.append(
+                        (SplitExpenseShareResource().export(), "split_expense_shares")
+                    )
+                    exports.append((SplitPaymentResource().export(), "split_payments"))
+                    # Links point at transactions, so they go along only with them
+                    if export_transactions:
+                        exports.append(
+                            (
+                                SplitTransactionLinkResource().export(),
+                                "split_transaction_links",
+                            )
+                        )
                 if export_import_profiles:
                     exports.append((ImportProfileResource().export(), "import_profiles"))
 
@@ -294,6 +320,12 @@ def process_imports(request, cleaned_data):
         ("bank_sync_accounts", BankSyncAccountResource),
         ("dca_strategies", DCAStrategyResource),
         ("dca_entries", DCAEntryResource),
+        ("split_events", SplitEventResource),
+        ("split_participants", SplitParticipantResource),
+        ("split_expenses", SplitExpenseResource),
+        ("split_expense_shares", SplitExpenseShareResource),
+        ("split_payments", SplitPaymentResource),
+        ("split_transaction_links", SplitTransactionLinkResource),
         ("import_profiles", ImportProfileResource),
         ("transaction_rules", TransactionRuleResource),
         ("transaction_rules_actions", TransactionRuleActionResource),
