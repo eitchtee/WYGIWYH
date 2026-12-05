@@ -9,6 +9,8 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -446,6 +448,14 @@ class SplitAttachment(models.Model):
             raise ValidationError(
                 _("An attachment must belong to either an expense or a payment.")
             )
+
+
+# Covers every way an attachment goes, including cascades from its expense,
+# payment, event or the event's organizer
+@receiver(post_delete, sender=SplitAttachment)
+def delete_split_attachment_file(sender, instance, **kwargs):
+    if instance.file.name:
+        instance.file.storage.delete(instance.file.name)
 
 
 class SplitTransactionLink(models.Model):

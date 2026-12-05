@@ -63,8 +63,6 @@ class SplitEventViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
 
     def perform_destroy(self, instance):
         _require_organizer(instance, self.request.user)
-        for attachment in instance.attachments.all():
-            attachment.file.delete(save=False)
         instance.delete()
 
     @extend_schema(
@@ -218,8 +216,6 @@ class SplitExpenseViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
             created_by_id=instance.created_by_participant_id,
             primary_participant_id=instance.paid_by_id,
         )
-        for attachment in instance.attachments.all():
-            attachment.file.delete(save=False)
         instance.delete()
 
 
@@ -261,6 +257,4 @@ class SplitPaymentViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
             created_by_id=instance.created_by_participant_id,
             primary_participant_id=instance.from_participant_id,
         )
-        for attachment in instance.attachments.all():
-            attachment.file.delete(save=False)
         instance.delete()

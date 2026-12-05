@@ -745,3 +745,26 @@ class EventDeleteTests(SplitTestBase):
             with self.subTest(participant=participant.name):
                 with self.assertRaises(RestrictedError):
                     participant.delete()
+
+    def test_deleting_the_organizer_removes_receipt_files(self):
+        storage = SplitAttachment._meta.get_field("file").storage
+        orig_location = storage._location
+        storage._location = tempfile.mkdtemp()
+        storage.__dict__.pop("location", None)
+        try:
+            exp = SplitExpense.objects.create(
+                event=self.event, paid_by=self.p_bob, description="Hotel", amount=Decimal("100")
+            )
+            receipt = SplitAttachment.objects.create(
+                event=self.event, expense=exp, original_name="receipt.txt",
+                file=SimpleUploadedFile("receipt.txt", b"hotel"),
+            )
+
+            # As the Django admin does: the event goes with its organizer
+            self.creator.delete()
+
+            self.assertFalse(SplitEvent.objects.exists())
+            self.assertFalse(storage.exists(receipt.file.name))
+        finally:
+            storage._location = orig_location
+            storage.__dict__.pop("location", None)
