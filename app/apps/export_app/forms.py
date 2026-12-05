@@ -95,6 +95,13 @@ class ExportForm(forms.Form):
         label=_("DCA"),
         initial=False,
     )
+    splits = forms.BooleanField(
+        required=False,
+        widget=forms.CheckboxInput(attrs={"class": "checkbox"}),
+        label=_("Split Expenses"),
+        help_text=_("Includes the events' share links"),
+        initial=True,
+    )
     import_profiles = forms.BooleanField(
         required=False,
         widget=forms.CheckboxInput(attrs={"class": "checkbox"}),
@@ -142,6 +149,18 @@ class RestoreForm(forms.Form):
     )
     dca_strategies = forms.FileField(required=False, label=_("DCA Strategies"))
     dca_entries = forms.FileField(required=False, label=_("DCA Entries"))
+    split_events = forms.FileField(required=False, label=_("Split Events"))
+    split_participants = forms.FileField(
+        required=False, label=_("Split Participants")
+    )
+    split_expenses = forms.FileField(required=False, label=_("Split Expenses"))
+    split_expense_shares = forms.FileField(
+        required=False, label=_("Split Expense Shares")
+    )
+    split_payments = forms.FileField(required=False, label=_("Split Payments"))
+    split_transaction_links = forms.FileField(
+        required=False, label=_("Split Transaction Links")
+    )
     import_profiles = forms.FileField(required=False, label=_("Import Profiles"))
 
     def __init__(self, *args, **kwargs):
