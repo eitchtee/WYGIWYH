@@ -63,6 +63,8 @@ class SplitEventViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
 
     def perform_destroy(self, instance):
         _require_organizer(instance, self.request.user)
+        for attachment in instance.attachments.all():
+            attachment.file.delete(save=False)
         instance.delete()
 
     @extend_schema(
