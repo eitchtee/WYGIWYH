@@ -453,6 +453,7 @@ def portfolio_charts(performances):
             {
                 "currency": figures["currency"],
                 "classes": {},
+                "assets": {},
                 "currencies": {},
                 "returns": [],
                 "history": {},
@@ -462,6 +463,7 @@ def portfolio_charts(performances):
         if value:
             key = perf.account.investment_class
             chart["classes"][key] = chart["classes"].get(key, ZERO) + value
+            chart["assets"].setdefault(key, []).append((perf.account, value))
             name = perf.currency.name
             chart["currencies"][name] = chart["currencies"].get(name, ZERO) + value
         chart["returns"].append((perf.account.name, figures["total_return"]))
@@ -486,18 +488,51 @@ def drift_limit(target):
     return min(Decimal(5), target / 4)
 
 
-def rebalance(classes, targeted):
+def _fill(values, amount):
+    """Split ``amount`` (positive) over ``values``, lowest first, raising them
+    toward a common level; returns what each value gets."""
+    order = sorted(values)
+    for k in range(1, len(order) + 1):
+        level = (amount + sum(order[:k])) / k
+        if k == len(order) or level <= order[k]:
+            break
+    return [max(ZERO, level - value) for value in values]
+
+
+def _split(move, values):
+    """Spread a class ``move`` over its assets in that direction only: a buy
+    goes to the lowest values, a sell comes from the highest."""
+    if move > 0:
+        return _fill(values, move)
+    return [-amount for amount in _fill([-value for value in values], -move)]
+
+
+def rebalance(classes, targeted, assets=None, decimal_places=None):
     """What to buy or sell so the classes in ``targeted`` (InvestmentClass with a
     target) match their targets, given ``classes`` as (class, value) from
-    portfolio_charts. Holdings without a class or target are left out and their
-    value is returned as ``left_out``. ``move`` is positive to buy."""
+    portfolio_charts. Holdings without a class or target are left out. ``move``
+    is positive to buy, rounded to ``decimal_places`` if given. With ``assets``
+    ({class: [(account, value)]}, as in portfolio_charts), each row also gets its
+    holdings. Unless the class is on target, each gets an equal part of the
+    class target, and the class move is split toward it in its own direction
+    only (see _split). On target, ``target`` is None and ``move`` 0: the
+    spread among assets doesn't matter then."""
     values = dict(classes)
+    assets = assets or {}
     total = sum((values.get(cls, ZERO) for cls in targeted), ZERO)
+
+    def rounded(amount):
+        return amount if decimal_places is None else round(amount, decimal_places)
+
     rows = []
     for cls in targeted:
         value = values.get(cls, ZERO)
         share = value / total * 100 if total else ZERO
-        move = total * cls.target / 100 - value
+        move = rounded(total * cls.target / 100 - value)
+        off = abs(share - cls.target) > drift_limit(cls.target)
+        holdings = assets.get(cls, [])
+        part = cls.target / len(holdings) if move and holdings else None
+        moves = _split(move, [amount for _a, amount in holdings]) if part else []
         rows.append(
             {
                 "class": cls,
@@ -505,8 +540,17 @@ def rebalance(classes, targeted):
                 "share": share,
                 "target": cls.target,
                 "move": move,
-                "off": abs(share - cls.target) > drift_limit(cls.target),
+                "off": off,
+                "assets": [
+                    {
+                        "account": account,
+                        "value": amount,
+                        "share": amount / total * 100 if total else ZERO,
+                        "target": part,
+                        "move": rounded(moves[i]) if moves else ZERO,
+                    }
+                    for i, (account, amount) in enumerate(holdings)
+                ],
             }
         )
-    left_out = sum(values.values(), ZERO) - total
-    return {"total": total, "rows": rows, "left_out": left_out}
+    return {"total": total, "rows": rows}
