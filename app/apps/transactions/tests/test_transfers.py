@@ -622,6 +622,73 @@ class TransferRuleSignalTests(TransferTestBase):
         self.assertEqual(old_amounts, {Decimal("100"), Decimal("98")})
 
 
+class DuplicateRuleSignalTests(TransferTestBase):
+    """Duplicates are new transactions: creation rules run on them, not on the originals."""
+
+    def setUp(self):
+        super().setUp()
+        self.created = []
+
+        def receiver(sender, **kwargs):
+            self.created.append(sender.pk)
+
+        transaction_created.connect(receiver, weak=False)
+        self.addCleanup(transaction_created.disconnect, receiver)
+
+    def _new_pks(self, *originals):
+        return set(
+            Transaction.objects.exclude(pk__in=[t.pk for t in originals]).values_list(
+                "pk", flat=True
+            )
+        )
+
+    def test_duplicate_runs_rules_on_the_copy(self):
+        coffee = Transaction.objects.create(
+            account=self.checking, type="EX", date=date(2026, 3, 10), amount=4
+        )
+
+        response = self.client.get(
+            reverse("transaction_clone", kwargs={"transaction_id": coffee.id}),
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 204)
+        copy_pks = self._new_pks(coffee)
+        self.assertEqual(len(copy_pks), 1)
+        self.assertEqual(self.created, list(copy_pks))
+
+    def test_duplicating_a_transfer_runs_rules_on_both_new_sides(self):
+        from_t, to_t = self._transfer()
+        self.created.clear()
+
+        self.client.get(
+            reverse("transaction_clone", kwargs={"transaction_id": to_t.id}),
+            HTTP_HX_REQUEST="true",
+        )
+
+        new_pks = self._new_pks(from_t, to_t)
+        self.assertEqual(len(new_pks), 2)
+        self.assertEqual(sorted(self.created), sorted(new_pks))
+
+    def test_bulk_duplicate_runs_rules_on_each_copy(self):
+        coffee = Transaction.objects.create(
+            account=self.checking, type="EX", date=date(2026, 3, 10), amount=4
+        )
+        from_t, to_t = self._transfer()
+        self.created.clear()
+
+        response = self.client.get(
+            reverse("transactions_bulk_clone")
+            + f"?transactions={coffee.id}&transactions={from_t.id}&transactions={to_t.id}",
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 204)
+        new_pks = self._new_pks(coffee, from_t, to_t)
+        self.assertEqual(len(new_pks), 3)  # the transfer is copied once, as a pair
+        self.assertEqual(sorted(self.created), sorted(new_pks))
+
+
 class TransferReviewFixTests(TransferTestBase):
     def test_pair_of_two_incomes_stays_listed(self):
         from_t, to_t = self._transfer()
