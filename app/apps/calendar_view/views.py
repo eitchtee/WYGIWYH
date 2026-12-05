@@ -7,6 +7,7 @@ from django.views.decorators.http import require_http_methods
 
 from apps.calendar_view.utils.calendar import get_transactions_by_day
 from apps.transactions.models import Transaction
+from apps.transactions.utils.changed_rows import changed_rows
 
 
 @login_required
@@ -72,6 +73,9 @@ def calendar_transactions_list(request, day: int, month: int, year: int):
         "-is_paid",
         "id",
     )
+
+    if "only" in request.GET:
+        return changed_rows(request, transactions, grouped=False)
 
     return render(
         request,

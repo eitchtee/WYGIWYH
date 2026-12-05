@@ -1,0 +1,10 @@
+{# Answer to a list's ?only= request, see apps/transactions/utils/changed_rows.py #}
+{% for c in changed %}
+<template data-next-id="{{ c.next_id }}" data-next-group="{{ c.next_group }}">
+  {% if c.slug %}
+    {% include "transactions/fragments/_divider.html" with slug=c.slug label=c.label late=c.late transactions=c.transactions %}
+  {% else %}
+    <c-transaction.item :transaction="c.transactions.0"></c-transaction.item>
+  {% endif %}
+</template>
+{% endfor %}
