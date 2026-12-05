@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:41+0000\n"
+"POT-Creation-Date: 2026-12-05 18:39+0000\n"
 "PO-Revision-Date: 2026-01-10 03:09+0000\n"
 "Last-Translator: Herculino Trotta <netotrotta@gmail.com>\n"
 "Language-Team: Hungarian <https://translations.herculino.com/projects/"
@@ -131,7 +131,7 @@ msgstr ""
 #: apps/accounts/forms.py:266 apps/currencies/forms.py:72
 #: apps/dca/models.py:158 apps/rules/forms.py:176 apps/rules/forms.py:190
 #: apps/rules/models.py:38 apps/rules/models.py:280 apps/splits/forms.py:383
-#: apps/splits/models.py:233 apps/splits/models.py:344
+#: apps/splits/models.py:237 apps/splits/models.py:348
 #: apps/transactions/forms.py:169 apps/transactions/forms.py:568
 #: apps/transactions/forms.py:738 apps/transactions/models.py:376
 #: templates/dca/fragments/strategy/details.html:49
@@ -149,7 +149,7 @@ msgstr ""
 #: apps/accounts/models.py:19 apps/accounts/models.py:36
 #: apps/accounts/models.py:84 apps/bank_sync/models.py:14 apps/dca/models.py:13
 #: apps/import_app/models.py:20 apps/rules/models.py:13
-#: apps/splits/forms.py:133 apps/splits/models.py:22 apps/splits/models.py:98
+#: apps/splits/forms.py:133 apps/splits/models.py:24 apps/splits/models.py:100
 #: apps/transactions/forms.py:64 apps/transactions/models.py:265
 #: apps/transactions/models.py:297 apps/transactions/models.py:328
 #: apps/transactions/models.py:760 apps/transactions/models.py:1525
@@ -213,7 +213,7 @@ msgid "Asset classes"
 msgstr ""
 
 #: apps/accounts/models.py:94 apps/currencies/models.py:53
-#: apps/splits/models.py:28 templates/accounts/fragments/list.html:24
+#: apps/splits/models.py:30 templates/accounts/fragments/list.html:24
 #: templates/mini_tools/simulator.html:37
 #: templates/yearly_overview/pages/yearly_overview_base.html:19
 msgid "Currency"
@@ -305,7 +305,7 @@ msgid "Same as income categories, for transactions with any of these tags."
 msgstr ""
 
 #: apps/accounts/models.py:177 apps/currencies/models.py:46
-#: apps/splits/models.py:49 templates/accounts/fragments/list.html:27
+#: apps/splits/models.py:51 templates/accounts/fragments/list.html:27
 #: templates/categories/fragments/list.html:20
 #: templates/currencies/fragments/list.html:24
 #: templates/entities/fragments/list.html:20
@@ -503,7 +503,7 @@ msgid "Participant %(id)s is not part of this event."
 msgstr ""
 
 #: apps/api/serializers/splits.py:334 apps/splits/forms.py:296
-#: apps/splits/models.py:367
+#: apps/splits/models.py:371
 msgid "Sender and recipient must be different participants."
 msgstr ""
 
@@ -578,7 +578,7 @@ msgid "Service Type"
 msgstr "Szolgáltatás típusa"
 
 #: apps/bank_sync/models.py:18 apps/currencies/models.py:130
-#: apps/splits/models.py:100 apps/transactions/filters.py:34
+#: apps/splits/models.py:102 apps/transactions/filters.py:34
 #: apps/transactions/models.py:269 apps/transactions/models.py:300
 #: apps/transactions/models.py:331 templates/categories/fragments/list.html:16
 #: templates/entities/fragments/list.html:16
@@ -1229,7 +1229,7 @@ msgstr ""
 
 #: apps/dca/models.py:26 apps/dca/models.py:181 apps/rules/forms.py:180
 #: apps/rules/forms.py:197 apps/rules/models.py:44 apps/rules/models.py:296
-#: apps/splits/forms.py:398 apps/splits/models.py:240 apps/splits/models.py:345
+#: apps/splits/forms.py:398 apps/splits/models.py:244 apps/splits/models.py:349
 #: apps/transactions/forms.py:590 apps/transactions/forms.py:754
 #: apps/transactions/models.py:390 apps/transactions/models.py:904
 #: apps/transactions/models.py:1164 apps/transactions/models.py:1553
@@ -1361,7 +1361,7 @@ msgid "DCA"
 msgstr ""
 
 #: apps/export_app/forms.py:101 apps/export_app/forms.py:156
-#: apps/splits/apps.py:8 apps/splits/models.py:246
+#: apps/splits/apps.py:8 apps/splits/models.py:250
 #: templates/includes/sidebar.html:130
 #: templates/splits/fragments/event/content.html:22
 #: templates/splits/fragments/event/list.html:8
@@ -1418,23 +1418,23 @@ msgstr ""
 msgid "Update or create transaction actions"
 msgstr ""
 
-#: apps/export_app/forms.py:152 apps/splits/models.py:55
+#: apps/export_app/forms.py:152 apps/splits/models.py:57
 msgid "Split Events"
 msgstr ""
 
-#: apps/export_app/forms.py:154 apps/splits/models.py:120
+#: apps/export_app/forms.py:154 apps/splits/models.py:122
 msgid "Split Participants"
 msgstr ""
 
-#: apps/export_app/forms.py:158 apps/splits/models.py:297
+#: apps/export_app/forms.py:158 apps/splits/models.py:301
 msgid "Split Expense Shares"
 msgstr ""
 
-#: apps/export_app/forms.py:160 apps/splits/models.py:351
+#: apps/export_app/forms.py:160 apps/splits/models.py:355
 msgid "Split Payments"
 msgstr ""
 
-#: apps/export_app/forms.py:162 apps/splits/models.py:508
+#: apps/export_app/forms.py:162 apps/splits/models.py:520
 #, fuzzy
 #| msgid "Transactions"
 msgid "Split Transaction Links"
@@ -1689,7 +1689,7 @@ msgstr ""
 msgid "Set field"
 msgstr ""
 
-#: apps/rules/forms.py:77 apps/splits/models.py:328
+#: apps/rules/forms.py:77 apps/splits/models.py:332
 #: templates/cotton/transaction/item.html:125
 #: templates/insights/fragments/sankey.html:102
 msgid "To"
@@ -1742,8 +1742,8 @@ msgid "Reference Date"
 msgstr ""
 
 #: apps/rules/forms.py:178 apps/rules/forms.py:192 apps/rules/models.py:41
-#: apps/rules/models.py:288 apps/splits/forms.py:379 apps/splits/models.py:231
-#: apps/splits/models.py:278 apps/splits/models.py:342
+#: apps/rules/models.py:288 apps/splits/forms.py:379 apps/splits/models.py:235
+#: apps/splits/models.py:282 apps/splits/models.py:346
 #: apps/transactions/forms.py:75 apps/transactions/forms.py:581
 #: apps/transactions/models.py:383 apps/transactions/models.py:764
 #: apps/transactions/models.py:1147 apps/transactions/models.py:1546
@@ -1759,7 +1759,7 @@ msgstr ""
 
 #: apps/rules/forms.py:179 apps/rules/forms.py:194 apps/rules/models.py:14
 #: apps/rules/models.py:43 apps/rules/models.py:292 apps/splits/forms.py:389
-#: apps/splits/models.py:23 apps/splits/models.py:226
+#: apps/splits/models.py:25 apps/splits/models.py:230
 #: apps/transactions/forms.py:585 apps/transactions/forms.py:745
 #: apps/transactions/models.py:388 apps/transactions/models.py:862
 #: apps/transactions/models.py:1150 apps/transactions/models.py:1551
@@ -1794,7 +1794,7 @@ msgid "Set Values"
 msgstr ""
 
 #: apps/rules/forms.py:409 apps/rules/forms.py:444 apps/rules/forms.py:479
-#: apps/splits/forms.py:407 apps/splits/models.py:473
+#: apps/splits/forms.py:407 apps/splits/models.py:485
 #: apps/transactions/models.py:458 apps/transactions/models.py:737
 #: apps/transactions/models.py:797
 msgid "Transaction"
@@ -1939,7 +1939,7 @@ msgstr ""
 msgid "%(name)s (inactive)"
 msgstr ""
 
-#: apps/splits/forms.py:108 apps/splits/models.py:96
+#: apps/splits/forms.py:108 apps/splits/models.py:98
 msgid "WYGIWYH User"
 msgstr ""
 
@@ -2049,105 +2049,105 @@ msgstr ""
 msgid "Passwords do not match."
 msgstr ""
 
-#: apps/splits/models.py:34
+#: apps/splits/models.py:36
 msgid "Creator"
 msgstr ""
 
-#: apps/splits/models.py:40
+#: apps/splits/models.py:42
 #, fuzzy
 #| msgid "API Key"
 msgid "Share token"
 msgstr "API kulcs"
 
-#: apps/splits/models.py:44
+#: apps/splits/models.py:46
 msgid "Allow external access"
 msgstr ""
 
-#: apps/splits/models.py:46
+#: apps/splits/models.py:48
 msgid "Allow external participants to access this event via the shared link."
 msgstr ""
 
-#: apps/splits/models.py:54
+#: apps/splits/models.py:56
 msgid "Split Event"
 msgstr ""
 
-#: apps/splits/models.py:88 apps/splits/models.py:210 apps/splits/models.py:316
-#: apps/splits/models.py:394 apps/splits/models.py:461
+#: apps/splits/models.py:90 apps/splits/models.py:212 apps/splits/models.py:320
+#: apps/splits/models.py:398 apps/splits/models.py:473
 msgid "Event"
 msgstr ""
 
-#: apps/splits/models.py:99
+#: apps/splits/models.py:101
 msgid "External"
 msgstr ""
 
-#: apps/splits/models.py:104
+#: apps/splits/models.py:106
 msgid "External username"
 msgstr ""
 
-#: apps/splits/models.py:109
+#: apps/splits/models.py:111
 msgid "External password hash"
 msgstr ""
 
-#: apps/splits/models.py:114
+#: apps/splits/models.py:116
 #, fuzzy
 #| msgid "Update"
 msgid "Claimed at"
 msgstr "Frissítés"
 
-#: apps/splits/models.py:119
+#: apps/splits/models.py:121
 msgid "Split Participant"
 msgstr ""
 
-#: apps/splits/models.py:191
+#: apps/splits/models.py:193
 msgid "An external participant cannot be linked to a WYGIWYH user."
 msgstr ""
 
-#: apps/splits/models.py:195
+#: apps/splits/models.py:197
 msgid "A non-external participant must be linked to a WYGIWYH user."
 msgstr ""
 
-#: apps/splits/models.py:201
+#: apps/splits/models.py:203
 msgid "Equal"
 msgstr ""
 
-#: apps/splits/models.py:202
+#: apps/splits/models.py:204
 #, fuzzy
 #| msgid "To Account"
 msgid "Exact amounts"
 msgstr "Cél számla"
 
-#: apps/splits/models.py:203
+#: apps/splits/models.py:205
 msgid "Percentages"
 msgstr ""
 
-#: apps/splits/models.py:204 apps/splits/models.py:292
+#: apps/splits/models.py:206 apps/splits/models.py:296
 msgid "Shares"
 msgstr ""
 
-#: apps/splits/models.py:216
+#: apps/splits/models.py:220
 msgid "Paid by"
 msgstr ""
 
-#: apps/splits/models.py:224 apps/splits/models.py:336
+#: apps/splits/models.py:228 apps/splits/models.py:340
 msgid "Created by"
 msgstr ""
 
-#: apps/splits/models.py:238
+#: apps/splits/models.py:242
 msgid "Split type"
 msgstr ""
 
-#: apps/splits/models.py:245
+#: apps/splits/models.py:249
 #, fuzzy
 #| msgid "Expenses"
 msgid "Split Expense"
 msgstr "Kiadások"
 
-#: apps/splits/models.py:257
+#: apps/splits/models.py:261
 msgid "Payer must be a participant of this event."
 msgstr ""
 
-#: apps/splits/models.py:266 apps/splits/models.py:402
-#: apps/splits/models.py:486 apps/transactions/models.py:361
+#: apps/splits/models.py:270 apps/splits/models.py:406
+#: apps/splits/models.py:498 apps/transactions/models.py:361
 #: apps/transactions/models.py:1126 apps/transactions/models.py:1519
 #: templates/calendar_view/fragments/list.html:46
 #: templates/calendar_view/fragments/list.html:48
@@ -2162,120 +2162,120 @@ msgstr ""
 msgid "Expense"
 msgstr ""
 
-#: apps/splits/models.py:272
+#: apps/splits/models.py:276
 msgid "Participant"
 msgstr ""
 
-#: apps/splits/models.py:285 templates/insights/fragments/sankey.html:104
+#: apps/splits/models.py:289 templates/insights/fragments/sankey.html:104
 msgid "Percentage"
 msgstr ""
 
-#: apps/splits/models.py:296
+#: apps/splits/models.py:300
 msgid "Split Expense Share"
 msgstr ""
 
-#: apps/splits/models.py:322 templates/cotton/transaction/item.html:125
+#: apps/splits/models.py:326 templates/cotton/transaction/item.html:125
 #: templates/insights/fragments/sankey.html:101
 msgid "From"
 msgstr ""
 
-#: apps/splits/models.py:350
+#: apps/splits/models.py:354
 msgid "Split Payment"
 msgstr ""
 
-#: apps/splits/models.py:375
+#: apps/splits/models.py:379
 msgid "Sender must be a participant of this event."
 msgstr ""
 
-#: apps/splits/models.py:382
+#: apps/splits/models.py:386
 msgid "Recipient must be a participant of this event."
 msgstr ""
 
-#: apps/splits/models.py:410 apps/splits/models.py:494
+#: apps/splits/models.py:414 apps/splits/models.py:506
 #: templates/splits/fragments/event/content.html:14
 #: templates/splits/pages/event_report.html:121
 msgid "Payment"
 msgstr ""
 
-#: apps/splits/models.py:415 apps/transactions/models.py:802
+#: apps/splits/models.py:419 apps/transactions/models.py:802
 #, fuzzy
 #| msgid "ZIP File"
 msgid "File"
 msgstr "ZIP fájl"
 
-#: apps/splits/models.py:417 apps/transactions/models.py:804
+#: apps/splits/models.py:421 apps/transactions/models.py:804
 msgid "Original Name"
 msgstr ""
 
-#: apps/splits/models.py:419 apps/transactions/models.py:806
+#: apps/splits/models.py:423 apps/transactions/models.py:806
 #, fuzzy
 #| msgid "Interval Type"
 msgid "Content Type"
 msgstr "Intervallum típusa"
 
-#: apps/splits/models.py:421 apps/transactions/models.py:808
+#: apps/splits/models.py:425 apps/transactions/models.py:808
 msgid "Size"
 msgstr ""
 
-#: apps/splits/models.py:428 apps/transactions/models.py:813
+#: apps/splits/models.py:432 apps/transactions/models.py:813
 msgid "Uploaded By"
 msgstr ""
 
-#: apps/splits/models.py:433
+#: apps/splits/models.py:437
 #, fuzzy
 #| msgid "Transaction rules"
 msgid "Split Attachment"
 msgstr "Tranzakciós szabályok"
 
-#: apps/splits/models.py:434
+#: apps/splits/models.py:438
 #, fuzzy
 #| msgid "Transaction rules"
 msgid "Split Attachments"
 msgstr "Tranzakciós szabályok"
 
-#: apps/splits/models.py:445
+#: apps/splits/models.py:449
 msgid "An attachment must belong to either an expense or a payment."
 msgstr ""
 
-#: apps/splits/models.py:451
+#: apps/splits/models.py:463
 #, fuzzy
 #| msgid "Expenses"
 msgid "Expense paid"
 msgstr "Kiadások"
 
-#: apps/splits/models.py:452
+#: apps/splits/models.py:464
 msgid "Payment sent"
 msgstr ""
 
-#: apps/splits/models.py:453
+#: apps/splits/models.py:465
 #, fuzzy
 #| msgid "Amount Received"
 msgid "Payment received"
 msgstr "Érkeztetett összeg"
 
-#: apps/splits/models.py:454
+#: apps/splits/models.py:466
 msgid "Planned payment to send"
 msgstr ""
 
-#: apps/splits/models.py:455
+#: apps/splits/models.py:467
 msgid "Planned payment to receive"
 msgstr ""
 
-#: apps/splits/models.py:467 apps/users/models.py:582
+#: apps/splits/models.py:479 apps/users/models.py:582
 #, fuzzy
 #| msgid "Users"
 msgid "User"
 msgstr "Felhasználók"
 
-#: apps/splits/models.py:478
+#: apps/splits/models.py:490
 msgid "Kind"
 msgstr ""
 
-#: apps/splits/models.py:502
+#: apps/splits/models.py:514
 msgid "Counterparty"
 msgstr ""
 
-#: apps/splits/models.py:507
+#: apps/splits/models.py:519
 #, fuzzy
 #| msgid "Quick Transaction"
 msgid "Split Transaction Link"
@@ -2400,75 +2400,75 @@ msgstr "A számla hozzáadásra került"
 msgid "Expense updated successfully"
 msgstr "A számla módosítása sikeres volt"
 
-#: apps/splits/views.py:811
+#: apps/splits/views.py:809
 #, fuzzy
 #| msgid "Account deleted successfully"
 msgid "Expense deleted successfully"
 msgstr "A számla törlésre került"
 
-#: apps/splits/views.py:842
+#: apps/splits/views.py:840
 #, fuzzy
 #| msgid "Account updated successfully"
 msgid "Payment recorded successfully"
 msgstr "A számla módosítása sikeres volt"
 
-#: apps/splits/views.py:892
+#: apps/splits/views.py:890
 #, fuzzy
 #| msgid "Account updated successfully"
 msgid "Payment updated successfully"
 msgstr "A számla módosítása sikeres volt"
 
-#: apps/splits/views.py:925
+#: apps/splits/views.py:921
 #, fuzzy
 #| msgid "Account deleted successfully"
 msgid "Payment deleted successfully"
 msgstr "A számla törlésre került"
 
-#: apps/splits/views.py:972
+#: apps/splits/views.py:967
 #, fuzzy
 #| msgid "Account deleted successfully"
 msgid "Attachment deleted"
 msgstr "A számla törlésre került"
 
-#: apps/splits/views.py:1087
+#: apps/splits/views.py:1082
 #, fuzzy
 #| msgid "Transaction rules"
 msgid "Transaction created and linked"
 msgstr "Tranzakciós szabályok"
 
-#: apps/splits/views.py:1100
+#: apps/splits/views.py:1095
 #, fuzzy
 #| msgid "Transaction rules"
 msgid "Transaction linked"
 msgstr "Tranzakciós szabályok"
 
-#: apps/splits/views.py:1156
+#: apps/splits/views.py:1151
 #, fuzzy
 #| msgid "Expense Transaction"
 msgid "Add expense to my transactions"
 msgstr "Kiadás tranzakció"
 
-#: apps/splits/views.py:1175
+#: apps/splits/views.py:1170
 msgid "Add received payment to my transactions"
 msgstr ""
 
-#: apps/splits/views.py:1179
+#: apps/splits/views.py:1174
 #, fuzzy
 #| msgid "Link transaction"
 msgid "Add sent payment to my transactions"
 msgstr "Tranzakció csatolása"
 
-#: apps/splits/views.py:1219
+#: apps/splits/views.py:1214
 #, python-format
 msgid "Expected payment from %(name)s"
 msgstr ""
 
-#: apps/splits/views.py:1224
+#: apps/splits/views.py:1219
 #, python-format
 msgid "Planned payment to %(name)s"
 msgstr ""
 
-#: apps/splits/views.py:1258
+#: apps/splits/views.py:1253
 #, fuzzy
 #| msgid "Transaction rules"
 msgid "Transaction unlinked"
