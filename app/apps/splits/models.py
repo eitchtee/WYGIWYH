@@ -209,9 +209,11 @@ class SplitExpense(models.Model):
         related_name="expenses",
         verbose_name=_("Event"),
     )
+    # RESTRICT, here and on the other links to participants: someone with
+    # expenses or payments can't be deleted alone, but goes with the event
     paid_by = models.ForeignKey(
         SplitParticipant,
-        on_delete=models.PROTECT,
+        on_delete=models.RESTRICT,
         related_name="expenses_paid",
         verbose_name=_("Paid by"),
     )
@@ -267,7 +269,7 @@ class SplitExpenseShare(models.Model):
     )
     participant = models.ForeignKey(
         SplitParticipant,
-        on_delete=models.PROTECT,
+        on_delete=models.RESTRICT,
         related_name="expense_shares",
         verbose_name=_("Participant"),
     )
@@ -317,13 +319,13 @@ class SplitPayment(models.Model):
     )
     from_participant = models.ForeignKey(
         SplitParticipant,
-        on_delete=models.PROTECT,
+        on_delete=models.RESTRICT,
         related_name="payments_sent",
         verbose_name=_("From"),
     )
     to_participant = models.ForeignKey(
         SplitParticipant,
-        on_delete=models.PROTECT,
+        on_delete=models.RESTRICT,
         related_name="payments_received",
         verbose_name=_("To"),
     )

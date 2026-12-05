@@ -496,6 +496,8 @@ def event_delete(request, event_id):
     actor = get_wygiwyh_actor(request, event_id)
     if not actor.is_creator:
         raise PermissionDenied
+    for att in actor.event.attachments.all():
+        att.file.delete(save=False)
     actor.event.delete()
     messages.success(request, _("Event deleted successfully"))
     return HttpResponse(
