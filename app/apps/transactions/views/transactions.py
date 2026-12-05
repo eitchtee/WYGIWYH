@@ -446,11 +446,14 @@ def transactions_bulk_edit(request):
 @require_http_methods(["GET", "POST"])
 def transaction_clone(request, transaction_id, **kwargs):
     transaction = get_object_or_404(Transaction, id=transaction_id)
-    clone_transaction(transaction)
+    new_transaction = clone_transaction(transaction)
 
     messages.success(request, _("Transaction duplicated successfully"))
 
-    transaction_created.send(sender=transaction)
+    # Rules run on each copy, like on any other new transaction
+    for duplicate in (new_transaction, new_transaction.linked_transaction):
+        if duplicate:
+            transaction_created.send(sender=duplicate)
 
     # THIS HAS BEEN DISABLE DUE TO HTMX INCOMPATIBILITY
     # SEE https://github.com/bigskysoftware/htmx/issues/3115 and https://github.com/bigskysoftware/htmx/issues/2706
