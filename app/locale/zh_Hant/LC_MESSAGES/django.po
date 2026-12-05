@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:40+0000\n"
+"POT-Creation-Date: 2026-12-05 05:41+0000\n"
 "PO-Revision-Date: 2025-10-08 16:17+0000\n"
 "Last-Translator: doody <doodykimo@gmail.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://"
@@ -1677,19 +1677,19 @@ msgstr ""
 msgid "Unclassified"
 msgstr ""
 
-#: apps/investments/views.py:290
+#: apps/investments/views.py:292
 #, fuzzy
 #| msgid "Installment Plan added successfully"
 msgid "Asset class added successfully"
 msgstr "成功新增分期付款計劃"
 
-#: apps/investments/views.py:298
+#: apps/investments/views.py:300
 #, fuzzy
 #| msgid "Tag updated successfully"
 msgid "Asset class updated successfully"
 msgstr "成功更新標籤"
 
-#: apps/investments/views.py:319
+#: apps/investments/views.py:321
 #, fuzzy
 #| msgid "Tag deleted successfully"
 msgid "Asset class deleted successfully"
@@ -2974,7 +2974,7 @@ msgid_plural "%(count)s transactions restored successfully"
 msgstr[0] "成功復原%(count)s筆交易"
 
 #: apps/transactions/views/actions.py:174
-#: apps/transactions/views/transactions.py:424
+#: apps/transactions/views/transactions.py:442
 #, python-format
 msgid "%(count)s transaction updated successfully"
 msgid_plural "%(count)s transactions updated successfully"
@@ -3010,7 +3010,7 @@ msgid "Convert into quick transaction"
 msgstr "編輯快速交易"
 
 #: apps/transactions/views/conversions.py:114
-#: apps/transactions/views/recurring_transactions.py:112
+#: apps/transactions/views/recurring_transactions.py:116
 msgid "Recurring Transaction added successfully"
 msgstr "成功新增定期扣款"
 
@@ -3021,7 +3021,7 @@ msgid "Convert into recurring transaction"
 msgstr "編輯重複交易"
 
 #: apps/transactions/views/conversions.py:155
-#: apps/transactions/views/installment_plans.py:87
+#: apps/transactions/views/installment_plans.py:91
 msgid "Installment Plan added successfully"
 msgstr "成功新增分期付款計劃"
 
@@ -3053,15 +3053,15 @@ msgstr "成功更新實體"
 msgid "Entity deleted successfully"
 msgstr "成功刪除實體"
 
-#: apps/transactions/views/installment_plans.py:115
+#: apps/transactions/views/installment_plans.py:119
 msgid "Installment Plan updated successfully"
 msgstr "成功更新分期付款計劃"
 
-#: apps/transactions/views/installment_plans.py:140
+#: apps/transactions/views/installment_plans.py:144
 msgid "Installment Plan refreshed successfully"
 msgstr "成功重整分期付款計劃"
 
-#: apps/transactions/views/installment_plans.py:158
+#: apps/transactions/views/installment_plans.py:162
 msgid "Installment Plan deleted successfully"
 msgstr "成功刪除分期付款計劃"
 
@@ -3074,28 +3074,28 @@ msgid "Item deleted successfully"
 msgstr "成功刪除項目"
 
 #: apps/transactions/views/quick_transactions.py:165
-#: apps/transactions/views/transactions.py:157
-#: apps/transactions/views/transactions.py:344
+#: apps/transactions/views/transactions.py:173
+#: apps/transactions/views/transactions.py:362
 msgid "Transaction added successfully"
 msgstr "成功新增交易"
 
-#: apps/transactions/views/recurring_transactions.py:142
+#: apps/transactions/views/recurring_transactions.py:146
 msgid "Recurring Transaction updated successfully"
 msgstr "成功更新定期扣款"
 
-#: apps/transactions/views/recurring_transactions.py:186
+#: apps/transactions/views/recurring_transactions.py:190
 msgid "Recurring transaction unpaused successfully"
 msgstr "成功啟用定期扣款"
 
-#: apps/transactions/views/recurring_transactions.py:189
+#: apps/transactions/views/recurring_transactions.py:193
 msgid "Recurring transaction paused successfully"
 msgstr "成功暫停定期扣款"
 
-#: apps/transactions/views/recurring_transactions.py:215
+#: apps/transactions/views/recurring_transactions.py:219
 msgid "Recurring transaction finished successfully"
 msgstr "成功完成定期扣款"
 
-#: apps/transactions/views/recurring_transactions.py:235
+#: apps/transactions/views/recurring_transactions.py:239
 msgid "Recurring Transaction deleted successfully"
 msgstr "成功刪除定期扣款"
 
@@ -3111,39 +3111,39 @@ msgstr "成功更新標籤"
 msgid "Tag deleted successfully"
 msgstr "成功刪除標籤"
 
-#: apps/transactions/views/transactions.py:66
+#: apps/transactions/views/transactions.py:82
 #, fuzzy
 #| msgid "Account updated successfully"
 msgid "Attachment uploaded successfully"
 msgstr "成功更新帳戶"
 
-#: apps/transactions/views/transactions.py:117
+#: apps/transactions/views/transactions.py:133
 #, fuzzy
 #| msgid "Account deleted successfully"
 msgid "Attachment deleted successfully"
 msgstr "成功刪除帳戶"
 
-#: apps/transactions/views/transactions.py:371
+#: apps/transactions/views/transactions.py:389
 msgid "Transaction updated successfully"
 msgstr "成功更新交易"
 
-#: apps/transactions/views/transactions.py:451
+#: apps/transactions/views/transactions.py:469
 msgid "Transaction duplicated successfully"
 msgstr "成功複製交易"
 
-#: apps/transactions/views/transactions.py:499
+#: apps/transactions/views/transactions.py:517
 msgid "Transaction deleted successfully"
 msgstr "成功刪除交易"
 
-#: apps/transactions/views/transactions.py:529
+#: apps/transactions/views/transactions.py:547
 msgid "Transaction restored successfully"
 msgstr "成功復原交易"
 
-#: apps/transactions/views/transactions.py:555
+#: apps/transactions/views/transactions.py:573
 msgid "Transfer added successfully"
 msgstr "成功新增轉帳"
 
-#: apps/transactions/views/transactions.py:585
+#: apps/transactions/views/transactions.py:603
 #, fuzzy
 #| msgid "Transfer added successfully"
 msgid "Transfer updated successfully"
@@ -3805,7 +3805,7 @@ msgstr "星期日"
 msgid "Transactions on"
 msgstr "交易時間"
 
-#: templates/calendar_view/fragments/list_transactions.html:13
+#: templates/calendar_view/fragments/list_transactions.html:14
 msgid "No transactions on this date"
 msgstr "本日沒有交易"
 
@@ -4103,8 +4103,8 @@ msgid "No entries for this DCA"
 msgstr "這個定期定額沒有投入"
 
 #: templates/dca/fragments/strategy/details.html:120
-#: templates/monthly_overview/fragments/list.html:61
-#: templates/transactions/fragments/list_all.html:61
+#: templates/monthly_overview/fragments/list.html:17
+#: templates/transactions/fragments/list_all.html:17
 msgid "Try adding one"
 msgstr "試著增加一個"
 
@@ -4225,7 +4225,7 @@ msgstr "沒有匯率"
 
 #: templates/exchange_rates/fragments/table.html:56
 #: templates/exchange_rates_services/fragments/table.html:57
-#: templates/transactions/fragments/list_all.html:72
+#: templates/transactions/fragments/list_all.html:28
 msgid "Page navigation"
 msgstr "頁面導覽"
 
@@ -4829,6 +4829,18 @@ msgstr ""
 msgid "/yr"
 msgstr ""
 
+#: templates/investments/fragments/_rebalance_move.html:3
+#: templates/investments/fragments/detail.html:146
+#, fuzzy
+#| msgid "By"
+msgid "Buy"
+msgstr "由"
+
+#: templates/investments/fragments/_rebalance_move.html:5
+#: templates/investments/fragments/detail.html:147
+msgid "Sell"
+msgstr ""
+
 #: templates/investments/fragments/_totals.html:5
 msgid "Portfolio value"
 msgstr ""
@@ -4939,18 +4951,6 @@ msgstr "警告"
 #: templates/investments/fragments/detail.html:145
 #: templates/investments/fragments/detail.html:210
 msgid "Average cost"
-msgstr ""
-
-#: templates/investments/fragments/detail.html:146
-#: templates/investments/fragments/rebalance.html:40
-#, fuzzy
-#| msgid "By"
-msgid "Buy"
-msgstr "由"
-
-#: templates/investments/fragments/detail.html:147
-#: templates/investments/fragments/rebalance.html:42
-msgid "Sell"
 msgstr ""
 
 #: templates/investments/fragments/detail.html:191
@@ -5075,10 +5075,6 @@ msgstr ""
 
 #: templates/investments/fragments/rebalance.html:26
 msgid "To reach the target"
-msgstr ""
-
-#: templates/investments/fragments/rebalance.html:54
-msgid "Left out: investments without an asset class or a target"
 msgstr ""
 
 #: templates/layouts/base.html:38
@@ -5236,11 +5232,6 @@ msgid "Item"
 msgstr "項目"
 
 #: templates/monthly_overview/fragments/list.html:16
-#: templates/transactions/fragments/list_all.html:16
-msgid "late"
-msgstr ""
-
-#: templates/monthly_overview/fragments/list.html:60
 msgid "No transactions this month"
 msgstr "這個月沒有交易"
 
@@ -6126,6 +6117,10 @@ msgstr "增加標籤"
 msgid "Edit tag"
 msgstr "編輯標籤"
 
+#: templates/transactions/fragments/_divider.html:11
+msgid "late"
+msgstr ""
+
 #: templates/transactions/fragments/add.html:5
 #: templates/transactions/pages/add.html:5
 msgid "New transaction"
@@ -6239,7 +6234,7 @@ msgstr ""
 msgid "No saved presets"
 msgstr "尚未設定任何設定組"
 
-#: templates/transactions/fragments/list_all.html:60
+#: templates/transactions/fragments/list_all.html:16
 msgid "No transactions found"
 msgstr "沒有發現交易"
 
