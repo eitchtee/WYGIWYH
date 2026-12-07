@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 18:39+0000\n"
-"PO-Revision-Date: 2026-11-19 05:58+0000\n"
+"PO-Revision-Date: 2026-12-07 05:58+0000\n"
 "Last-Translator: Dimitri Decrock <dj.flashpower@gmail.com>\n"
 "Language-Team: Dutch <https://translations.herculino.com/projects/wygiwyh/"
 "app/nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: apps/accounts/forms.py:33
 msgid "Group name"
@@ -460,30 +460,27 @@ msgid "Only transaction imports can use an account."
 msgstr "Alleen bij transactie-importen kan een rekening worden gebruikt."
 
 #: apps/api/serializers/splits.py:40
-#, fuzzy, python-format
-#| msgid "%(value)s is not a non-negative number"
+#, python-format
 msgid "%(name)s is not part of this event."
-msgstr "%(value)s is geen niet-negatief getal"
+msgstr "%(name)s maakt geen deel uit van dit evenement."
 
 #: apps/api/serializers/splits.py:44
 #, python-format
 msgid "%(name)s is inactive."
-msgstr ""
+msgstr "%(name)s is inactief."
 
 #: apps/api/serializers/splits.py:90 apps/api/serializers/splits.py:232
 #: apps/api/serializers/splits.py:327
-#, fuzzy
-#| msgid "Unchanged"
 msgid "Can't be changed."
-msgstr "Ongewijzigd"
+msgstr "Kan niet worden gewijzigd."
 
 #: apps/api/serializers/splits.py:93 apps/splits/views.py:636
 msgid "The event creator cannot be deactivated."
-msgstr ""
+msgstr "De maker van het evenement kan niet worden gedeactiveerd."
 
 #: apps/api/serializers/splits.py:102
 msgid "Already in this event."
-msgstr ""
+msgstr "Al aangemeld voor dit evenement."
 
 #: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:72
 #: apps/api/serializers/transactions.py:222 apps/dca/forms.py:298
@@ -492,40 +489,38 @@ msgid "This field is required."
 msgstr "Dit veld is verplicht."
 
 #: apps/api/serializers/splits.py:117 apps/splits/forms.py:147
-#, fuzzy, python-format
-#| msgid "A value for this field already exists in the rule."
+#, python-format
 msgid "A participant named '%(name)s' already exists in this event."
-msgstr "Een waarde voor dit veld bestaat al in de regel."
+msgstr "Er bestaat al een deelnemer genaamd '%(name)s' in dit evenement."
 
 #: apps/api/serializers/splits.py:165 apps/splits/forms.py:77
 msgid "The currency can't be changed after expenses or payments are added."
 msgstr ""
+"De valuta kan niet worden gewijzigd nadat er uitgaven of betalingen zijn "
+"toegevoegd."
 
 #: apps/api/serializers/splits.py:251
 msgid "Required unless split_type is EQUAL."
-msgstr ""
+msgstr "Vereist tenzij split_type GELIJK is."
 
 #: apps/api/serializers/splits.py:258
-#, fuzzy
-#| msgid "Required when an account is set."
 msgid "Required when changing split_type."
-msgstr "Vereist wanneer een account is ingesteld."
+msgstr "Vereist bij het wijzigen van split_type."
 
 #: apps/api/serializers/splits.py:277
 #, python-format
 msgid "Participant %(id)s is not part of this event."
-msgstr ""
+msgstr "Deelnemer %(id)s maakt geen deel uit van dit evenement."
 
 #: apps/api/serializers/splits.py:334 apps/splits/forms.py:296
 #: apps/splits/models.py:371
-#, fuzzy
-#| msgid "From and To accounts must be different."
 msgid "Sender and recipient must be different participants."
-msgstr "Van en Naar rekening moeten verschillend zijn."
+msgstr "Afzender en ontvanger moeten verschillende deelnemers zijn."
 
 #: apps/api/serializers/splits.py:339 apps/splits/forms.py:305
 msgid "You can only record payments you sent or received."
 msgstr ""
+"Je kunt alleen betalingen registreren die je hebt verstuurd of ontvangen."
 
 #: apps/api/serializers/transactions.py:56
 msgid "Transfers can't have sub-transactions."
@@ -543,14 +538,12 @@ msgid "Either 'date' or 'reference_date' must be provided."
 msgstr "'datum' of 'referentiedatum' moet worden opgegeven."
 
 #: apps/api/views/splits.py:33
-#, fuzzy
-#| msgid "Only the owner can change this"
 msgid "Only the event organizer can do this."
-msgstr "Alleen de eigenaar kan dit wijzigen"
+msgstr "Alleen de organisator van het evenement kan dit doen."
 
 #: apps/api/views/splits.py:127
 msgid "The organizer can't leave their own event."
-msgstr ""
+msgstr "De organisator kan het eigen evenement niet verlaten."
 
 #: apps/api/views/splits.py:158
 #, python-format
@@ -558,10 +551,14 @@ msgid ""
 "%(name)s has expenses or payments and can't be removed. Deactivate them "
 "instead."
 msgstr ""
+"%(name)s heeft uitgaven of betalingen en kan niet worden verwijderd. "
+"Deactiveer deze in plaats daarvan."
 
 #: apps/api/views/splits.py:170
 msgid "Only the organizer, whoever added it, or whoever paid can change this."
 msgstr ""
+"Alleen de organisator, degene die het heeft toegevoegd of degene die heeft "
+"betaald, kan dit wijzigen."
 
 #: apps/bank_sync/forms.py:88
 #, python-format
@@ -1415,16 +1412,12 @@ msgstr "DCA"
 #: templates/splits/pages/event_index.html:4
 #: templates/splits/pages/external_base.html:12
 #: templates/splits/pages/external_event_detail.html:4
-#, fuzzy
-#| msgid "Expenses"
 msgid "Split Expenses"
-msgstr "Uitgaven"
+msgstr "Uitgaven verdelen"
 
 #: apps/export_app/forms.py:102
-#, fuzzy
-#| msgid "Includes the providers' API keys"
 msgid "Includes the events' share links"
-msgstr "Bevat de API-sleutels van de aanbieders"
+msgstr "Bevat de deellinks van de evenementen"
 
 #: apps/export_app/forms.py:108 apps/export_app/forms.py:164
 #: templates/import_app/fragments/profiles/list.html:21
@@ -1464,26 +1457,23 @@ msgstr "Bewerk of maak verrichtingsregel acties"
 
 #: apps/export_app/forms.py:152 apps/splits/models.py:57
 msgid "Split Events"
-msgstr ""
+msgstr "Gesplitste evenementen"
 
 #: apps/export_app/forms.py:154 apps/splits/models.py:122
 msgid "Split Participants"
-msgstr ""
+msgstr "Deelnemers opsplitsen"
 
 #: apps/export_app/forms.py:158 apps/splits/models.py:301
 msgid "Split Expense Shares"
-msgstr ""
+msgstr "Gedeelde uitgaven"
 
 #: apps/export_app/forms.py:160 apps/splits/models.py:355
-#, fuzzy
 msgid "Split Payments"
-msgstr "Beheer"
+msgstr "Gesplitste betalingen"
 
 #: apps/export_app/forms.py:162 apps/splits/models.py:520
-#, fuzzy
-#| msgid "Edit transaction actions"
 msgid "Split Transaction Links"
-msgstr "Bewerk verrichtingsregel acties"
+msgstr "Links voor gesplitste transacties"
 
 #: apps/export_app/forms.py:180
 msgid "Please upload either a ZIP file or at least one CSV file"
@@ -1982,19 +1972,19 @@ msgstr "Verrichting Bijwerken Of Maken succesvol verwijderd"
 #: apps/splits/forms.py:45
 #, python-format
 msgid "%(name)s (inactive)"
-msgstr ""
+msgstr "%(name)s (inactief)"
 
 #: apps/splits/forms.py:108 apps/splits/models.py:98
 msgid "WYGIWYH User"
-msgstr ""
+msgstr "WYGIWYH-gebruiker"
 
 #: apps/splits/forms.py:134
 msgid "e.g. Alex"
-msgstr ""
+msgstr "bijv. Alex"
 
 #: apps/splits/forms.py:144
 msgid "Name cannot be empty."
-msgstr ""
+msgstr "Naam mag niet leeg zijn."
 
 #: apps/splits/forms.py:156 apps/splits/forms.py:256 apps/splits/forms.py:313
 #: apps/transactions/forms.py:356 templates/cotton/transaction/item.html:186
@@ -2004,67 +1994,53 @@ msgstr "Bijlagen"
 
 #: apps/splits/forms.py:157
 msgid "Optional receipts or files."
-msgstr ""
+msgstr "Optionele bonnetjes of bestanden."
 
 #: apps/splits/forms.py:197 apps/splits/forms.py:285
 #, python-format
 msgid "Amount (%(code)s)"
-msgstr ""
+msgstr "Bedrag (%(code)s)"
 
 #: apps/splits/forms.py:240
 #, python-format
 msgid "Invalid split value for %(name)s."
-msgstr ""
+msgstr "Ongeldige splitsingswaarde voor %(name)s."
 
 #: apps/splits/forms.py:257
 msgid "Optional proof of payment."
-msgstr ""
+msgstr "Optioneel betalingsbewijs."
 
 #: apps/splits/forms.py:336
-#, fuzzy
-#| msgid "Create transaction"
 msgid "Create new WYGIWYH transaction"
-msgstr "Maak verrichtingen"
+msgstr "Maak een nieuwe WYGIWYH-transactie"
 
 #: apps/splits/forms.py:337
-#, fuzzy
-#| msgid "Match existing transactions"
 msgid "Link existing WYGIWYH transaction"
-msgstr "Bestaande transacties koppelen"
+msgstr "Bestaande WYGIWYH-transactie koppelen"
 
 #: apps/splits/forms.py:343
-#, fuzzy
-#| msgid "Actions"
 msgid "Action"
-msgstr "Acties"
+msgstr "Actie"
 
 #: apps/splits/forms.py:394 templates/includes/transactions_bulk_actions.html:9
 msgid "Mark as paid"
 msgstr "Markeren als betaald"
 
 #: apps/splits/forms.py:410
-#, fuzzy
-#| msgid "Type to search for a transaction"
 msgid "Type to search for a transaction to link"
-msgstr "Type om een transactie te zoeken"
+msgstr "Typ om een transactie te zoeken die je wilt koppelen"
 
 #: apps/splits/forms.py:453
-#, fuzzy
-#| msgid "Asset account"
 msgid "Please select an account."
-msgstr "Vermogensrekening"
+msgstr "Selecteer een account."
 
 #: apps/splits/forms.py:455
-#, fuzzy
-#| msgid "The rate must be greater than zero."
 msgid "Amount must be greater than zero."
-msgstr "Het tarief moet groter zijn dan nul."
+msgstr "Het bedrag moet groter zijn dan nul."
 
 #: apps/splits/forms.py:463
-#, fuzzy
-#| msgid "No deleted transactions to show"
 msgid "Please select a transaction to link."
-msgstr "Geen verwijderde verrichtingen om te tonen"
+msgstr "Selecteer een transactie om te koppelen."
 
 #: apps/splits/forms.py:468
 #, fuzzy, python-format
