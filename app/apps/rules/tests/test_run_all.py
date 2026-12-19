@@ -1,12 +1,16 @@
 """Running rules by hand against all existing transactions."""
 
+import asyncio
 from datetime import date
 from decimal import Decimal
 from unittest.mock import patch
 
+from asgiref.sync import sync_to_async
 from django.contrib.auth import get_user_model
+from django.db import connection, connections
 from django.test import TransactionTestCase, override_settings
 from django.urls import reverse
+from procrastinate.contrib.django import app
 from procrastinate.exceptions import AlreadyEnqueued
 
 from apps.accounts.models import Account
@@ -17,7 +21,7 @@ from apps.rules.models import (
     TransactionRuleAction,
     UpdateOrCreateTransactionRuleAction,
 )
-from apps.rules.tasks import run_rules_on_all_transactions
+from apps.rules.tasks import fail_stalled_rule_runs, run_rules_on_all_transactions
 from apps.transactions.models import Transaction, TransactionTag
 
 HTMX = {"HTTP_HX_REQUEST": "true"}
@@ -344,3 +348,63 @@ class RunRulesViewTests(RunRulesTestMixin, TransactionTestCase):
                 reverse("transaction_rule_view", args=[rule.id]), **HTMX
             )
             assertion(view, f"{reverse('rules_run')}?rule={rule.id}")
+
+
+class FailStalledRuleRunsTests(RunRulesTestMixin, TransactionTestCase):
+    def start_job(self, run, worker_id=None):
+        lock = f"run_rules_on_all_transactions_{run.owner_id}"
+        job_id = run_rules_on_all_transactions.configure(
+            lock=lock, queueing_lock=lock
+        ).defer(run_id=run.id)
+        run.status = RuleRun.Status.PROCESSING
+        run.save()
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "UPDATE procrastinate_jobs SET status = 'doing', worker_id = %s "
+                "WHERE id = %s",
+                [worker_id, job_id],
+            )
+        return job_id
+
+    def job_status(self, job_id):
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT status FROM procrastinate_jobs WHERE id = %s", [job_id]
+            )
+            return cursor.fetchone()[0]
+
+    async def check_stalled_runs(self):
+        # The worker's connector, as in production: Django's returns job args as text
+        connector = app.connector.get_worker_connector()
+        await connector.open_async()
+        try:
+            with app.replace_connector(connector):
+                await fail_stalled_rule_runs(timestamp=0)
+        finally:
+            await connector.close_async()
+            # The ORM ran in sync_to_async's thread, whose connection would block teardown
+            await sync_to_async(connections.close_all)()
+
+    def test_fails_runs_whose_worker_died_and_keeps_live_ones(self):
+        # A worker that was pruned leaves its job "doing" with no worker
+        dead_run = self.make_run()
+        dead_job = self.start_job(dead_run)
+
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO procrastinate_workers DEFAULT VALUES RETURNING id"
+            )
+            live_worker = cursor.fetchone()[0]
+        live_run = self.make_run(owner=self.other_user)
+        live_job = self.start_job(live_run, worker_id=live_worker)
+
+        # Selector loop: psycopg's async mode doesn't support Windows' default loop
+        asyncio.run(self.check_stalled_runs(), loop_factory=asyncio.SelectorEventLoop)
+
+        dead_run.refresh_from_db()
+        live_run.refresh_from_db()
+        self.assertEqual(dead_run.status, RuleRun.Status.FAILED)
+        self.assertIsNotNone(dead_run.finished_at)
+        self.assertEqual(self.job_status(dead_job), "failed")
+        self.assertEqual(live_run.status, RuleRun.Status.PROCESSING)
+        self.assertEqual(self.job_status(live_job), "doing")

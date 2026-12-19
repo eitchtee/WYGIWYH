@@ -18,6 +18,7 @@ from django.db import transaction as db_transaction
 from django.forms import model_to_dict
 from django.utils import timezone
 from procrastinate.contrib.django import app
+from procrastinate.jobs import Status as JobStatus
 from simpleeval import EvalWithCompoundTypes
 
 from apps.accounts.models import Account
@@ -958,6 +959,32 @@ def run_rules_on_all_transactions(run_id: int):
     finally:
         run.finished_at = timezone.now()
         run.save()
+
+
+@app.periodic(cron="*/5 * * * *")
+@app.task(
+    lock="fail_stalled_rule_runs",
+    queueing_lock="fail_stalled_rule_runs",
+    name="fail_stalled_rule_runs",
+)
+async def fail_stalled_rule_runs(timestamp):
+    """
+    Fails rule runs whose worker died mid-run, which also releases their job lock.
+    They aren't retried: rules already applied would run again, and "update or
+    create" actions would make duplicates.
+    """
+    stalled_jobs = await app.job_manager.get_stalled_jobs(
+        task_name="run_rules_on_all_transactions"
+    )
+    for job in stalled_jobs:
+        await app.job_manager.finish_job_by_id_async(
+            job_id=job.id, status=JobStatus.FAILED, delete_job=False
+        )
+        await RuleRun.objects.filter(
+            id=job.task_kwargs.get("run_id"),
+            status__in=[RuleRun.Status.QUEUED, RuleRun.Status.PROCESSING],
+        ).aupdate(status=RuleRun.Status.FAILED, finished_at=timezone.now())
+        logger.warning(f"Failed stalled rule run job {job.id}: {job.task_kwargs}")
 
 
 def _apply_run(run: RuleRun):
