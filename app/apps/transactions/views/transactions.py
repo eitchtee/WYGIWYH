@@ -5,6 +5,7 @@ from copy import deepcopy
 from apps.common.decorators.demo import disabled_on_demo
 from apps.common.decorators.htmx import only_htmx
 from apps.rules.signals import transaction_created, transaction_updated
+from apps.splits.views import INLINE_SAFE_CONTENT_TYPES
 from apps.transactions.filters import TransactionsFilter
 from apps.transactions.forms import (
     BulkEditTransactionForm,
@@ -115,7 +116,8 @@ def transaction_attachment_download(request, attachment_id):
     attachment = _get_accessible_attachment_or_404(attachment_id)
     return FileResponse(
         attachment.file.open("rb"),
-        as_attachment=False,
+        # Uploaded by any user with access to the account, so never render HTML/SVG inline
+        as_attachment=attachment.content_type not in INLINE_SAFE_CONTENT_TYPES,
         filename=attachment.original_name,
         content_type=attachment.content_type or "application/octet-stream",
     )
