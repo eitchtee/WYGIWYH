@@ -182,7 +182,8 @@ def check_for_transaction_rules(
 
     def _log(message: str, level="info"):
         if level == "error":
-            errors.append(str(sys.exc_info()[1] or message))
+            # Exceptions like KeyError() or AssertionError() stringify to ""
+            errors.append(str(sys.exc_info()[1] or "") or message)
 
         if dry_run:
             if logs is not None:
