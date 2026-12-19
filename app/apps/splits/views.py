@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction as db_transaction
-from django.http import FileResponse, Http404, HttpResponse
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -12,6 +12,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_http_methods
 
 from apps.common.decorators.htmx import only_htmx
+from apps.common.utils.attachments import attachment_response
 from apps.splits.auth import (
     SplitActor,
     accessible_events,
@@ -925,24 +926,10 @@ def _handle_payment_delete(request, actor: SplitActor, payment_id: int):
     )
 
 
-INLINE_SAFE_CONTENT_TYPES = {
-    "application/pdf",
-    "image/gif",
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-}
-
-
 def _handle_attachment_download(actor: SplitActor, attachment_id):
     att = get_object_or_404(SplitAttachment, id=attachment_id, event=actor.event)
     # Anonymous external participants upload these, so never render HTML/SVG inline
-    return FileResponse(
-        att.file.open("rb"),
-        as_attachment=att.content_type not in INLINE_SAFE_CONTENT_TYPES,
-        filename=att.original_name,
-        content_type=att.content_type or "application/octet-stream",
-    )
+    return attachment_response(att.file, att.original_name, att.content_type)
 
 
 def _handle_attachment_delete(request, actor: SplitActor, attachment_id):

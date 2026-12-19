@@ -5,7 +5,7 @@ from copy import deepcopy
 from apps.common.decorators.demo import disabled_on_demo
 from apps.common.decorators.htmx import only_htmx
 from apps.rules.signals import transaction_created, transaction_updated
-from apps.splits.views import INLINE_SAFE_CONTENT_TYPES
+from apps.common.utils.attachments import attachment_response
 from apps.transactions.filters import TransactionsFilter
 from apps.transactions.forms import (
     BulkEditTransactionForm,
@@ -32,7 +32,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction as db_transaction
 from django.db.models import Case, F, IntegerField, Q, Value, When
-from django.http import FileResponse, Http404, HttpResponse, JsonResponse, QueryDict
+from django.http import Http404, HttpResponse, JsonResponse, QueryDict
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -114,12 +114,9 @@ def transaction_attachments_list(request, transaction_id):
 @require_http_methods(["GET"])
 def transaction_attachment_download(request, attachment_id):
     attachment = _get_accessible_attachment_or_404(attachment_id)
-    return FileResponse(
-        attachment.file.open("rb"),
-        # Uploaded by any user with access to the account, so never render HTML/SVG inline
-        as_attachment=attachment.content_type not in INLINE_SAFE_CONTENT_TYPES,
-        filename=attachment.original_name,
-        content_type=attachment.content_type or "application/octet-stream",
+    # Uploaded by any user with access to the account, so never render HTML/SVG inline
+    return attachment_response(
+        attachment.file, attachment.original_name, attachment.content_type
     )
 
 
