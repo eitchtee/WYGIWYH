@@ -1,21 +1,62 @@
 import logging
 from decimal import Decimal
 
+from django.core.exceptions import FieldDoesNotExist
 from django.db.models import Sum, Value, DecimalField, Case, When, F
 from django.db.models.functions import Coalesce
 
+from apps.accounts.models import Account
 from apps.transactions.models import (
     Transaction,
 )
 
 logger = logging.getLogger(__name__)
 
+# Relations a rule expression may traverse. The manager only scopes the starting
+# Transaction rows, so any other hop (owner, shared_with, reverse relations...)
+# could join into data outside the rule owner's visibility. A relation not listed
+# here may still be compared directly (e.g. owner=1, installment_plan__isnull=True).
+ALLOWED_RELATIONS = {
+    Transaction: {"account", "category", "tags", "entities"},
+    Account: {"group", "currency", "exchange_currency"},
+}
+
+
+def _check_lookup(lookup):
+    model = Transaction
+    parts = lookup.split("__")
+    for i, part in enumerate(parts):
+        try:
+            field = model._meta.get_field(
+                model._meta.pk.name if part == "pk" else part
+            )
+        except FieldDoesNotExist:
+            return  # Django treats the rest as lookups/transforms, not fields
+        if not field.is_relation:
+            continue
+        if part in ALLOWED_RELATIONS.get(model, ()):
+            model = field.related_model
+            continue
+        # Disallowed relation: only a direct comparison/lookup on it is allowed.
+        rest = parts[i + 1 :]
+        if rest:
+            try:
+                field.related_model._meta.get_field(rest[0])
+            except FieldDoesNotExist:
+                return
+            raise ValueError(f"Lookup '{lookup}' is not allowed in rules")
+        return
+
 
 class TransactionsGetter:
     def __init__(self, **filters):
+        for lookup in filters:
+            _check_lookup(lookup)
         self.__queryset = Transaction.objects.filter(**filters)
 
     def exclude(self, **exclude_filters):
+        for lookup in exclude_filters:
+            _check_lookup(lookup)
         self.__queryset = self.__queryset.exclude(**exclude_filters)
 
         return self
