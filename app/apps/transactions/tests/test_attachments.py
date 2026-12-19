@@ -218,3 +218,28 @@ class TransactionAttachmentTests(TestCase):
         self.assertFalse(
             TransactionAttachment.objects.filter(id=attachment.id).exists()
         )
+
+    def test_active_content_attachments_are_forced_to_download(self):
+        # GHSA-5prf-fxr8-2352: a shared-account user could upload HTML/SVG that ran on the app origin
+        self.client.force_login(self.user1)
+        for name, content_type, inline in [
+            ("receipt.pdf", "text/html", False),
+            ("logo.svg", "image/svg+xml", False),
+            ("receipt.pdf", "application/pdf", True),
+            ("photo.png", "image/png", True),
+        ]:
+            with self.subTest(content_type=content_type):
+                attachment = TransactionAttachment.objects.create(
+                    transaction=self.transaction,
+                    file=SimpleUploadedFile(name, b"<script>alert(1)</script>"),
+                    content_type=content_type,
+                    uploaded_by=self.user1,
+                )
+                response = self.client.get(
+                    reverse(
+                        "transaction_attachment_download",
+                        kwargs={"attachment_id": attachment.id},
+                    )
+                )
+                disposition = response["Content-Disposition"]
+                self.assertEqual(disposition.startswith("inline"), inline, disposition)
