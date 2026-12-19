@@ -12,6 +12,7 @@ from apps.accounts.forms import AccountBalanceFormSet, ReconciliationCutoffForm
 from apps.accounts.models import Account, Transaction
 from apps.accounts.services import get_account_balance
 from apps.common.decorators.htmx import only_htmx
+from apps.rules.signals import transaction_created
 
 
 @only_htmx
@@ -41,6 +42,7 @@ def account_reconciliation(request):
         formset = AccountBalanceFormSet(request.POST, initial=initial_data)
         if formset.is_valid() and cutoff.is_valid():
             adjustment_date, adjustment_reference_date = cutoff.adjustment_dates()
+            created_transactions = []
             with transaction.atomic():
                 for form in formset:
                     if form.is_valid():
@@ -75,6 +77,12 @@ def account_reconciliation(request):
                             )
 
                             new_transaction.tags.set(tags)
+                            created_transactions.append(new_transaction)
+
+            # Like any other new transaction, run the user's rules and auto-tagging
+            # on the adjustments, once they and their tags are committed
+            for new_transaction in created_transactions:
+                transaction_created.send(sender=new_transaction)
 
             messages.success(
                 request, _("Account balances have been reconciled successfully")

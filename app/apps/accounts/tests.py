@@ -1,5 +1,6 @@
 from datetime import date
 from decimal import Decimal
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
@@ -325,3 +326,26 @@ class AccountReconciliationCutoffViewTests(TestCase):
         self.assertFalse(
             self.Transaction.objects.filter(description="Balance reconciliation").exists()
         )
+
+    @patch("apps.rules.signals.check_for_transaction_rules.defer")
+    def test_post_triggers_rules_for_adjustment(self, defer):
+        self.post({"cutoff-mode": "date", "cutoff-date": "2026-10-15"}, "-25")
+        adj = self.adjustment()
+        defer.assert_called_once()
+        self.assertEqual(defer.call_args.kwargs["instance_id"], adj.id)
+        self.assertEqual(defer.call_args.kwargs["signal"], "transaction_created")
+        self.assertEqual(defer.call_args.kwargs["user_id"], self.user.id)
+
+    @patch("apps.rules.signals.check_for_transaction_rules.defer")
+    def test_post_without_difference_does_not_trigger_rules(self, defer):
+        # Balance up to Oct 15 is already -10, so nothing is created.
+        self.post({"cutoff-mode": "date", "cutoff-date": "2026-10-15"}, "-10")
+        self.assertFalse(
+            self.Transaction.objects.filter(description="Balance reconciliation").exists()
+        )
+        defer.assert_not_called()
+
+    @patch("apps.rules.signals.check_for_transaction_rules.defer")
+    def test_post_with_invalid_cutoff_does_not_trigger_rules(self, defer):
+        self.post({"cutoff-mode": "date", "cutoff-date": "garbage"}, "5")
+        defer.assert_not_called()
