@@ -320,7 +320,7 @@ class TransactionSerializer(SubTransactionsMixin, serializers.ModelSerializer):
 
 class QuickTransactionSerializer(SubTransactionsMixin, serializers.ModelSerializer):
     sub_transactions = SubTransactionSerializer(many=True, required=False)
-    category: str | int = TransactionCategoryField(required=False)
+    category: str | int = TransactionCategoryField(required=False, allow_null=True)
     tags: str | int = TransactionTagField(required=False)
     entities: str | int = TransactionEntityField(required=False)
 
@@ -345,6 +345,10 @@ class QuickTransactionSerializer(SubTransactionsMixin, serializers.ModelSerializ
             "internal_note",
             "internal_id",
         ]
+        extra_kwargs = {
+            "amount": {"min_value": 0},
+            "to_amount": {"min_value": 0},
+        }
 
     def is_transfer(self, data):
         type_ = data.get("type", getattr(self.instance, "type", None))
@@ -372,4 +376,3 @@ class QuickTransactionSerializer(SubTransactionsMixin, serializers.ModelSerializ
                     {"to_account": _("From and To accounts must be different.")}
                 )
         return super().validate(attrs)
-

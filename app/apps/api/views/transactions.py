@@ -280,6 +280,8 @@ class RecurringTransactionViewSet(viewsets.ModelViewSet):
 
 
 class QuickTransactionViewSet(viewsets.ModelViewSet):
+    """Saved templates that create a transaction or transfer in one step, through `use`. `amount` is required unless `sub_transactions` is sent; then it's their sum."""
+
     queryset = QuickTransaction.objects.all()
     serializer_class = QuickTransactionSerializer
     filterset_fields = {
@@ -297,16 +299,21 @@ class QuickTransactionViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return QuickTransaction.objects.prefetch_related("sub_transactions")
 
+    @extend_schema(
+        summary="Create a transaction from a quick transaction",
+        description=(
+            "Creates the transaction with today's date and returns it. A transfer "
+            "creates both sides and returns the expense; `linked_transaction` is the income."
+        ),
+        request=None,
+        responses={201: TransactionSerializer},
+    )
     @action(detail=True, methods=["post"], serializer_class=TransactionSerializer)
     def use(self, request, pk=None):
-        """Creates today's transaction from this quick transaction, like its button
-        in the app. For a transfer, returns the "from" (expense) side."""
         new_transaction, to_transaction = self.get_object().create_transaction()
         transaction_created.send(sender=new_transaction)
         if to_transaction:
             transaction_created.send(sender=to_transaction)
         return Response(
-            TransactionSerializer(new_transaction, context=self.get_serializer_context()).data,
-            status=status.HTTP_201_CREATED,
+            self.get_serializer(new_transaction).data, status=status.HTTP_201_CREATED
         )
-

@@ -552,7 +552,7 @@ TOOLS = [
         "name": "search_api",
         "description": (
             "Finds REST API endpoints for anything the other tools don't cover: recurring "
-            "transactions, installment plans, currencies, exchange rates, account groups, "
+            "and quick transactions, installment plans, currencies, exchange rates, account groups, "
             "investment classes, DCA strategies, import runs. Returns each match's method, path, "
             "parameters and JSON body schema, to use with call_api. Without a query, lists every endpoint."
         ),

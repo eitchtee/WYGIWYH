@@ -349,6 +349,8 @@ class SubTransactionApiTests(TestCase):
             ({"name": "Move", "type": "TR", "to_account": self.account.id}, "to_account"),
             ({"name": "Move", "type": "TR", "to_account": other.id,
               "sub_transactions": [{"name": "X", "amount": "1"}]}, "sub_transactions"),
+            ({"name": "Refund", "type": "EX", "amount": "-5"}, "amount"),
+            ({"name": "Move", "type": "TR", "to_account": other.id, "to_amount": "-5"}, "to_amount"),
         ):
             with self.subTest(data=data):
                 response = self.api.post("/api/quick-transactions/", {**base, **data}, format="json")
@@ -364,3 +366,15 @@ class SubTransactionApiTests(TestCase):
         self.assertEqual(response.status_code, 201, response.data)
         self.assertTrue(response.data["linked_transaction"])
 
+    def test_quick_transaction_category_can_be_cleared(self):
+        response = self.api.post(
+            "/api/quick-transactions/",
+            {"name": "Lunch", "account": self.account.id, "type": "EX", "amount": "5", "category": "Food"},
+            format="json",
+        )
+        self.assertEqual(response.data["category"]["name"], "Food")
+        response = self.api.patch(
+            f"/api/quick-transactions/{response.data['id']}/", {"category": None}, format="json"
+        )
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertIsNone(response.data["category"])
