@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 07:08+0000\n"
+"POT-Creation-Date: 2026-12-22 14:21+0000\n"
 "PO-Revision-Date: 2026-01-10 03:09+0000\n"
 "Last-Translator: Herculino Trotta <netotrotta@gmail.com>\n"
 "Language-Team: Hungarian <https://translations.herculino.com/projects/"
@@ -474,8 +474,9 @@ msgstr ""
 msgid "Already in this event."
 msgstr ""
 
-#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:72
-#: apps/api/serializers/transactions.py:222 apps/dca/forms.py:298
+#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:73
+#: apps/api/serializers/transactions.py:223
+#: apps/api/serializers/transactions.py:372 apps/dca/forms.py:298
 #: apps/transactions/models.py:1108
 msgid "This field is required."
 msgstr ""
@@ -511,17 +512,26 @@ msgstr ""
 msgid "You can only record payments you sent or received."
 msgstr ""
 
-#: apps/api/serializers/transactions.py:56
+#: apps/api/serializers/transactions.py:57
 msgid "Transfers can't have sub-transactions."
 msgstr ""
 
-#: apps/api/serializers/transactions.py:66
+#: apps/api/serializers/transactions.py:67
 msgid ""
 "The amount is the sum of the sub-transactions; send sub_transactions instead."
 msgstr ""
 
-#: apps/api/serializers/transactions.py:290
+#: apps/api/serializers/transactions.py:291
 msgid "Either 'date' or 'reference_date' must be provided."
+msgstr ""
+
+#: apps/api/serializers/transactions.py:365
+msgid "A quick transaction with this name already exists."
+msgstr ""
+
+#: apps/api/serializers/transactions.py:376 apps/dca/forms.py:322
+#: apps/transactions/forms.py:866 apps/transactions/models.py:1111
+msgid "From and To accounts must be different."
 msgstr ""
 
 #: apps/api/views/splits.py:33
@@ -1208,11 +1218,6 @@ msgstr ""
 #: apps/dca/forms.py:317
 msgid "You must provide an account."
 msgstr "Meg kell adnia egy számlát."
-
-#: apps/dca/forms.py:322 apps/transactions/forms.py:866
-#: apps/transactions/models.py:1111
-msgid "From and To accounts must be different."
-msgstr ""
 
 #: apps/dca/forms.py:344
 #, python-format
@@ -2871,11 +2876,11 @@ msgstr ""
 msgid "Quick Transaction"
 msgstr "Gyors tranzakció"
 
-#: apps/transactions/models.py:1615
+#: apps/transactions/models.py:1640
 msgid "Auto-Tagger Model"
 msgstr ""
 
-#: apps/transactions/models.py:1616
+#: apps/transactions/models.py:1641
 msgid "Auto-Tagger Models"
 msgstr ""
 
@@ -2945,7 +2950,7 @@ msgid "Category deleted successfully"
 msgstr ""
 
 #: apps/transactions/views/conversions.py:77
-#: apps/transactions/views/quick_transactions.py:46 apps/users/views.py:252
+#: apps/transactions/views/quick_transactions.py:42 apps/users/views.py:252
 msgid "Item added successfully"
 msgstr ""
 
@@ -3009,15 +3014,15 @@ msgstr ""
 msgid "Installment Plan deleted successfully"
 msgstr ""
 
-#: apps/transactions/views/quick_transactions.py:74 apps/users/views.py:284
+#: apps/transactions/views/quick_transactions.py:70 apps/users/views.py:284
 msgid "Item updated successfully"
 msgstr ""
 
-#: apps/transactions/views/quick_transactions.py:100
+#: apps/transactions/views/quick_transactions.py:96
 msgid "Item deleted successfully"
 msgstr ""
 
-#: apps/transactions/views/quick_transactions.py:165
+#: apps/transactions/views/quick_transactions.py:131
 #: apps/transactions/views/transactions.py:172
 #: apps/transactions/views/transactions.py:361
 msgid "Transaction added successfully"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 07:08+0000\n"
+"POT-Creation-Date: 2026-12-22 14:21+0000\n"
 "PO-Revision-Date: 2025-12-28 22:24+0000\n"
 "Last-Translator: icovada <federico.tabbo@networktocode.com>\n"
 "Language-Team: Italian <https://translations.herculino.com/projects/wygiwyh/"
@@ -488,8 +488,9 @@ msgstr ""
 msgid "Already in this event."
 msgstr ""
 
-#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:72
-#: apps/api/serializers/transactions.py:222 apps/dca/forms.py:298
+#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:73
+#: apps/api/serializers/transactions.py:223
+#: apps/api/serializers/transactions.py:372 apps/dca/forms.py:298
 #: apps/transactions/models.py:1108
 msgid "This field is required."
 msgstr ""
@@ -528,20 +529,31 @@ msgstr "I conti di origine e destinazione devono essere diversi."
 msgid "You can only record payments you sent or received."
 msgstr ""
 
-#: apps/api/serializers/transactions.py:56
+#: apps/api/serializers/transactions.py:57
 #, fuzzy
 #| msgid "Create transaction"
 msgid "Transfers can't have sub-transactions."
 msgstr "Crea transazione"
 
-#: apps/api/serializers/transactions.py:66
+#: apps/api/serializers/transactions.py:67
 msgid ""
 "The amount is the sum of the sub-transactions; send sub_transactions instead."
 msgstr ""
 
-#: apps/api/serializers/transactions.py:290
+#: apps/api/serializers/transactions.py:291
 msgid "Either 'date' or 'reference_date' must be provided."
 msgstr "È necessario fornire “date” o “reference_date”."
+
+#: apps/api/serializers/transactions.py:365
+#, fuzzy
+#| msgid "A user with this email address already exists."
+msgid "A quick transaction with this name already exists."
+msgstr "Esiste già un utente con questo indirizzo email."
+
+#: apps/api/serializers/transactions.py:376 apps/dca/forms.py:322
+#: apps/transactions/forms.py:866 apps/transactions/models.py:1111
+msgid "From and To accounts must be different."
+msgstr "I conti di origine e destinazione devono essere diversi."
 
 #: apps/api/views/splits.py:33
 #, fuzzy
@@ -1259,11 +1271,6 @@ msgstr "Gli importi delle transazioni sono nascosti"
 #: apps/dca/forms.py:317
 msgid "You must provide an account."
 msgstr "Devi fornire un conto."
-
-#: apps/dca/forms.py:322 apps/transactions/forms.py:866
-#: apps/transactions/models.py:1111
-msgid "From and To accounts must be different."
-msgstr "I conti di origine e destinazione devono essere diversi."
 
 #: apps/dca/forms.py:344
 #, python-format
@@ -2980,11 +2987,11 @@ msgstr "Data dell'ultimo riferimento generato"
 msgid "Quick Transaction"
 msgstr "Transazione rapida"
 
-#: apps/transactions/models.py:1615
+#: apps/transactions/models.py:1640
 msgid "Auto-Tagger Model"
 msgstr ""
 
-#: apps/transactions/models.py:1616
+#: apps/transactions/models.py:1641
 msgid "Auto-Tagger Models"
 msgstr ""
 
@@ -3054,7 +3061,7 @@ msgid "Category deleted successfully"
 msgstr "Categoria eliminata con successo"
 
 #: apps/transactions/views/conversions.py:77
-#: apps/transactions/views/quick_transactions.py:46 apps/users/views.py:252
+#: apps/transactions/views/quick_transactions.py:42 apps/users/views.py:252
 msgid "Item added successfully"
 msgstr "Elemento aggiunto con successo"
 
@@ -3120,15 +3127,15 @@ msgstr "Piano di rateizzazione aggiornato correttamente"
 msgid "Installment Plan deleted successfully"
 msgstr "Piano di rateizzazione eliminato correttamente"
 
-#: apps/transactions/views/quick_transactions.py:74 apps/users/views.py:284
+#: apps/transactions/views/quick_transactions.py:70 apps/users/views.py:284
 msgid "Item updated successfully"
 msgstr "Elemento aggiornato con successo"
 
-#: apps/transactions/views/quick_transactions.py:100
+#: apps/transactions/views/quick_transactions.py:96
 msgid "Item deleted successfully"
 msgstr "Elemento eliminato con successo"
 
-#: apps/transactions/views/quick_transactions.py:165
+#: apps/transactions/views/quick_transactions.py:131
 #: apps/transactions/views/transactions.py:172
 #: apps/transactions/views/transactions.py:361
 msgid "Transaction added successfully"

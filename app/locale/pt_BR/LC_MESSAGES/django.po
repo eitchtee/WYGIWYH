@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 07:08+0000\n"
+"POT-Creation-Date: 2026-12-22 14:21+0000\n"
 "PO-Revision-Date: 2026-11-21 21:58+0000\n"
 "Last-Translator: Herculino Trotta <netotrotta@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translations.herculino.com/"
@@ -479,8 +479,9 @@ msgstr "O criador do evento não pode ser desativado."
 msgid "Already in this event."
 msgstr "Já está neste evento."
 
-#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:72
-#: apps/api/serializers/transactions.py:222 apps/dca/forms.py:298
+#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:73
+#: apps/api/serializers/transactions.py:223
+#: apps/api/serializers/transactions.py:372 apps/dca/forms.py:298
 #: apps/transactions/models.py:1108
 msgid "This field is required."
 msgstr "Este campo é obrigatório."
@@ -518,19 +519,30 @@ msgstr "Remetente e destinatário devem ser participantes diferentes."
 msgid "You can only record payments you sent or received."
 msgstr "Você só pode registrar pagamentos que enviou ou recebeu."
 
-#: apps/api/serializers/transactions.py:56
+#: apps/api/serializers/transactions.py:57
 msgid "Transfers can't have sub-transactions."
 msgstr "Transferências não podem ter subtransações."
 
-#: apps/api/serializers/transactions.py:66
+#: apps/api/serializers/transactions.py:67
 msgid ""
 "The amount is the sum of the sub-transactions; send sub_transactions instead."
 msgstr ""
 "O valor é a soma das subtransações; envie sub_transactions em vez disso."
 
-#: apps/api/serializers/transactions.py:290
+#: apps/api/serializers/transactions.py:291
 msgid "Either 'date' or 'reference_date' must be provided."
 msgstr "É necessário fornecer “date” ou “reference_date”."
+
+#: apps/api/serializers/transactions.py:365
+#, fuzzy
+#| msgid "A user with this email address already exists."
+msgid "A quick transaction with this name already exists."
+msgstr "Já existe um usuário com esse endereço de e-mail."
+
+#: apps/api/serializers/transactions.py:376 apps/dca/forms.py:322
+#: apps/transactions/forms.py:866 apps/transactions/models.py:1111
+msgid "From and To accounts must be different."
+msgstr "As contas De e Para devem ser diferentes."
 
 #: apps/api/views/splits.py:33
 msgid "Only the event organizer can do this."
@@ -1241,11 +1253,6 @@ msgstr "A transação deve estar em %(currency)s."
 #: apps/dca/forms.py:317
 msgid "You must provide an account."
 msgstr "Você deve informar uma conta."
-
-#: apps/dca/forms.py:322 apps/transactions/forms.py:866
-#: apps/transactions/models.py:1111
-msgid "From and To accounts must be different."
-msgstr "As contas De e Para devem ser diferentes."
 
 #: apps/dca/forms.py:344
 #, python-format
@@ -2849,11 +2856,11 @@ msgstr "Última data de referência gerada"
 msgid "Quick Transaction"
 msgstr "Transação Rápida"
 
-#: apps/transactions/models.py:1615
+#: apps/transactions/models.py:1640
 msgid "Auto-Tagger Model"
 msgstr "Modelo de classificação automática"
 
-#: apps/transactions/models.py:1616
+#: apps/transactions/models.py:1641
 msgid "Auto-Tagger Models"
 msgstr "Modelos de classificação automática"
 
@@ -2923,7 +2930,7 @@ msgid "Category deleted successfully"
 msgstr "Categoria apagada com sucesso"
 
 #: apps/transactions/views/conversions.py:77
-#: apps/transactions/views/quick_transactions.py:46 apps/users/views.py:252
+#: apps/transactions/views/quick_transactions.py:42 apps/users/views.py:252
 msgid "Item added successfully"
 msgstr "Item adicionado com sucesso"
 
@@ -2981,15 +2988,15 @@ msgstr "Parcelamento atualizado com sucesso"
 msgid "Installment Plan deleted successfully"
 msgstr "Parcelamento apagado com sucesso"
 
-#: apps/transactions/views/quick_transactions.py:74 apps/users/views.py:284
+#: apps/transactions/views/quick_transactions.py:70 apps/users/views.py:284
 msgid "Item updated successfully"
 msgstr "Item atualizado com sucesso"
 
-#: apps/transactions/views/quick_transactions.py:100
+#: apps/transactions/views/quick_transactions.py:96
 msgid "Item deleted successfully"
 msgstr "Item apagado com sucesso"
 
-#: apps/transactions/views/quick_transactions.py:165
+#: apps/transactions/views/quick_transactions.py:131
 #: apps/transactions/views/transactions.py:172
 #: apps/transactions/views/transactions.py:361
 msgid "Transaction added successfully"
