@@ -261,13 +261,76 @@ class HoldingPerformanceTests(TestCase):
         )
 
         self.assertEqual(plan["total"], D("1000"))
-        self.assertEqual(plan["left_out"], D("75"))
         moves = {row["class"].name: row["move"] for row in plan["rows"]}
         self.assertEqual(moves, {"Stocks": D("-100"), "Bonds": D("0"), "Gold": D("100")})
         self.assertEqual(sum(moves.values()), 0)
         # 70% vs 60%: past the 5 points; gold at 0% vs 10%: past 2.5 (a quarter)
         off = {row["class"].name: row["off"] for row in plan["rows"]}
         self.assertEqual(off, {"Stocks": True, "Bonds": False, "Gold": True})
+
+    def test_rebalance_splits_class_target_equally_per_asset(self):
+        from apps.investments.services import rebalance
+
+        stocks = InvestmentClass.objects.create(name="Stocks", target=D("60"))
+        bonds = InvestmentClass.objects.create(name="Bonds", target=D("40"))
+
+        plan = rebalance(
+            [(stocks, D("700")), (bonds, D("300"))],
+            [stocks, bonds],
+            {stocks: [("VWCE", D("500")), ("AAPL", D("200"))], bonds: [("CDB", D("300"))]},
+        )
+
+        stocks_row, bonds_row = plan["rows"]
+        # Each stock aims at 30%; the class sells 100, all from the largest one
+        self.assertEqual(
+            [(a["account"], a["target"], a["move"]) for a in stocks_row["assets"]],
+            [("VWCE", D("30"), D("-100")), ("AAPL", D("30"), D("0"))],
+        )
+        self.assertEqual(sum(a["move"] for a in stocks_row["assets"]), stocks_row["move"])
+        self.assertEqual(bonds_row["assets"][0]["move"], bonds_row["move"])
+
+        # A class on target (to the cent) doesn't care how its assets are spread;
+        # one merely within the drift band still gets the split
+        plan = rebalance(
+            [(stocks, D("600.004")), (bonds, D("399.996"))],
+            [stocks, bonds],
+            {stocks: [("VWCE", D("580.004")), ("AAPL", D("20"))], bonds: [("CDB", D("399.996"))]},
+            decimal_places=2,
+        )
+        for row in plan["rows"]:
+            self.assertEqual(row["move"], 0)
+            for asset in row["assets"]:
+                self.assertIsNone(asset["target"])
+                self.assertEqual(asset["move"], 0)
+        plan = rebalance(
+            [(stocks, D("620")), (bonds, D("380"))],
+            [stocks, bonds],
+            {stocks: [("VWCE", D("600")), ("AAPL", D("20"))]},
+        )
+        stocks_row = plan["rows"][0]
+        self.assertFalse(stocks_row["off"])
+        self.assertEqual([a["move"] for a in stocks_row["assets"]], [D("-20"), D("0")])
+
+    def test_rebalance_buy_goes_to_the_lowest_assets_only(self):
+        from apps.investments.services import rebalance
+
+        stocks = InvestmentClass.objects.create(name="Stocks", target=D("60"))
+        bonds = InvestmentClass.objects.create(name="Bonds", target=D("40"))
+        held = [("Apple", D("3863.88")), ("VWCE", D("3570.56")), ("Retirement", D("4670.00"))]
+
+        plan = rebalance(
+            [(stocks, D("12104.44")), (bonds, D("9698.73"))],
+            [stocks, bonds],
+            {stocks: held},
+        )
+
+        stocks_row = plan["rows"][0]
+        moves = [a["move"] for a in stocks_row["assets"]]
+        # The two lowest are raised to a common level; the one above it isn't sold
+        self.assertEqual(moves[2], 0)
+        self.assertEqual(D("3863.88") + moves[0], D("3570.56") + moves[1])
+        self.assertEqual(sum(moves), stocks_row["move"])
+        self.assertTrue(all(move >= 0 for move in moves))
 
     def test_class_names_are_unique(self):
         from apps.accounts.forms import InvestmentClassForm

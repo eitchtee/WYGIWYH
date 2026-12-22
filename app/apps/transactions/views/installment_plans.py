@@ -9,6 +9,7 @@ from django.views.decorators.http import require_http_methods
 from apps.common.decorators.htmx import only_htmx
 from apps.transactions.forms import InstallmentPlanForm
 from apps.transactions.models import InstallmentPlan
+from apps.transactions.utils.changed_rows import changed_rows
 
 
 @login_required
@@ -66,8 +67,11 @@ def finished_installment_plans_list(request):
 @login_required
 @require_http_methods(["GET"])
 def installment_plan_transactions(request, installment_plan_id):
-    installment_plan = get_object_or_404(InstallmentPlan, id=installment_plan_id)
+    installment_plan = get_object_or_404(InstallmentPlan.objects, id=installment_plan_id)
     transactions = installment_plan.transactions.prefetch_related("sub_transactions").order_by("reference_date", "id")
+
+    if "only" in request.GET:
+        return changed_rows(request, transactions, grouped=False)
 
     return render(
         request,
@@ -106,7 +110,7 @@ def installment_plan_add(request):
 @login_required
 @require_http_methods(["GET", "POST"])
 def installment_plan_edit(request, installment_plan_id):
-    installment_plan = get_object_or_404(InstallmentPlan, id=installment_plan_id)
+    installment_plan = get_object_or_404(InstallmentPlan.objects, id=installment_plan_id)
 
     if request.method == "POST":
         form = InstallmentPlanForm(request.POST, instance=installment_plan)
@@ -134,7 +138,7 @@ def installment_plan_edit(request, installment_plan_id):
 @login_required
 @require_http_methods(["GET"])
 def installment_plan_refresh(request, installment_plan_id):
-    installment_plan = get_object_or_404(InstallmentPlan, id=installment_plan_id)
+    installment_plan = get_object_or_404(InstallmentPlan.objects, id=installment_plan_id)
     installment_plan.update_transactions()
 
     messages.success(request, _("Installment Plan refreshed successfully"))
@@ -151,7 +155,7 @@ def installment_plan_refresh(request, installment_plan_id):
 @login_required
 @require_http_methods(["DELETE"])
 def installment_plan_delete(request, installment_plan_id):
-    installment_plan = get_object_or_404(InstallmentPlan, id=installment_plan_id)
+    installment_plan = get_object_or_404(InstallmentPlan.objects, id=installment_plan_id)
 
     installment_plan.delete()
 

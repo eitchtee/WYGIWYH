@@ -11,7 +11,7 @@ from django.utils.translation import gettext_lazy as _, ngettext_lazy
 
 from apps.common.decorators.htmx import only_htmx
 from apps.transactions.models import Transaction
-from apps.rules.signals import transaction_updated
+from apps.rules.signals import transaction_created, transaction_updated
 
 
 def _selected(manager, request):
@@ -238,7 +238,11 @@ def bulk_clone_transactions(request):
         # Both sides of a transfer selected: clone the pair once
         if transaction.linked_transaction_id in cloned_ids:
             continue
-        clone_transaction(transaction)
+        new_transaction = clone_transaction(transaction)
+        # Rules run on each copy, like on any other new transaction
+        for duplicate in (new_transaction, new_transaction.linked_transaction):
+            if duplicate:
+                transaction_created.send(sender=duplicate)
         cloned_ids.add(transaction.id)
 
     messages.success(

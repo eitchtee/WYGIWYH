@@ -1,3 +1,5 @@
+import datetime
+
 import django_filters
 from apps.accounts.models import Account
 from apps.common.fields.month_year import MonthYearFormField
@@ -6,6 +8,7 @@ from apps.common.widgets.decimal import ArbitraryDecimalDisplayNumberInput
 from apps.common.widgets.tom_select import TomSelectMultiple
 from apps.currencies.models import Currency
 from apps.transactions.models import (
+    FilterPreset,
     SubTransaction,
     Transaction,
     TransactionCategory,
@@ -14,8 +17,11 @@ from apps.transactions.models import (
 )
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import HTML, Column, Div, Field, Layout, Row
+from dateutil.relativedelta import relativedelta
 from django import forms
 from django.db.models import Q
+from django.http import QueryDict
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django_filters import Filter
 
@@ -61,6 +67,13 @@ class TransactionsFilter(django_filters.FilterSet):
         "type": {"IN", "EX"},
         "is_paid": {"1", "0"},
         "mute_status": {"active", "muted"},
+    }
+    # How each date filter moves when a preset keeps its dates relative to today
+    relative_date_units = {
+        "date_start": "days",
+        "date_end": "days",
+        "reference_date_start": "months",
+        "reference_date_end": "months",
     }
 
     description = django_filters.CharFilter(
@@ -315,6 +328,34 @@ class TransactionsFilter(django_filters.FilterSet):
             custom_entity_choices + entity_choices
         )
 
+    @classmethod
+    def from_preset(cls, preset):
+        """The filter a preset saved, with relative dates moved to today."""
+        data = QueryDict(mutable=True)
+        for key, values in preset.parameters.items():
+            if key in cls.base_filters:
+                data.setlist(key, values)
+
+        transaction_filter = cls(data)
+        # Fixed presets shift by nothing, which still puts ISO dates in the user's format
+        today = timezone.localdate(timezone.now())
+        transaction_filter.shift_dates(since=preset.relative_to or today, until=today)
+        return transaction_filter
+
+    @classmethod
+    def for_page(cls, request):
+        """
+        The filter a page opens with: the one in its URL or, when the URL
+        has none, the user's default preset.
+        """
+        if not any(key in request.GET for key in cls.base_filters):
+            preset = FilterPreset.objects.filter(
+                owner=request.user, is_default=True
+            ).first()
+            if preset:
+                return cls.from_preset(preset)
+        return cls(request.GET)
+
     @property
     def has_active_filters(self):
         for name in self.base_filters:
@@ -331,6 +372,50 @@ class TransactionsFilter(django_filters.FilterSet):
                 continue
             return True
         return False
+
+    def shift_dates(self, since, until):
+        """
+        Move the date filters forward by the time elapsed between two dates.
+
+        Dates move by days and reference months by months, so a preset saved
+        from today, or for the current month, keeps meaning that later on.
+        A date range of whole months, like the 1st to the 31st, moves by
+        months instead, so it stays whole months.
+
+        Dates are read as ISO, or as typed in the user's format by presets saved
+        before they were stored as ISO, and written back in the user's format.
+        """
+        months = (until.year - since.year) * 12 + until.month - since.month
+        shifts = {
+            "days": relativedelta(days=(until - since).days),
+            "months": relativedelta(months=months),
+        }
+
+        dates = {}
+        for name in self.relative_date_units:
+            for value in (self.data.get(name), self.form[name].data):
+                try:
+                    dates[name] = datetime.date.fromisoformat(value)
+                    break
+                except (TypeError, ValueError):
+                    pass
+
+        start, end = dates.get("date_start"), dates.get("date_end")
+        whole_months = (
+            start
+            and end
+            and start.day == 1
+            and (end + datetime.timedelta(days=1)).day == 1
+        )
+
+        for name, value in dates.items():
+            shift = shifts[self.relative_date_units[name]]
+            if whole_months and name == "date_start":
+                shift = shifts["months"]
+            elif whole_months and name == "date_end":
+                # day=31 lands on the last day of the shifted month, whatever its length
+                shift = shifts["months"] + relativedelta(day=31)
+            self.data[name] = self.form.fields[name].widget.format_value(value + shift)
 
     @staticmethod
     def filter_category(queryset, name, value):

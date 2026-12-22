@@ -178,12 +178,14 @@ def investments_rebalance(request):
     total_target = sum(cls.target for cls in targeted)
     plans = []
     for chart in portfolio_charts([get_holding_performance(a) for a in _holdings()]):
-        plan = rebalance(chart["classes"], targeted)
+        # Rounded so fractions of a cent don't show as "Buy 0.00"
+        plan = rebalance(
+            chart["classes"], targeted, chart["assets"], chart["currency"].decimal_places
+        )
         plan["currency"] = chart["currency"]
         for row in plan["rows"]:
-            # Fractions of a cent shouldn't show as "Buy 0.00"
-            row["move"] = round(row["move"], chart["currency"].decimal_places)
-            row["size"] = abs(row["move"])
+            for item in [row, *row["assets"]]:
+                item["size"] = abs(item["move"])
         plans.append(plan)
     return render(
         request,

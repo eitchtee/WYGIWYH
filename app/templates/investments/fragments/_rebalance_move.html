@@ -1,0 +1,8 @@
+{% load i18n %}
+{% if item.move > 0 %}
+  <span class="text-success">{% translate 'Buy' %}</span> <c-amount.display :amount="item.size" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
+{% elif item.move < 0 %}
+  <span class="text-error">{% translate 'Sell' %}</span> <c-amount.display :amount="item.size" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
+{% else %}
+  <span class="text-base-content/50">-</span>
+{% endif %}

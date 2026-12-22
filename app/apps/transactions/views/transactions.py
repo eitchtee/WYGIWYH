@@ -5,6 +5,7 @@ from copy import deepcopy
 from apps.common.decorators.demo import disabled_on_demo
 from apps.common.decorators.htmx import only_htmx
 from apps.rules.signals import transaction_created, transaction_updated
+from apps.common.utils.attachments import attachment_response
 from apps.transactions.filters import TransactionsFilter
 from apps.transactions.forms import (
     BulkEditTransactionForm,
@@ -19,6 +20,7 @@ from apps.transactions.utils.calculations import (
     calculate_currency_totals,
     calculate_percentage_distribution,
 )
+from apps.transactions.utils.changed_rows import LIST_PREFETCH, changed_rows
 from apps.transactions.utils.default_ordering import default_order
 from apps.transactions.utils.select_search import (
     search_transactions,
@@ -28,8 +30,9 @@ from dateutil.relativedelta import relativedelta
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+from django.db import transaction as db_transaction
 from django.db.models import Case, F, IntegerField, Q, Value, When
-from django.http import FileResponse, Http404, HttpResponse, JsonResponse, QueryDict
+from django.http import Http404, HttpResponse, JsonResponse, QueryDict
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -39,6 +42,21 @@ from django.views.decorators.http import require_http_methods
 
 def _get_accessible_transaction_or_404(transaction_id):
     return get_object_or_404(Transaction.objects, id=transaction_id)
+
+
+def _transactions_changed(*transactions, hide_offcanvas=True):
+    """HX-Trigger for saved transactions. Lists with transaction_mover move just
+    these rows instead of re-rendering, other pages fall back to a full "updated".
+    See templates/includes/scripts/hyperscript/transactions.html"""
+    ids = set()
+    for transaction in transactions:
+        ids.add(str(transaction.pk))
+        if transaction.linked_transaction_id:
+            ids.add(str(transaction.linked_transaction_id))
+    trigger = {"transactions_changed": {"ids": sorted(ids)}, "toasts": None}
+    if hide_offcanvas:
+        trigger["hide_offcanvas"] = None
+    return json.dumps(trigger)
 
 
 def _get_accessible_attachment_or_404(attachment_id):
@@ -96,11 +114,9 @@ def transaction_attachments_list(request, transaction_id):
 @require_http_methods(["GET"])
 def transaction_attachment_download(request, attachment_id):
     attachment = _get_accessible_attachment_or_404(attachment_id)
-    return FileResponse(
-        attachment.file.open("rb"),
-        as_attachment=False,
-        filename=attachment.original_name,
-        content_type=attachment.content_type or "application/octet-stream",
+    # Uploaded by any user with access to the account, so never render HTML/SVG inline
+    return attachment_response(
+        attachment.file, attachment.original_name, attachment.content_type
     )
 
 
@@ -158,7 +174,7 @@ def transaction_add(request):
             if "submit" in request.POST:
                 return HttpResponse(
                     status=204,
-                    headers={"HX-Trigger": "updated, hide_offcanvas"},
+                    headers={"HX-Trigger": _transactions_changed(saved_instance)},
                 )
             elif "submit_and_another" in request.POST:
                 form = TransactionForm(
@@ -228,7 +244,9 @@ def transaction_add(request):
         {"form": form},
     )
     if update:
-        response["HX-Trigger"] = "updated"
+        response["HX-Trigger"] = _transactions_changed(
+            saved_instance, hide_offcanvas=False
+        )
 
     return response
 
@@ -366,12 +384,12 @@ def transaction_edit(request, transaction_id, **kwargs):
     if request.method == "POST":
         form = TransactionForm(request.POST, instance=transaction)
         if form.is_valid():
-            form.save()
+            saved_instance = form.save()
             messages.success(request, _("Transaction updated successfully"))
 
             return HttpResponse(
                 status=204,
-                headers={"HX-Trigger": "updated, hide_offcanvas"},
+                headers={"HX-Trigger": _transactions_changed(saved_instance)},
             )
     else:
         form = TransactionForm(instance=transaction)
@@ -445,11 +463,14 @@ def transactions_bulk_edit(request):
 @require_http_methods(["GET", "POST"])
 def transaction_clone(request, transaction_id, **kwargs):
     transaction = get_object_or_404(Transaction, id=transaction_id)
-    clone_transaction(transaction)
+    new_transaction = clone_transaction(transaction)
 
     messages.success(request, _("Transaction duplicated successfully"))
 
-    transaction_created.send(sender=transaction)
+    # Rules run on each copy, like on any other new transaction
+    for duplicate in (new_transaction, new_transaction.linked_transaction):
+        if duplicate:
+            transaction_created.send(sender=duplicate)
 
     # THIS HAS BEEN DISABLE DUE TO HTMX INCOMPATIBILITY
     # SEE https://github.com/bigskysoftware/htmx/issues/3115 and https://github.com/bigskysoftware/htmx/issues/2706
@@ -547,11 +568,11 @@ def transactions_transfer(request):
     if request.method == "POST":
         form = TransferForm(request.POST)
         if form.is_valid():
-            form.save()
+            saved = form.save()
             messages.success(request, _("Transfer added successfully"))
             return HttpResponse(
                 status=204,
-                headers={"HX-Trigger": "updated, hide_offcanvas"},
+                headers={"HX-Trigger": _transactions_changed(*saved)},
             )
     else:
         form = TransferForm(
@@ -577,11 +598,11 @@ def transaction_transfer_edit(request, transaction_id):
     if request.method == "POST":
         form = TransferForm(request.POST, instance=transaction)
         if form.is_valid():
-            form.save()
+            saved = form.save()
             messages.success(request, _("Transfer updated successfully"))
             return HttpResponse(
                 status=204,
-                headers={"HX-Trigger": "updated, hide_offcanvas"},
+                headers={"HX-Trigger": _transactions_changed(*saved)},
             )
     else:
         form = TransferForm(instance=transaction)
@@ -688,7 +709,7 @@ def transaction_all_index(request):
     order = request.session.get("all_transactions_order", "default")
     summary_tab = request.session.get("transaction_all_summary_tab", "currency")
 
-    f = TransactionsFilter(request.GET)
+    f = TransactionsFilter.for_page(request)
     return render(
         request,
         "transactions/pages/transactions.html",
@@ -715,10 +736,25 @@ def filter_preset_create(request):
         for key in TransactionsFilter.base_filters
         if key in request.POST
     }
+    # Dates are stored as ISO, so a later change of date format or language
+    # doesn't stop the preset from reading them
+    date_form = TransactionsFilter(request.POST).form
+    for key in TransactionsFilter.relative_date_units:
+        if date_form[key].data:
+            parameters[key] = [date_form[key].data]
+
+    has_dates = any(
+        any(parameters.get(key, [])) for key in TransactionsFilter.relative_date_units
+    )
+    relative_to = None
+    if has_dates and request.POST.get("relative_dates") == "true":
+        relative_to = timezone.localdate(timezone.now())
+
     FilterPreset.objects.create(
         owner=request.user,
         name=name,
         parameters=parameters,
+        relative_to=relative_to,
     )
     return render(
         request,
@@ -732,12 +768,8 @@ def filter_preset_create(request):
 @require_http_methods(["GET"])
 def filter_preset_apply(request, preset_id):
     preset = get_object_or_404(FilterPreset, pk=preset_id, owner=request.user)
-    data = QueryDict(mutable=True)
-    for key, values in preset.parameters.items():
-        if key in TransactionsFilter.base_filters:
-            data.setlist(key, values)
+    transaction_filter = TransactionsFilter.from_preset(preset)
 
-    transaction_filter = TransactionsFilter(data)
     response = render(
         request,
         "transactions/fragments/filter_form.html",
@@ -749,6 +781,25 @@ def filter_preset_apply(request, preset_id):
     )
     response.headers["HX-Trigger-After-Settle"] = "updated"
     return response
+
+
+@only_htmx
+@login_required
+@require_http_methods(["POST"])
+def filter_preset_toggle_default(request, preset_id):
+    preset = get_object_or_404(FilterPreset, pk=preset_id, owner=request.user)
+    with db_transaction.atomic():
+        # A user has a single default preset
+        FilterPreset.objects.filter(owner=request.user, is_default=True).exclude(
+            pk=preset.pk
+        ).update(is_default=False)
+        preset.is_default = not preset.is_default
+        preset.save(update_fields=["is_default"])
+    return render(
+        request,
+        "transactions/fragments/filter_presets.html",
+        {"filter_presets": FilterPreset.objects.filter(owner=request.user)},
+    )
 
 
 @only_htmx
@@ -794,25 +845,7 @@ def transaction_all_list(request):
 
     today = timezone.localdate(timezone.now())
 
-    transactions = Transaction.objects.prefetch_related(
-        "account",
-        "account__group",
-        "category",
-        "tags",
-        "account__exchange_currency",
-        "account__currency",
-        "installment_plan",
-        "entities",
-        "dca_expense_entries",
-        "sub_transactions",
-        "dca_income_entries",
-        "linked_transaction__account__currency",
-        "linked_transaction__account__group",
-        "linked_transaction__category",
-        "linked_transaction__tags",
-    ).all()
-
-    f = TransactionsFilter(request.GET, queryset=transactions)
+    f = TransactionsFilter(request.GET, queryset=Transaction.objects.all())
 
     # Late transactions: date < today and is_paid = False (only shown for default ordering on first page)
     late_transactions = None
@@ -832,6 +865,19 @@ def transaction_all_list(request):
         main_transactions = filtered
 
     main_transactions = default_order(main_transactions, order=order)
+
+    if "only" in request.GET:
+        return changed_rows(
+            request,
+            main_transactions,
+            late=late_transactions,
+            paginate_by=100,
+            page=page_number,
+        )
+
+    if late_transactions is not None:
+        late_transactions = late_transactions.prefetch_related(*LIST_PREFETCH)
+    main_transactions = main_transactions.prefetch_related(*LIST_PREFETCH)
 
     paginator = Paginator(main_transactions, 100)
     page_obj = paginator.get_page(page_number)
@@ -864,7 +910,7 @@ def transaction_all_summary(request):
         "dca_income_entries",
     ).all()
 
-    f = TransactionsFilter(request.GET, queryset=transactions)
+    f = TransactionsFilter(request.GET, queryset=Transaction.objects.all())
 
     currency_data = calculate_currency_totals(f.qs.all(), ignore_empty=True)
     currency_percentages = calculate_percentage_distribution(currency_data)
@@ -898,7 +944,7 @@ def transaction_all_account_summary(request):
         "dca_income_entries",
     ).all()
 
-    f = TransactionsFilter(request.GET, queryset=transactions)
+    f = TransactionsFilter(request.GET, queryset=Transaction.objects.all())
 
     account_data = calculate_account_totals(transactions_queryset=f.qs.all())
     account_percentages = calculate_percentage_distribution(account_data)
@@ -928,7 +974,7 @@ def transaction_all_currency_summary(request):
         "dca_income_entries",
     ).all()
 
-    f = TransactionsFilter(request.GET, queryset=transactions)
+    f = TransactionsFilter(request.GET, queryset=Transaction.objects.all())
 
     currency_data = calculate_currency_totals(
         f.qs.exclude(account__in=request.user.untracked_accounts.all()),

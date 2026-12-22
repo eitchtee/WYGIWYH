@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 21:56+0000\n"
-"PO-Revision-Date: 2026-11-02 17:58+0000\n"
+"POT-Creation-Date: 2026-12-19 07:08+0000\n"
+"PO-Revision-Date: 2026-12-07 05:58+0000\n"
 "Last-Translator: Dimitri Decrock <dj.flashpower@gmail.com>\n"
 "Language-Team: Dutch <https://translations.herculino.com/projects/wygiwyh/"
 "app/nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: apps/accounts/forms.py:33
 msgid "Group name"
@@ -27,15 +27,18 @@ msgstr "Groepsnaam"
 #: apps/accounts/forms.py:186 apps/bank_sync/forms.py:78
 #: apps/currencies/forms.py:59 apps/currencies/forms.py:93
 #: apps/currencies/forms.py:170 apps/dca/forms.py:51 apps/dca/forms.py:216
-#: apps/import_app/forms.py:34 apps/rules/forms.py:60 apps/rules/forms.py:100
-#: apps/rules/forms.py:385 apps/transactions/forms.py:219
-#: apps/transactions/forms.py:452 apps/transactions/forms.py:571
-#: apps/transactions/forms.py:741 apps/transactions/forms.py:971
-#: apps/transactions/forms.py:1018 apps/transactions/forms.py:1046
-#: apps/transactions/forms.py:1077 apps/transactions/forms.py:1239
-#: apps/users/forms.py:264 apps/users/forms.py:422
+#: apps/import_app/forms.py:34 apps/rules/forms.py:64 apps/rules/forms.py:104
+#: apps/rules/forms.py:391 apps/splits/forms.py:92
+#: apps/transactions/forms.py:304 apps/transactions/forms.py:538
+#: apps/transactions/forms.py:657 apps/transactions/forms.py:827
+#: apps/transactions/forms.py:1060 apps/transactions/forms.py:1112
+#: apps/transactions/forms.py:1144 apps/transactions/forms.py:1180
+#: apps/transactions/forms.py:1343 apps/users/forms.py:266
+#: apps/users/forms.py:424
 #: templates/rules/fragments/transaction_rule/dry_run/updated.html:5
-#: templates/rules/fragments/transaction_rule/view.html:128
+#: templates/rules/fragments/transaction_rule/view.html:136
+#: templates/splits/fragments/expense/form.html:58
+#: templates/splits/fragments/payment/form.html:29
 msgid "Update"
 msgstr "Bijwerken"
 
@@ -44,14 +47,17 @@ msgstr "Bijwerken"
 #: apps/common/widgets/tom_select.py:16 apps/currencies/forms.py:65
 #: apps/currencies/forms.py:99 apps/currencies/forms.py:176
 #: apps/dca/forms.py:57 apps/dca/forms.py:222 apps/import_app/forms.py:40
-#: apps/rules/forms.py:66 apps/rules/forms.py:106 apps/rules/forms.py:391
-#: apps/transactions/forms.py:206 apps/transactions/forms.py:226
-#: apps/transactions/forms.py:459 apps/transactions/forms.py:977
-#: apps/transactions/forms.py:1024 apps/transactions/forms.py:1052
-#: apps/transactions/forms.py:1083 apps/transactions/forms.py:1245
-#: apps/users/forms.py:270 apps/users/forms.py:428
-#: templates/mini_tools/simulator.html:177
+#: apps/rules/forms.py:70 apps/rules/forms.py:110 apps/rules/forms.py:397
+#: apps/splits/forms.py:99 apps/transactions/forms.py:291
+#: apps/transactions/forms.py:311 apps/transactions/forms.py:545
+#: apps/transactions/forms.py:1066 apps/transactions/forms.py:1118
+#: apps/transactions/forms.py:1150 apps/transactions/forms.py:1186
+#: apps/transactions/forms.py:1349 apps/users/forms.py:272
+#: apps/users/forms.py:430 templates/mini_tools/simulator.html:177
 #: templates/mini_tools/unit_price_calculator.html:168
+#: templates/splits/fragments/expense/form.html:58
+#: templates/splits/fragments/participants/manage.html:49
+#: templates/splits/fragments/participants/manage.html:60
 msgid "Add"
 msgstr "Toevoegen"
 
@@ -63,37 +69,37 @@ msgstr "Groep"
 #: apps/accounts/models.py:138 templates/investments/fragments/list.html:32
 #: templates/investments/fragments/rebalance.html:22
 msgid "Asset class"
-msgstr ""
+msgstr "Activaklasse"
 
 #: apps/accounts/forms.py:200
 msgid "New balance"
 msgstr "Nieuw saldo"
 
 #: apps/accounts/forms.py:206 apps/dca/forms.py:84 apps/dca/forms.py:91
-#: apps/insights/forms.py:117 apps/insights/views.py:44 apps/rules/forms.py:181
-#: apps/rules/forms.py:197 apps/rules/models.py:44 apps/rules/models.py:311
-#: apps/transactions/forms.py:62 apps/transactions/forms.py:330
-#: apps/transactions/forms.py:510 apps/transactions/forms.py:607
-#: apps/transactions/forms.py:614 apps/transactions/forms.py:854
-#: apps/transactions/forms.py:1106 apps/transactions/models.py:358
-#: apps/transactions/models.py:765 apps/transactions/models.py:1021
-#: apps/transactions/models.py:1342
+#: apps/insights/forms.py:117 apps/insights/views.py:44 apps/rules/forms.py:185
+#: apps/rules/forms.py:202 apps/rules/models.py:57 apps/rules/models.py:324
+#: apps/splits/forms.py:356 apps/transactions/forms.py:145
+#: apps/transactions/forms.py:415 apps/transactions/forms.py:596
+#: apps/transactions/forms.py:693 apps/transactions/forms.py:700
+#: apps/transactions/forms.py:942 apps/transactions/forms.py:1209
+#: apps/transactions/models.py:394 apps/transactions/models.py:895
+#: apps/transactions/models.py:1154 apps/transactions/models.py:1557
 #: templates/insights/fragments/month_by_month.html:84
 #: templates/insights/fragments/year_by_year.html:52
 msgid "Category"
 msgstr "Categorie"
 
 #: apps/accounts/forms.py:213 apps/dca/forms.py:100 apps/dca/forms.py:108
-#: apps/export_app/forms.py:43 apps/export_app/forms.py:142
-#: apps/insights/views.py:50 apps/rules/forms.py:184 apps/rules/forms.py:194
-#: apps/rules/models.py:45 apps/rules/models.py:315
-#: apps/transactions/filters.py:91 apps/transactions/filters.py:166
-#: apps/transactions/forms.py:70 apps/transactions/forms.py:338
-#: apps/transactions/forms.py:518 apps/transactions/forms.py:623
-#: apps/transactions/forms.py:631 apps/transactions/forms.py:847
-#: apps/transactions/forms.py:1099 apps/transactions/models.py:364
-#: apps/transactions/models.py:767 apps/transactions/models.py:1025
-#: apps/transactions/models.py:1348 templates/includes/sidebar.html:162
+#: apps/export_app/forms.py:46 apps/export_app/forms.py:124
+#: apps/insights/views.py:50 apps/rules/forms.py:188 apps/rules/forms.py:199
+#: apps/rules/models.py:58 apps/rules/models.py:328 apps/splits/forms.py:364
+#: apps/transactions/filters.py:108 apps/transactions/filters.py:183
+#: apps/transactions/forms.py:153 apps/transactions/forms.py:423
+#: apps/transactions/forms.py:604 apps/transactions/forms.py:709
+#: apps/transactions/forms.py:717 apps/transactions/forms.py:935
+#: apps/transactions/forms.py:1202 apps/transactions/models.py:400
+#: apps/transactions/models.py:897 apps/transactions/models.py:1158
+#: apps/transactions/models.py:1563 templates/includes/sidebar.html:168
 #: templates/insights/fragments/month_by_month.html:29
 #: templates/insights/fragments/month_by_month.html:32
 #: templates/insights/fragments/year_by_year.html:24
@@ -119,13 +125,16 @@ msgid "Balance against"
 msgstr "Evenwicht tegen"
 
 #: apps/accounts/forms.py:266 apps/currencies/forms.py:72
-#: apps/dca/models.py:158 apps/rules/forms.py:176 apps/rules/forms.py:190
-#: apps/rules/models.py:38 apps/rules/models.py:279
-#: apps/transactions/forms.py:86 apps/transactions/forms.py:482
-#: apps/transactions/forms.py:652 apps/transactions/models.py:340
+#: apps/dca/models.py:158 apps/rules/forms.py:180 apps/rules/forms.py:194
+#: apps/rules/models.py:50 apps/rules/models.py:292 apps/splits/forms.py:383
+#: apps/splits/models.py:237 apps/splits/models.py:348
+#: apps/transactions/forms.py:169 apps/transactions/forms.py:568
+#: apps/transactions/forms.py:738 apps/transactions/models.py:376
 #: templates/dca/fragments/strategy/details.html:49
 #: templates/exchange_rates/fragments/table.html:10
 #: templates/exchange_rates_services/fragments/table.html:11
+#: templates/splits/pages/event_report.html:87
+#: templates/splits/pages/event_report.html:120
 msgid "Date"
 msgstr "Datum"
 
@@ -135,10 +144,12 @@ msgstr "Referentiemaand"
 
 #: apps/accounts/models.py:19 apps/accounts/models.py:36
 #: apps/accounts/models.py:84 apps/bank_sync/models.py:14 apps/dca/models.py:13
-#: apps/import_app/models.py:20 apps/rules/models.py:13
-#: apps/transactions/models.py:250 apps/transactions/models.py:275
-#: apps/transactions/models.py:299 apps/transactions/models.py:1310
-#: apps/users/models.py:577 templates/account_groups/fragments/list.html:22
+#: apps/import_app/models.py:20 apps/rules/models.py:14
+#: apps/splits/forms.py:133 apps/splits/models.py:24 apps/splits/models.py:100
+#: apps/transactions/forms.py:64 apps/transactions/models.py:265
+#: apps/transactions/models.py:297 apps/transactions/models.py:328
+#: apps/transactions/models.py:760 apps/transactions/models.py:1525
+#: apps/users/models.py:584 templates/account_groups/fragments/list.html:22
 #: templates/accounts/fragments/list.html:22
 #: templates/bank_sync/fragments/list.html:20
 #: templates/categories/fragments/table.html:17
@@ -150,7 +161,8 @@ msgstr "Referentiemaand"
 #: templates/investment_classes/fragments/list.html:27
 #: templates/quick_transactions/fragments/list.html:13
 #: templates/recurring_transactions/fragments/table.html:18
-#: templates/rules/fragments/list.html:24
+#: templates/rules/fragments/list.html:40
+#: templates/splits/fragments/participants/manage.html:47
 #: templates/tags/fragments/table.html:17
 #: templates/users/fragments/list.html:26
 msgid "Name"
@@ -162,23 +174,25 @@ msgstr "Accountgroep"
 
 #: apps/accounts/models.py:26 templates/account_groups/fragments/list.html:9
 #: templates/account_groups/pages/index.html:4
-#: templates/includes/sidebar.html:182
+#: templates/includes/sidebar.html:188
 msgid "Account Groups"
 msgstr "Accountgroepen"
 
 #: apps/accounts/models.py:43
 msgid "Target allocation (%)"
-msgstr ""
+msgstr "Doelallocatie (%)"
 
 #: apps/accounts/models.py:45
 msgid ""
 "Share of your investments you want in this class. Leave it empty to leave "
 "the class out of the targets."
 msgstr ""
+"Aandeel van uw beleggingen dat u in deze categorie wilt onderbrengen. Laat "
+"dit veld leeg om de categorie buiten de streefwaarden te houden."
 
 #: apps/accounts/models.py:61
 msgid "You already have an asset class with this name."
-msgstr ""
+msgstr "Je hebt al een beleggingscategorie met deze naam."
 
 #: apps/accounts/models.py:66
 #, python-format
@@ -186,18 +200,20 @@ msgid ""
 "Targets can't add up to more than 100%%. Other classes already take "
 "%(taken)s%%."
 msgstr ""
+"Doelstellingen kunnen bij elkaar niet meer dan 100%% bedragen. Andere "
+"categorieën beslaan al %(taken)s%%."
 
-#: apps/accounts/models.py:74 apps/export_app/forms.py:139
-#: templates/includes/sidebar.html:190
+#: apps/accounts/models.py:74 apps/export_app/forms.py:121
+#: templates/includes/sidebar.html:196
 #: templates/investment_classes/fragments/list.html:9
 #: templates/investment_classes/pages/index.html:4
 #: templates/investments/fragments/rebalance.html:6
 #: templates/investments/fragments/rebalance.html:11
 msgid "Asset classes"
-msgstr ""
+msgstr "Activaklassen"
 
 #: apps/accounts/models.py:94 apps/currencies/models.py:53
-#: templates/accounts/fragments/list.html:24
+#: apps/splits/models.py:30 templates/accounts/fragments/list.html:24
 #: templates/mini_tools/simulator.html:37
 #: templates/yearly_overview/pages/yearly_overview_base.html:19
 msgid "Currency"
@@ -213,16 +229,16 @@ msgid "Default currency for exchange calculations"
 msgstr "Standaard munteenheid voor wisselberekeningen"
 
 #: apps/accounts/models.py:109 apps/currencies/models.py:36
-#, fuzzy
-#| msgid "No exchange rates"
 msgid "Show exchanged amounts"
-msgstr "Geen wisselkoersen"
+msgstr "Toon uitgewisselde bedragen"
 
 #: apps/accounts/models.py:111
 msgid ""
 "Show amounts converted to this account's exchange currency next to its "
 "transactions and totals."
 msgstr ""
+"Toon bedragen die zijn omgerekend naar de wisselvaluta van deze rekening, "
+"naast de bijbehorende transacties en totalen."
 
 #: apps/accounts/models.py:118
 msgid "Asset account"
@@ -236,10 +252,8 @@ msgstr ""
 "maand."
 
 #: apps/accounts/models.py:125
-#, fuzzy
-#| msgid "Installment"
 msgid "Investment"
-msgstr "Afbetaling"
+msgstr "Investering"
 
 #: apps/accounts/models.py:127
 msgid ""
@@ -247,18 +261,21 @@ msgid ""
 "price it by units (stocks, ETFs, crypto); leave it empty to track it by "
 "value (fixed income, property, pensions)."
 msgstr ""
+"Toon deze rekening in de Investeringstracker. Stel een wisselvaluta in om "
+"deze per eenheid te prijzen (aandelen, ETF's, crypto); laat het leeg om het "
+"op waarde bij te houden (vast inkomen, onroerend goed, pensioenen)."
 
 #: apps/accounts/models.py:140
 msgid ""
 "Groups investments in the allocation charts, e.g. Fixed income, Stocks, Real "
 "estate."
 msgstr ""
+"Groepeert beleggingen in de verdeelsleutels, b.v. Vastrentende waarden, "
+"aandelen, onroerend goed."
 
 #: apps/accounts/models.py:148
-#, fuzzy
-#| msgid "No entities"
 msgid "Income entities"
-msgstr "Geen bedrijven"
+msgstr "Inkomstenentiteiten"
 
 #: apps/accounts/models.py:150
 msgid ""
@@ -266,12 +283,13 @@ msgid ""
 "return: in this account, and income paid into other accounts (dividends, "
 "rent)."
 msgstr ""
+"Transacties met een van deze entiteiten tellen mee voor het rendement op "
+"deze belegging: zowel binnen deze rekening als in de vorm van inkomsten die "
+"op andere rekeningen worden gestort (dividenden, huur)."
 
 #: apps/accounts/models.py:159
-#, fuzzy
-#| msgid "No categories"
 msgid "Income categories"
-msgstr "Geen categorieën"
+msgstr "Inkomenscategorieën"
 
 #: apps/accounts/models.py:161
 msgid ""
@@ -279,22 +297,27 @@ msgid ""
 "(interest, taxes, fees). Everything else that isn't a transfer counts as "
 "money coming in or going out."
 msgstr ""
+"Transacties op deze rekening die onder een van deze categorieën vallen, zijn "
+"daarvan het gevolg (rente, belastingen, kosten). Al het overige dat geen "
+"overboeking is, wordt geteld als inkomende of uitgaande gelden."
 
 #: apps/accounts/models.py:170
-#, fuzzy
-#| msgid "Income"
 msgid "Income tags"
-msgstr "Ontvangsten Transactie"
+msgstr "Inkomstenlabels"
 
 #: apps/accounts/models.py:172
 msgid "Same as income categories, for transactions with any of these tags."
 msgstr ""
+"Hetzelfde als bij inkomstencategorieën, voor transacties met een van deze "
+"labels."
 
 #: apps/accounts/models.py:177 apps/currencies/models.py:46
-#: templates/accounts/fragments/list.html:27
+#: apps/splits/models.py:51 templates/accounts/fragments/list.html:27
 #: templates/categories/fragments/list.html:20
 #: templates/currencies/fragments/list.html:24
 #: templates/entities/fragments/list.html:20
+#: templates/splits/fragments/event/content.html:25
+#: templates/splits/fragments/event/list.html:33
 #: templates/tags/fragments/list.html:20
 msgid "Archived"
 msgstr "Gearchiveerd"
@@ -307,12 +330,13 @@ msgstr ""
 
 #: apps/accounts/models.py:190 apps/bank_sync/models.py:89
 #: apps/import_app/forms.py:50 apps/import_app/models.py:88
-#: apps/rules/forms.py:173 apps/rules/forms.py:187 apps/rules/models.py:35
-#: apps/rules/models.py:267 apps/transactions/forms.py:82
-#: apps/transactions/forms.py:350 apps/transactions/forms.py:477
-#: apps/transactions/forms.py:839 apps/transactions/forms.py:1091
-#: apps/transactions/models.py:330 apps/transactions/models.py:725
-#: apps/transactions/models.py:1003 apps/transactions/models.py:1316
+#: apps/rules/forms.py:177 apps/rules/forms.py:191 apps/rules/models.py:47
+#: apps/rules/models.py:280 apps/splits/forms.py:349
+#: apps/transactions/forms.py:165 apps/transactions/forms.py:435
+#: apps/transactions/forms.py:563 apps/transactions/forms.py:927
+#: apps/transactions/forms.py:1194 apps/transactions/models.py:366
+#: apps/transactions/models.py:855 apps/transactions/models.py:1136
+#: apps/transactions/models.py:1531
 #: templates/import_app/fragments/runs/list.html:95
 #: templates/installment_plans/fragments/table.html:17
 #: templates/quick_transactions/fragments/list.html:14
@@ -321,14 +345,14 @@ msgstr ""
 msgid "Account"
 msgstr "Rekening"
 
-#: apps/accounts/models.py:191 apps/export_app/forms.py:19
-#: apps/export_app/forms.py:138 apps/transactions/filters.py:75
-#: apps/transactions/filters.py:149 templates/accounts/fragments/list.html:9
+#: apps/accounts/models.py:191 apps/export_app/forms.py:16
+#: apps/export_app/forms.py:120 apps/transactions/filters.py:92
+#: apps/transactions/filters.py:166 templates/accounts/fragments/list.html:9
 #: templates/accounts/pages/index.html:4
 #: templates/bank_sync/fragments/accounts.html:5
 #: templates/bank_sync/fragments/list.html:22
 #: templates/bank_sync/fragments/list.html:39
-#: templates/includes/sidebar.html:174 templates/includes/sidebar.html:176
+#: templates/includes/sidebar.html:180 templates/includes/sidebar.html:182
 #: templates/monthly_overview/pages/overview.html:77
 #: templates/transactions/pages/transactions.html:26
 msgid "Accounts"
@@ -353,7 +377,7 @@ msgstr "Rekeninggroep succesvol verwijderd"
 
 #: apps/accounts/views/account_groups.py:109
 #: apps/accounts/views/accounts.py:137 apps/dca/views.py:106
-#: apps/import_app/views.py:148 apps/rules/views.py:191
+#: apps/import_app/views.py:148 apps/rules/views.py:300
 #: apps/transactions/views/categories.py:163
 #: apps/transactions/views/entities.py:135 apps/transactions/views/tags.py:131
 msgid "Item no longer shared with you"
@@ -361,7 +385,7 @@ msgstr "Item is niet langer met jouw gedeeld"
 
 #: apps/accounts/views/account_groups.py:132
 #: apps/accounts/views/accounts.py:182 apps/dca/views.py:131
-#: apps/import_app/views.py:281 apps/rules/views.py:217
+#: apps/import_app/views.py:281 apps/rules/views.py:326
 #: apps/transactions/views/categories.py:188
 #: apps/transactions/views/entities.py:160 apps/transactions/views/tags.py:154
 msgid "Ownership taken successfully"
@@ -369,7 +393,7 @@ msgstr "Eigendom succesvol genomen"
 
 #: apps/accounts/views/account_groups.py:152
 #: apps/accounts/views/accounts.py:106 apps/dca/views.py:151
-#: apps/import_app/views.py:302 apps/rules/views.py:238
+#: apps/import_app/views.py:302 apps/rules/views.py:347
 #: apps/transactions/views/categories.py:130
 #: apps/transactions/views/entities.py:180 apps/transactions/views/tags.py:174
 msgid "Configuration saved successfully"
@@ -395,64 +419,158 @@ msgstr "Account wordt nu bijgehouden"
 msgid "Account is now untracked"
 msgstr "Account wordt nu niet meer bijgehouden"
 
-#: apps/accounts/views/balance.py:72
+#: apps/accounts/views/balance.py:74
 msgid "Balance reconciliation"
 msgstr "Saldi afstemming"
 
-#: apps/accounts/views/balance.py:80
+#: apps/accounts/views/balance.py:88
 msgid "Account balances have been reconciled successfully"
 msgstr "Rekeningsaldi zijn succesvol afgestemd"
 
-#: apps/api/fields/transactions.py:31
+#: apps/api/fields/transactions.py:32
 msgid "Category with this ID does not exist."
 msgstr "De categorie met deze ID bestaat niet."
 
-#: apps/api/fields/transactions.py:41
+#: apps/api/fields/transactions.py:42
 msgid "Invalid category data. Provide an ID or name."
 msgstr "Ongeldige categoriegegevens. Geef een ID of naam op."
 
-#: apps/api/fields/transactions.py:74
+#: apps/api/fields/transactions.py:75
 msgid "Tag with this ID does not exist."
 msgstr "Label met dit ID bestaat niet."
 
-#: apps/api/fields/transactions.py:84
+#: apps/api/fields/transactions.py:85
 msgid "Invalid tag data. Provide an ID or name."
 msgstr "Ongeldige labelgegevens. Geef een ID of naam op."
 
-#: apps/api/fields/transactions.py:109
+#: apps/api/fields/transactions.py:110
 msgid "Entity with this ID does not exist."
 msgstr "Bedrijf met dit ID bestaat niet."
 
-#: apps/api/fields/transactions.py:119
+#: apps/api/fields/transactions.py:120
 msgid "Invalid entity data. Provide an ID or name."
 msgstr "Ongeldige bedrijfsgegevens. Geef een ID of naam op."
 
-#: apps/api/serializers/imports.py:61
-#, fuzzy
-#| msgid "Edit transaction rule action"
-msgid "Only transaction imports can use an account."
-msgstr "Bewerk verrichtingsregel actie"
+#: apps/api/serializers/currencies.py:45
+msgid "The rate must be greater than zero."
+msgstr "Het tarief moet groter zijn dan nul."
 
-#: apps/api/serializers/transactions.py:141 apps/dca/forms.py:298
-#: apps/transactions/models.py:975
+#: apps/api/serializers/imports.py:61
+msgid "Only transaction imports can use an account."
+msgstr "Alleen bij transactie-importen kan een rekening worden gebruikt."
+
+#: apps/api/serializers/splits.py:40
+#, python-format
+msgid "%(name)s is not part of this event."
+msgstr "%(name)s maakt geen deel uit van dit evenement."
+
+#: apps/api/serializers/splits.py:44
+#, python-format
+msgid "%(name)s is inactive."
+msgstr "%(name)s is inactief."
+
+#: apps/api/serializers/splits.py:90 apps/api/serializers/splits.py:232
+#: apps/api/serializers/splits.py:327
+msgid "Can't be changed."
+msgstr "Kan niet worden gewijzigd."
+
+#: apps/api/serializers/splits.py:93 apps/splits/views.py:637
+msgid "The event creator cannot be deactivated."
+msgstr "De maker van het evenement kan niet worden gedeactiveerd."
+
+#: apps/api/serializers/splits.py:102
+msgid "Already in this event."
+msgstr "Al aangemeld voor dit evenement."
+
+#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:72
+#: apps/api/serializers/transactions.py:222 apps/dca/forms.py:298
+#: apps/transactions/models.py:1108
 msgid "This field is required."
 msgstr "Dit veld is verplicht."
 
-#: apps/api/serializers/transactions.py:205
+#: apps/api/serializers/splits.py:117 apps/splits/forms.py:147
+#, python-format
+msgid "A participant named '%(name)s' already exists in this event."
+msgstr "Er bestaat al een deelnemer genaamd '%(name)s' in dit evenement."
+
+#: apps/api/serializers/splits.py:165 apps/splits/forms.py:77
+msgid "The currency can't be changed after expenses or payments are added."
+msgstr ""
+"De valuta kan niet worden gewijzigd nadat er uitgaven of betalingen zijn "
+"toegevoegd."
+
+#: apps/api/serializers/splits.py:251
+msgid "Required unless split_type is EQUAL."
+msgstr "Vereist tenzij split_type GELIJK is."
+
+#: apps/api/serializers/splits.py:258
+msgid "Required when changing split_type."
+msgstr "Vereist bij het wijzigen van split_type."
+
+#: apps/api/serializers/splits.py:277
+#, python-format
+msgid "Participant %(id)s is not part of this event."
+msgstr "Deelnemer %(id)s maakt geen deel uit van dit evenement."
+
+#: apps/api/serializers/splits.py:334 apps/splits/forms.py:296
+#: apps/splits/models.py:371
+msgid "Sender and recipient must be different participants."
+msgstr "Afzender en ontvanger moeten verschillende deelnemers zijn."
+
+#: apps/api/serializers/splits.py:339 apps/splits/forms.py:305
+msgid "You can only record payments you sent or received."
+msgstr ""
+"Je kunt alleen betalingen registreren die je hebt verstuurd of ontvangen."
+
+#: apps/api/serializers/transactions.py:56
+msgid "Transfers can't have sub-transactions."
+msgstr "Overboekingen kunnen geen sub-transacties bevatten."
+
+#: apps/api/serializers/transactions.py:66
+msgid ""
+"The amount is the sum of the sub-transactions; send sub_transactions instead."
+msgstr ""
+"Het bedrag is de som van de subtransacties; stuur in plaats daarvan "
+"sub_transactions mee."
+
+#: apps/api/serializers/transactions.py:290
 msgid "Either 'date' or 'reference_date' must be provided."
 msgstr "'datum' of 'referentiedatum' moet worden opgegeven."
+
+#: apps/api/views/splits.py:33
+msgid "Only the event organizer can do this."
+msgstr "Alleen de organisator van het evenement kan dit doen."
+
+#: apps/api/views/splits.py:127
+msgid "The organizer can't leave their own event."
+msgstr "De organisator kan het eigen evenement niet verlaten."
+
+#: apps/api/views/splits.py:158
+#, python-format
+msgid ""
+"%(name)s has expenses or payments and can't be removed. Deactivate them "
+"instead."
+msgstr ""
+"%(name)s heeft uitgaven of betalingen en kan niet worden verwijderd. "
+"Deactiveer deze in plaats daarvan."
+
+#: apps/api/views/splits.py:170
+msgid "Only the organizer, whoever added it, or whoever paid can change this."
+msgstr ""
+"Alleen de organisator, degene die het heeft toegevoegd of degene die heeft "
+"betaald, kan dit wijzigen."
 
 #: apps/bank_sync/forms.py:88
 #, python-format
 msgid "This service can't sync more often than every %(hours)s hours."
-msgstr ""
+msgstr "Deze dienst kan niet vaker dan elke %(hours)s uur synchroniseren."
 
 #: apps/bank_sync/forms.py:113 apps/bank_sync/models.py:76
-#: apps/currencies/models.py:54 apps/export_app/forms.py:25
-#: apps/export_app/forms.py:140 apps/transactions/filters.py:82
-#: apps/transactions/filters.py:157 templates/currencies/fragments/list.html:9
-#: templates/currencies/pages/index.html:4 templates/includes/sidebar.html:196
-#: templates/includes/sidebar.html:198
+#: apps/currencies/models.py:54 apps/export_app/forms.py:22
+#: apps/export_app/forms.py:122 apps/transactions/filters.py:99
+#: apps/transactions/filters.py:174 templates/currencies/fragments/list.html:9
+#: templates/currencies/pages/index.html:4 templates/includes/sidebar.html:202
+#: templates/includes/sidebar.html:204
 #: templates/monthly_overview/pages/overview.html:63
 #: templates/transactions/pages/transactions.html:12
 msgid "Currencies"
@@ -461,23 +579,25 @@ msgstr "Munteenheden"
 #: apps/bank_sync/forms.py:114 apps/bank_sync/models.py:77
 msgid "Only sync transactions in these currencies. Empty syncs all."
 msgstr ""
+"Synchroniseer alleen transacties in deze valuta's. Leeglaten betekent: alles "
+"synchroniseren."
 
 #: apps/bank_sync/forms.py:128
 msgid "Don't sync"
-msgstr ""
+msgstr "Niet synchroniseren"
 
 #: apps/bank_sync/forms.py:139
 msgid "Required when an account is set."
-msgstr ""
+msgstr "Vereist wanneer een account is ingesteld."
 
 #: apps/bank_sync/models.py:16 apps/currencies/models.py:128
 msgid "Service Type"
 msgstr "Soort Dienst"
 
 #: apps/bank_sync/models.py:18 apps/currencies/models.py:130
-#: apps/transactions/filters.py:27 apps/transactions/models.py:254
-#: apps/transactions/models.py:278 apps/transactions/models.py:302
-#: templates/categories/fragments/list.html:16
+#: apps/splits/models.py:102 apps/transactions/filters.py:34
+#: apps/transactions/models.py:269 apps/transactions/models.py:300
+#: apps/transactions/models.py:331 templates/categories/fragments/list.html:16
 #: templates/entities/fragments/list.html:16
 #: templates/installment_plans/fragments/list.html:16
 #: templates/recurring_transactions/fragments/list.html:16
@@ -492,64 +612,53 @@ msgid "Settings"
 msgstr "Instellingen"
 
 #: apps/bank_sync/models.py:24
-#, fuzzy
-#| msgid "Every X hours"
 msgid "Sync every X hours"
-msgstr "Elke X Uren"
+msgstr "Synchroniseer elke X uur"
 
 #: apps/bank_sync/models.py:25
 msgid "Most banks only update once a day."
-msgstr ""
+msgstr "De meeste banken werken hun gegevens slechts één keer per dag bij."
 
 #: apps/bank_sync/models.py:29
-#, fuzzy
-#| msgid "Transaction rules"
 msgid "Trigger transaction rules"
-msgstr "Verrichtingsregels"
+msgstr "Transactieregels activeren"
 
 #: apps/bank_sync/models.py:30
-#, fuzzy
-#| msgid "Edit transaction rule action"
 msgid "Run your transaction rules on synced transactions."
-msgstr "Bewerk verrichtingsregel actie"
+msgstr "Voer je transactieregels uit op gesynchroniseerde transacties."
 
 #: apps/bank_sync/models.py:34
-#, fuzzy
-#| msgid "Latest Transactions"
 msgid "Match existing transactions"
-msgstr "Laatste Verrichtingen"
+msgstr "Bestaande transacties koppelen"
 
 #: apps/bank_sync/models.py:36
 msgid ""
 "Instead of creating a synced transaction, link it to one you already added "
 "on the same account, with the same type and amount, dated up to 3 days apart."
 msgstr ""
+"In plaats van een gesynchroniseerde transactie aan te maken, kun je deze "
+"koppelen aan een transactie die je al hebt toegevoegd op dezelfde rekening, "
+"met hetzelfde type en bedrag, en een datum die maximaal 3 dagen afwijkt."
 
 #: apps/bank_sync/models.py:42
-#, fuzzy
-#| msgid "Last Successful Fetch"
 msgid "Last Successful Sync"
-msgstr "Laatste Succesvolle Ophaling"
+msgstr "Laatste geslaagde synchronisatie"
 
 #: apps/bank_sync/models.py:50
 msgid "Bank Sync Service"
-msgstr ""
+msgstr "Banksynchronisatieservice"
 
-#: apps/bank_sync/models.py:51 apps/export_app/forms.py:154
-#, fuzzy
-#| msgid "Exchange Rate Services"
+#: apps/bank_sync/models.py:51 apps/export_app/forms.py:138
 msgid "Bank Sync Services"
-msgstr "Wisselkoersdiensten"
+msgstr "Bank-synchronisatiediensten"
 
 #: apps/bank_sync/models.py:94
 msgid "Sync from"
-msgstr ""
+msgstr "Synchroniseren vanuit"
 
 #: apps/bank_sync/models.py:95
-#, fuzzy
-#| msgid "No transactions for this year"
 msgid "Transactions before this date are never imported."
-msgstr "Geen verrichtingen voor dit jaar"
+msgstr "Transacties van vóór deze datum worden nooit geïmporteerd."
 
 #: apps/bank_sync/providers/lunchflow.py:24 apps/currencies/models.py:135
 msgid "API Key"
@@ -560,6 +669,8 @@ msgid ""
 "Create a REST API destination on Lunch Flow and give it access to the "
 "accounts you want to sync."
 msgstr ""
+"Maak een REST API-bestemming aan in Lunch Flow en geef deze toegang tot de "
+"accounts die je wilt synchroniseren."
 
 #: apps/bank_sync/providers/lunchflow.py:69
 #, python-format
@@ -567,42 +678,44 @@ msgid ""
 "Lunch Flow reports this account as %(status)s, check the connection on Lunch "
 "Flow."
 msgstr ""
+"Lunch Flow meldt dat dit account de status %(status)s heeft; controleer de "
+"verbinding in Lunch Flow."
 
 #: apps/bank_sync/providers/pluggy.py:28
 msgid "Client ID"
-msgstr ""
+msgstr "Klant-ID"
 
 #: apps/bank_sync/providers/pluggy.py:32
 msgid "Client Secret"
-msgstr ""
+msgstr "Klantgeheim"
 
 #: apps/bank_sync/providers/pluggy.py:37
-#, fuzzy
-#| msgid "Item"
 msgid "Item IDs"
-msgstr "Artikel"
+msgstr "Artikel ID's"
 
 #: apps/bank_sync/providers/pluggy.py:40
 msgid ""
 "The IDs of your Pluggy connections (items), separated by commas. Meu Pluggy "
 "shows them for each connected institution."
 msgstr ""
+"De ID's van je Pluggy-verbindingen (artikels), gescheiden door komma's. "
+"Pluggy toont deze voor elke gekoppelde instelling."
 
 #: apps/bank_sync/providers/pluggy.py:80
 #, python-format
 msgid "Pluggy reports this connection as %(status)s, reconnect it on Pluggy."
 msgstr ""
+"Pluggy meldt dat deze verbinding de status %(status)s heeft; herstel de "
+"verbinding via Pluggy."
 
 #: apps/bank_sync/providers/simplefin.py:35
 #, python-format
 msgid "SimpleFIN server %(host)s isn't allowed on this instance."
-msgstr ""
+msgstr "SimpleFIN-server %(host)s is niet toegestaan op deze instantie."
 
 #: apps/bank_sync/providers/simplefin.py:56
-#, fuzzy
-#| msgid "Create token"
 msgid "Setup Token"
-msgstr "Token aanmaken"
+msgstr "Configuratietoken"
 
 #: apps/bank_sync/providers/simplefin.py:59
 msgid ""
@@ -610,16 +723,21 @@ msgid ""
 "save it's exchanged for an access URL, which is what you'll see here "
 "afterwards."
 msgstr ""
+"Plak hier een configuratietoken van uw SimpleFIN-server. Dit token kan "
+"slechts één keer worden gebruikt: bij het opslaan wordt het ingewisseld voor "
+"een toegangs-URL, die je vervolgens hier zult zien."
 
 #: apps/bank_sync/providers/simplefin.py:83
 msgid "This isn't a valid SimpleFIN setup token."
-msgstr ""
+msgstr "Dit is geen geldig SimpleFIN-configuratietoken."
 
 #: apps/bank_sync/providers/simplefin.py:91
 #, python-format
 msgid ""
 "Couldn't claim the setup token, it may have been used already: %(error)s"
 msgstr ""
+"Kon de configuratietoken niet claimen, mogelijk is deze al gebruikt: "
+"%(error)s"
 
 #: apps/bank_sync/views.py:57
 #: apps/currencies/views/exchange_rates_services.py:50
@@ -628,7 +746,7 @@ msgstr "Dienst succesvol toegevoegd"
 
 #: apps/bank_sync/views.py:63
 msgid "Add bank sync service"
-msgstr ""
+msgstr "Banksynchronisatieservice toevoegen"
 
 #: apps/bank_sync/views.py:76
 #: apps/currencies/views/exchange_rates_services.py:79
@@ -637,7 +755,7 @@ msgstr "Dienst succesvol bijgewerkt"
 
 #: apps/bank_sync/views.py:82
 msgid "Edit bank sync service"
-msgstr ""
+msgstr "Banksynchronisatieservice bewerken"
 
 #: apps/bank_sync/views.py:92
 #: apps/currencies/views/exchange_rates_services.py:106
@@ -645,21 +763,17 @@ msgid "Service deleted successfully"
 msgstr "Dienst succesvol verwijderd"
 
 #: apps/bank_sync/views.py:108
-#, fuzzy
-#| msgid "Account updated successfully"
 msgid "Accounts updated successfully"
-msgstr "Rekening succesvol bijgewerkt"
+msgstr "Rekeningen succesvol bijgewerkt"
 
 #: apps/bank_sync/views.py:115
 #, python-format
 msgid "Couldn't load the accounts from the provider: %(error)s"
-msgstr ""
+msgstr "Kon de rekeningen van de aanbieder niet laden: %(error)s"
 
 #: apps/bank_sync/views.py:134
-#, fuzzy
-#| msgid "Services queued successfully"
 msgid "Sync queued successfully"
-msgstr "Diensten succesvol in de wachtrij geplaatst"
+msgstr "Synchronisatie succesvol in de wachtrij geplaatst"
 
 #: apps/common/admin.py:5
 msgid "Make public"
@@ -714,20 +828,21 @@ msgstr "Zichtbaarheid"
 
 #: apps/common/forms.py:43
 msgid ""
-"Private: Only shown for the owner and shared users. Only editable by the "
-"owner.<br/>Public: Shown for all users. Only editable by the owner."
+"Private: Only shown for the owner and shared users.<br/>Public: Shown for "
+"all users.<br/>Only the owner can edit, share or delete it."
 msgstr ""
-"Privé: Alleen weergegeven voor de eigenaar en gedeelde gebruikers. Alleen "
-"bewerkbaar door de eigenaar.<br/>Publiek: Weergegeven voor alle gebruikers. "
-"Alleen bewerkbaar door de eigenaar."
+"Privé: Alleen zichtbaar voor de eigenaar en gedeelde gebruikers.<br/"
+">Openbaar: Zichtbaar voor alle gebruikers.<br/>Alleen de eigenaar kan het "
+"item bewerken, delen of verwijderen."
 
-#: apps/common/forms.py:76 apps/users/forms.py:191
+#: apps/common/forms.py:78 apps/users/forms.py:193
 #: templates/bank_sync/fragments/accounts.html:34
+#: templates/splits/fragments/sync/form.html:51
 #: templates/transactions/fragments/filter_actions.html:5
 msgid "Save"
 msgstr "Opslaan"
 
-#: apps/common/forms.py:90
+#: apps/common/forms.py:92
 msgid "You cannot share this item with its owner."
 msgstr "Je kunt dit item niet delen met zijn eigenaar."
 
@@ -834,13 +949,16 @@ msgid "Now"
 msgstr "Nu"
 
 #: apps/common/widgets/tom_select.py:14
+#: templates/splits/fragments/participants/manage.html:120
+#: templates/splits/fragments/participants/manage.html:121
+#: templates/transactions/widgets/sub_transaction_row.html:9
 msgid "Remove"
 msgstr "Verwijder"
 
 #: apps/common/widgets/tom_select.py:18 templates/mini_tools/simulator.html:187
 #: templates/mini_tools/unit_price_calculator.html:180
 #: templates/monthly_overview/pages/overview.html:286
-#: templates/transactions/fragments/filter_actions.html:48
+#: templates/transactions/fragments/filter_actions.html:60
 #: templates/transactions/pages/transactions.html:235
 msgid "Clear"
 msgstr "Leegmaken"
@@ -853,10 +971,12 @@ msgstr "Geen resultaten..."
 msgid ""
 "Central bank code, e.g. 'bcb' or 'rbi'. Leave empty to use the ECB table."
 msgstr ""
+"Code van de centrale bank, bijv. 'bcb' of 'rbi'. Laat leeg om de tabel van "
+"de ECB te gebruiken."
 
 #: apps/currencies/exchange_rates/providers.py:735
 msgid "Invalid bank code, it should look like 'bcb'."
-msgstr ""
+msgstr "Ongeldige bankcode;,deze moet eruitzien als 'bcb'."
 
 #: apps/currencies/forms.py:20 apps/currencies/models.py:22
 msgid "Prefix"
@@ -884,6 +1004,10 @@ msgid ""
 "totals in this currency. Accounts with their own exchange currency use their "
 "own setting, and consolidated totals are calculated either way."
 msgstr ""
+"Toon bedragen omgerekend naar de wisselvaluta naast transacties, evenals "
+"totalen in deze valuta. Voor rekeningen met een eigen wisselvaluta wordt de "
+"daarvoor geldende instelling gebruikt, en geconsolideerde totalen worden op "
+"basis daarvan berekend."
 
 #: apps/currencies/models.py:63
 msgid "Currency cannot have itself as exchange currency."
@@ -906,14 +1030,14 @@ msgid "Date and Time"
 msgstr "Datum en Tijd"
 
 #: apps/currencies/models.py:87 apps/users/models.py:17
-#: apps/users/models.py:507
+#: apps/users/models.py:514
 msgid "Auto"
 msgstr "Automatisch"
 
-#: apps/currencies/models.py:91 apps/export_app/forms.py:67
-#: apps/export_app/forms.py:152 templates/exchange_rates/fragments/list.html:10
+#: apps/currencies/models.py:91 apps/export_app/forms.py:76
+#: apps/export_app/forms.py:136 templates/exchange_rates/fragments/list.html:10
 #: templates/exchange_rates/pages/index.html:4
-#: templates/includes/sidebar.html:204
+#: templates/includes/sidebar.html:210
 msgid "Exchange Rates"
 msgstr "Wisselkoersen"
 
@@ -942,14 +1066,12 @@ msgid "API key for the service (if required)"
 msgstr "API sleutel voor de dienst (indien verplicht)"
 
 #: apps/currencies/models.py:141
-#, fuzzy
-#| msgid "Actions"
 msgid "Options"
-msgstr "Acties"
+msgstr "Opties"
 
 #: apps/currencies/models.py:142
 msgid "Provider specific settings"
-msgstr ""
+msgstr "Aanbieder-specifieke instellingen"
 
 #: apps/currencies/models.py:147
 msgid "Interval Type"
@@ -989,27 +1111,27 @@ msgstr ""
 "ingestelde wisselkoers."
 
 #: apps/currencies/models.py:180
-#, fuzzy
-#| msgid "Single exchange rate"
 msgid "One exchange rate per day"
-msgstr "Enkele Wisselkoers"
+msgstr "Eén wisselkoers per dag"
 
 #: apps/currencies/models.py:183
 msgid ""
 "Update the day's exchange rate on each fetch instead of adding a new one."
 msgstr ""
+"Update de wisselkoers van de dag bij elke ophaalactie in plaats van een "
+"nieuwe toe te voegen."
 
 #: apps/currencies/models.py:187
-#, fuzzy
-#| msgid "Exchange Rates"
 msgid "Exchange rates to keep"
-msgstr "Wisselkoersen"
+msgstr "Wisselkoersen om te behouden"
 
 #: apps/currencies/models.py:192
 msgid ""
 "Keep at most this many automatic exchange rates per currency pair, deleting "
 "the oldest first. Leave empty to keep all."
 msgstr ""
+"Bewaar maximaal dit aantal automatische wisselkoersen per valutapaar; de "
+"oudste worden als eerste verwijderd. Laat leeg om alle koersen te bewaren."
 
 #: apps/currencies/models.py:197
 msgid "Exchange Rate Service"
@@ -1075,26 +1197,27 @@ msgstr "Diensten succesvol in de wachtrij geplaatst"
 msgid "Create transaction"
 msgstr "Maak verrichtingen"
 
-#: apps/dca/forms.py:69 apps/transactions/forms.py:582
+#: apps/dca/forms.py:69 apps/transactions/forms.py:668
 msgid "From Account"
 msgstr "Van rekening"
 
-#: apps/dca/forms.py:75 apps/transactions/forms.py:587
+#: apps/dca/forms.py:75 apps/transactions/forms.py:673
 msgid "To Account"
 msgstr "Naar Rekening"
 
-#: apps/dca/forms.py:117 apps/dca/forms.py:125 apps/export_app/forms.py:49
-#: apps/export_app/forms.py:143 apps/insights/views.py:57
-#: apps/rules/forms.py:185 apps/rules/forms.py:195 apps/rules/models.py:46
-#: apps/rules/models.py:307 apps/transactions/filters.py:96
-#: apps/transactions/filters.py:171 apps/transactions/forms.py:78
-#: apps/transactions/forms.py:346 apps/transactions/forms.py:526
-#: apps/transactions/forms.py:640 apps/transactions/forms.py:647
-#: apps/transactions/forms.py:862 apps/transactions/forms.py:1114
-#: apps/transactions/models.py:313 apps/transactions/models.py:369
-#: apps/transactions/models.py:770 apps/transactions/models.py:1028
-#: apps/transactions/models.py:1353 templates/entities/fragments/list.html:9
-#: templates/entities/pages/index.html:4 templates/includes/sidebar.html:168
+#: apps/dca/forms.py:117 apps/dca/forms.py:125 apps/export_app/forms.py:40
+#: apps/export_app/forms.py:125 apps/insights/views.py:57
+#: apps/rules/forms.py:189 apps/rules/forms.py:200 apps/rules/models.py:59
+#: apps/rules/models.py:320 apps/splits/forms.py:372
+#: apps/transactions/filters.py:113 apps/transactions/filters.py:188
+#: apps/transactions/forms.py:161 apps/transactions/forms.py:431
+#: apps/transactions/forms.py:612 apps/transactions/forms.py:726
+#: apps/transactions/forms.py:733 apps/transactions/forms.py:950
+#: apps/transactions/forms.py:1217 apps/transactions/models.py:349
+#: apps/transactions/models.py:405 apps/transactions/models.py:900
+#: apps/transactions/models.py:1161 apps/transactions/models.py:1568
+#: templates/entities/fragments/list.html:9
+#: templates/entities/pages/index.html:4 templates/includes/sidebar.html:174
 #: templates/insights/fragments/month_by_month.html:40
 #: templates/insights/fragments/month_by_month.html:43
 #: templates/insights/fragments/year_by_year.html:35
@@ -1120,18 +1243,17 @@ msgid "Link transaction"
 msgstr "Koppel verrichting"
 
 #: apps/dca/forms.py:289
-#, fuzzy, python-format
-#| msgid "Transaction amounts are now hidden"
+#, python-format
 msgid "Transaction must be in %(currency)s."
-msgstr "Verrichtingsbedragen worden nu verborgen"
+msgstr "De transactie moet in %(currency)s zijn."
 
 #: apps/dca/forms.py:307 apps/dca/forms.py:308 apps/dca/forms.py:313
 #: apps/dca/forms.py:317
 msgid "You must provide an account."
 msgstr "Je moet een account opgeven."
 
-#: apps/dca/forms.py:322 apps/transactions/forms.py:780
-#: apps/transactions/models.py:978
+#: apps/dca/forms.py:322 apps/transactions/forms.py:866
+#: apps/transactions/models.py:1111
 msgid "From and To accounts must be different."
 msgstr "Van en Naar rekening moeten verschillend zijn."
 
@@ -1148,11 +1270,12 @@ msgstr "Doel Munteenheid"
 msgid "Payment Currency"
 msgstr "Betaal Munteenheid"
 
-#: apps/dca/models.py:26 apps/dca/models.py:181 apps/rules/forms.py:180
-#: apps/rules/forms.py:196 apps/rules/models.py:43 apps/rules/models.py:295
-#: apps/transactions/forms.py:504 apps/transactions/forms.py:668
-#: apps/transactions/models.py:354 apps/transactions/models.py:774
-#: apps/transactions/models.py:1031 apps/transactions/models.py:1338
+#: apps/dca/models.py:26 apps/dca/models.py:181 apps/rules/forms.py:184
+#: apps/rules/forms.py:201 apps/rules/models.py:56 apps/rules/models.py:308
+#: apps/splits/forms.py:398 apps/splits/models.py:244 apps/splits/models.py:349
+#: apps/transactions/forms.py:590 apps/transactions/forms.py:754
+#: apps/transactions/models.py:390 apps/transactions/models.py:904
+#: apps/transactions/models.py:1164 apps/transactions/models.py:1553
 msgid "Notes"
 msgstr "Opmerkingen"
 
@@ -1160,7 +1283,7 @@ msgstr "Opmerkingen"
 msgid "DCA Strategy"
 msgstr "DCA Strategie"
 
-#: apps/dca/models.py:35 apps/export_app/forms.py:166
+#: apps/dca/models.py:35 apps/export_app/forms.py:150
 msgid "DCA Strategies"
 msgstr "DCA Strategieën"
 
@@ -1180,7 +1303,7 @@ msgstr "Ontvangen bedrag"
 msgid "DCA Entry"
 msgstr "DCA Instap"
 
-#: apps/dca/models.py:187 apps/export_app/forms.py:167
+#: apps/dca/models.py:187 apps/export_app/forms.py:151
 msgid "DCA Entries"
 msgstr "DCA Idems"
 
@@ -1208,25 +1331,25 @@ msgstr "Invoer succesvol bijgewerkt"
 msgid "Entry deleted successfully"
 msgstr "Invoer succesvol verwijderd"
 
-#: apps/export_app/forms.py:13 apps/export_app/forms.py:137
-#: templates/includes/sidebar.html:247 templates/users/fragments/list.html:10
+#: apps/export_app/forms.py:10 apps/export_app/forms.py:119
+#: templates/includes/sidebar.html:253 templates/users/fragments/list.html:10
 #: templates/users/pages/index.html:4
 msgid "Users"
 msgstr "Gebruikers"
 
-#: apps/export_app/forms.py:31 apps/export_app/forms.py:144
-#: apps/transactions/models.py:423 templates/includes/sidebar.html:81
-#: templates/includes/sidebar.html:154
+#: apps/export_app/forms.py:28 apps/export_app/forms.py:126
+#: apps/transactions/models.py:459 templates/includes/sidebar.html:81
+#: templates/includes/sidebar.html:160
 #: templates/recurring_transactions/fragments/list_transactions.html:5
 #: templates/recurring_transactions/fragments/table.html:37
 #: templates/transactions/pages/transactions.html:5
 msgid "Transactions"
 msgstr "Verrichtingen"
 
-#: apps/export_app/forms.py:37 apps/export_app/forms.py:141
-#: apps/insights/views.py:43 apps/transactions/filters.py:86
-#: apps/transactions/filters.py:161 templates/categories/fragments/list.html:9
-#: templates/categories/pages/index.html:4 templates/includes/sidebar.html:156
+#: apps/export_app/forms.py:34 apps/export_app/forms.py:123
+#: apps/insights/views.py:43 apps/transactions/filters.py:103
+#: apps/transactions/filters.py:178 templates/categories/fragments/list.html:9
+#: templates/categories/pages/index.html:4 templates/includes/sidebar.html:162
 #: templates/insights/fragments/month_by_month.html:18
 #: templates/insights/fragments/month_by_month.html:21
 #: templates/insights/fragments/year_by_year.html:13
@@ -1234,102 +1357,149 @@ msgstr "Verrichtingen"
 msgid "Categories"
 msgstr "Categorieën"
 
-#: apps/export_app/forms.py:55 apps/export_app/forms.py:147
-#: apps/transactions/models.py:1068 templates/includes/sidebar.html:110
-#: templates/recurring_transactions/fragments/list.html:9
-#: templates/recurring_transactions/pages/index.html:4
-msgid "Recurring Transactions"
-msgstr "Terugkerende Verrichtingen"
-
-#: apps/export_app/forms.py:61 apps/export_app/forms.py:145
-#: apps/transactions/models.py:788 templates/includes/sidebar.html:104
+#: apps/export_app/forms.py:52 apps/export_app/forms.py:128
+#: apps/transactions/models.py:918 templates/includes/sidebar.html:104
 #: templates/installment_plans/fragments/list.html:9
 #: templates/installment_plans/pages/index.html:4
 msgid "Installment Plans"
 msgstr "Afbetalingsplannen"
 
-#: apps/export_app/forms.py:73 apps/export_app/forms.py:150
+#: apps/export_app/forms.py:58 apps/export_app/forms.py:130
+#: apps/transactions/models.py:1201 templates/includes/sidebar.html:110
+#: templates/recurring_transactions/fragments/list.html:9
+#: templates/recurring_transactions/pages/index.html:4
+msgid "Recurring Transactions"
+msgstr "Terugkerende Verrichtingen"
+
+#: apps/export_app/forms.py:64 apps/export_app/forms.py:132
+#: apps/transactions/models.py:1586 templates/includes/sidebar.html:98
+#: templates/quick_transactions/pages/index.html:5
+#: templates/quick_transactions/pages/index.html:15
+msgid "Quick Transactions"
+msgstr "Snelle Verrichtingen"
+
+#: apps/export_app/forms.py:70 apps/export_app/forms.py:134
 #: templates/exchange_rates_services/fragments/list.html:10
 #: templates/exchange_rates_services/pages/index.html:4
-#: templates/includes/sidebar.html:232
+#: templates/includes/sidebar.html:238
 msgid "Automatic Exchange Rates"
 msgstr "Automatische Wisselkoersen"
 
-#: apps/export_app/forms.py:79 templates/bank_sync/fragments/list.html:8
-#: templates/bank_sync/pages/index.html:4 templates/includes/sidebar.html:238
+#: apps/export_app/forms.py:82 templates/bank_sync/fragments/list.html:8
+#: templates/bank_sync/pages/index.html:4 templates/includes/sidebar.html:244
 msgid "Bank Sync"
-msgstr ""
+msgstr "Banksynchronisatie"
 
-#: apps/export_app/forms.py:80
+#: apps/export_app/forms.py:83
 msgid "Includes the providers' API keys"
-msgstr ""
+msgstr "Bevat de API-sleutels van de aanbieders"
 
-#: apps/export_app/forms.py:86 templates/includes/sidebar.html:212
-#: templates/rules/fragments/list.html:9 templates/rules/pages/index.html:4
+#: apps/export_app/forms.py:89 apps/rules/forms.py:412
+#: templates/includes/sidebar.html:218 templates/rules/fragments/list.html:9
+#: templates/rules/pages/index.html:4
 msgid "Rules"
 msgstr "Regels"
 
-#: apps/export_app/forms.py:92 templates/cotton/transaction/item.html:66
+#: apps/export_app/forms.py:95 templates/cotton/transaction/item.html:68
 msgid "DCA"
 msgstr "DCA"
 
-#: apps/export_app/forms.py:98 apps/export_app/forms.py:168
+#: apps/export_app/forms.py:101 apps/export_app/forms.py:156
+#: apps/splits/apps.py:8 apps/splits/models.py:250
+#: templates/includes/sidebar.html:130
+#: templates/splits/fragments/event/content.html:22
+#: templates/splits/fragments/event/list.html:8
+#: templates/splits/pages/event_detail.html:4
+#: templates/splits/pages/event_index.html:4
+#: templates/splits/pages/external_base.html:12
+#: templates/splits/pages/external_event_detail.html:4
+msgid "Split Expenses"
+msgstr "Uitgaven verdelen"
+
+#: apps/export_app/forms.py:102
+msgid "Includes the events' share links"
+msgstr "Bevat de deellinks van de evenementen"
+
+#: apps/export_app/forms.py:108 apps/export_app/forms.py:164
 #: templates/import_app/fragments/profiles/list.html:21
 #: templates/import_app/pages/profiles_index.html:4
 msgid "Import Profiles"
 msgstr "Profielen importeren"
 
-#: apps/export_app/forms.py:126 templates/export_app/fragments/export.html:5
-#: templates/export_app/pages/index.html:13
-msgid "Export"
-msgstr "Exporteer"
-
-#: apps/export_app/forms.py:134
+#: apps/export_app/forms.py:116
 msgid "Import a ZIP file exported from WYGIWYH"
 msgstr "Importeer een ZIP-bestand geëxporteerd vanuit WYGIWYH"
 
-#: apps/export_app/forms.py:135
+#: apps/export_app/forms.py:117
 msgid "ZIP File"
 msgstr "ZIP-bestand"
 
-#: apps/export_app/forms.py:157
-#, fuzzy
-#| msgid "By account"
-msgid "Bank Sync Accounts"
-msgstr "Op rekening"
+#: apps/export_app/forms.py:127 apps/rules/forms.py:197 apps/rules/models.py:54
+#: apps/rules/models.py:332 apps/transactions/models.py:770
+#: templates/transactions/widgets/sub_transactions.html:39
+msgid "Sub-transactions"
+msgstr "Deeltransacties"
 
-#: apps/export_app/forms.py:159 apps/rules/models.py:27
+#: apps/export_app/forms.py:141
+msgid "Bank Sync Accounts"
+msgstr "Bankrekeningen synchroniseren"
+
+#: apps/export_app/forms.py:143 apps/rules/models.py:28
 msgid "Transaction rules"
 msgstr "Verrichtingsregels"
 
-#: apps/export_app/forms.py:161 apps/rules/models.py:68
+#: apps/export_app/forms.py:145 apps/rules/models.py:81
 msgid "Edit transaction action"
 msgstr "Bewerk verrichtingsactie"
 
-#: apps/export_app/forms.py:164 apps/rules/models.py:327
+#: apps/export_app/forms.py:148 apps/rules/models.py:344
 msgid "Update or create transaction actions"
 msgstr "Bewerk of maak verrichtingsregel acties"
 
-#: apps/export_app/forms.py:199 templates/cotton/transaction/item.html:325
-#: templates/cotton/ui/deleted_transactions_action_bar.html:53
-#: templates/export_app/fragments/restore.html:5
-#: templates/export_app/pages/index.html:19
-msgid "Restore"
-msgstr "Herstel"
+#: apps/export_app/forms.py:152 apps/splits/models.py:57
+msgid "Split Events"
+msgstr "Gesplitste evenementen"
 
-#: apps/export_app/forms.py:209
+#: apps/export_app/forms.py:154 apps/splits/models.py:122
+msgid "Split Participants"
+msgstr "Deelnemers opsplitsen"
+
+#: apps/export_app/forms.py:158 apps/splits/models.py:301
+msgid "Split Expense Shares"
+msgstr "Gedeelde uitgaven"
+
+#: apps/export_app/forms.py:160 apps/splits/models.py:355
+msgid "Split Payments"
+msgstr "Gesplitste betalingen"
+
+#: apps/export_app/forms.py:162 apps/splits/models.py:520
+msgid "Split Transaction Links"
+msgstr "Links voor gesplitste transacties"
+
+#: apps/export_app/forms.py:180
 msgid "Please upload either a ZIP file or at least one CSV file"
 msgstr "Upload een ZIP-bestand of ten minste één CSV-bestand"
 
-#: apps/export_app/views.py:190
+#: apps/export_app/views.py:224
+msgid ""
+"There was an error exporting your data. Check the logs for more details."
+msgstr ""
+"Er is een fout opgetreden bij het exporteren van uw gegevens. Raadpleeg de "
+"logboeken voor meer informatie."
+
+#: apps/export_app/views.py:229
+msgid "Export ready, your download has started"
+msgstr "Klaar voor export, je download is gestart"
+
+#: apps/export_app/views.py:258
 msgid "You have to select at least one export"
 msgstr "U moet ten minste één export selecteren"
 
-#: apps/export_app/views.py:210
+#: apps/export_app/views.py:278
 msgid "Data restored successfully"
 msgstr "Gegevens succesvol hersteld"
 
-#: apps/export_app/views.py:222
+#: apps/export_app/views.py:285
 msgid ""
 "There was an error restoring your data. Check the logs for more details."
 msgstr ""
@@ -1345,10 +1515,12 @@ msgid ""
 "Import every transaction into this account. Leave empty to let the profile "
 "pick the account."
 msgstr ""
+"Importeer elke transactie naar deze rekening. Laat dit leeg om het profiel "
+"de rekening te laten kiezen."
 
 #: apps/import_app/forms.py:75
 #: templates/import_app/fragments/profiles/list.html:75
-#: templates/includes/sidebar.html:218
+#: templates/includes/sidebar.html:224
 msgid "Import"
 msgstr "Importeer"
 
@@ -1370,19 +1542,22 @@ msgstr "Versie {number}"
 msgid "Invalid YAML Configuration: "
 msgstr "Ongeldige YAML Configuratie: "
 
-#: apps/import_app/models.py:63
+#: apps/import_app/models.py:63 apps/rules/models.py:467
 msgid "Queued"
 msgstr "In wachtrij"
 
-#: apps/import_app/models.py:64
+#: apps/import_app/models.py:64 apps/rules/models.py:468
 msgid "Processing"
 msgstr "Verwerking"
 
-#: apps/import_app/models.py:65
+#: apps/import_app/models.py:65 apps/rules/models.py:470
+#: templates/rules/fragments/runs/list.html:20
+#: templates/rules/fragments/runs/progress.html:30
+#: templates/rules/fragments/runs/progress.html:52
 msgid "Failed"
 msgstr "Mislukt"
 
-#: apps/import_app/models.py:66
+#: apps/import_app/models.py:66 apps/rules/models.py:469
 #: templates/installment_plans/fragments/list.html:19
 #: templates/recurring_transactions/fragments/list.html:20
 msgid "Finished"
@@ -1418,7 +1593,7 @@ msgstr "Run met succes verwijderd"
 
 #: apps/insights/forms.py:118 apps/insights/utils/sankey.py:36
 #: apps/insights/utils/sankey.py:167 apps/insights/views.py:45
-#: apps/transactions/filters.py:290
+#: apps/transactions/filters.py:307
 #: templates/insights/fragments/month_by_month.html:119
 #: templates/insights/fragments/year_by_year.html:73
 msgid "Uncategorized"
@@ -1428,8 +1603,8 @@ msgstr "Ongecategoriseerd"
 #: apps/insights/utils/category_explorer.py:145
 #: templates/cotton/ui/percentage_distribution.html:24
 #: templates/cotton/ui/percentage_distribution.html:26
-#: templates/insights/fragments/category_explorer/charts/account.html:72
-#: templates/insights/fragments/category_explorer/charts/currency.html:72
+#: templates/insights/fragments/category_explorer/charts/account.html:73
+#: templates/insights/fragments/category_explorer/charts/currency.html:73
 msgid "Current Income"
 msgstr "Huidige inkomsten"
 
@@ -1437,8 +1612,8 @@ msgstr "Huidige inkomsten"
 #: apps/insights/utils/category_explorer.py:149
 #: templates/cotton/ui/percentage_distribution.html:50
 #: templates/cotton/ui/percentage_distribution.html:52
-#: templates/insights/fragments/category_explorer/charts/account.html:66
-#: templates/insights/fragments/category_explorer/charts/currency.html:66
+#: templates/insights/fragments/category_explorer/charts/account.html:67
+#: templates/insights/fragments/category_explorer/charts/currency.html:67
 msgid "Current Expenses"
 msgstr "Huidige uitgaven"
 
@@ -1446,8 +1621,8 @@ msgstr "Huidige uitgaven"
 #: apps/insights/utils/category_explorer.py:153
 #: templates/cotton/ui/percentage_distribution.html:11
 #: templates/cotton/ui/percentage_distribution.html:13
-#: templates/insights/fragments/category_explorer/charts/account.html:78
-#: templates/insights/fragments/category_explorer/charts/currency.html:78
+#: templates/insights/fragments/category_explorer/charts/account.html:79
+#: templates/insights/fragments/category_explorer/charts/currency.html:79
 msgid "Projected Income"
 msgstr "Verwachte inkomsten"
 
@@ -1455,8 +1630,8 @@ msgstr "Verwachte inkomsten"
 #: apps/insights/utils/category_explorer.py:157
 #: templates/cotton/ui/percentage_distribution.html:37
 #: templates/cotton/ui/percentage_distribution.html:39
-#: templates/insights/fragments/category_explorer/charts/account.html:60
-#: templates/insights/fragments/category_explorer/charts/currency.html:60
+#: templates/insights/fragments/category_explorer/charts/account.html:61
+#: templates/insights/fragments/category_explorer/charts/currency.html:61
 msgid "Projected Expenses"
 msgstr "Verwachte uitgaven"
 
@@ -1475,24 +1650,24 @@ msgstr "Geen categorieën"
 msgid "Tag"
 msgstr "Label"
 
-#: apps/insights/views.py:52 apps/transactions/filters.py:299
+#: apps/insights/views.py:52 apps/transactions/filters.py:316
 #: templates/insights/fragments/month_by_month.html:121
 #: templates/insights/fragments/year_by_year.html:75
 msgid "Untagged"
 msgstr "Niet gelabeld"
 
-#: apps/insights/views.py:53 apps/transactions/models.py:611
+#: apps/insights/views.py:53 apps/transactions/models.py:666
 #: templates/tags/fragments/table.html:69
 msgid "No tags"
 msgstr "Geen labels"
 
-#: apps/insights/views.py:58 apps/transactions/models.py:312
+#: apps/insights/views.py:58 apps/transactions/models.py:348
 #: templates/insights/fragments/month_by_month.html:88
 #: templates/insights/fragments/year_by_year.html:56
 msgid "Entity"
 msgstr "Bedrijf"
 
-#: apps/insights/views.py:59 apps/transactions/filters.py:307
+#: apps/insights/views.py:59 apps/transactions/filters.py:324
 #: templates/insights/fragments/month_by_month.html:123
 #: templates/insights/fragments/year_by_year.html:77
 msgid "No entity"
@@ -1504,194 +1679,204 @@ msgstr "Geen bedrijven"
 
 #: apps/investments/views.py:120
 msgid "Other"
-msgstr ""
+msgstr "Ander"
 
 #: apps/investments/views.py:151 templates/investments/fragments/list.html:39
 msgid "Unclassified"
-msgstr ""
+msgstr "Niet geclassificeerd"
 
-#: apps/investments/views.py:289
-#, fuzzy
-#| msgid "Installment Plan added successfully"
+#: apps/investments/views.py:292
 msgid "Asset class added successfully"
-msgstr "Afbetalingsplan succesvol toegevoegd"
+msgstr "Activaklasse succesvol toegevoegd"
 
-#: apps/investments/views.py:297
-#, fuzzy
-#| msgid "Tag updated successfully"
+#: apps/investments/views.py:300
 msgid "Asset class updated successfully"
-msgstr "Label succesvol bijgewerkt"
+msgstr "Activaklasse succesvol bijgewerkt"
 
-#: apps/investments/views.py:318
-#, fuzzy
-#| msgid "Tag deleted successfully"
+#: apps/investments/views.py:321
 msgid "Asset class deleted successfully"
-msgstr "Label succesvol verwijderd"
+msgstr "Activaklasse succesvol verwijderd"
 
-#: apps/net_worth/views.py:137 templates/net_worth/net_worth.html:89
+#: apps/net_worth/views.py:134 templates/net_worth/net_worth.html:89
 #: templates/net_worth/net_worth.html:91
 msgid "Consolidated"
 msgstr "Samengevoegd"
 
-#: apps/rules/forms.py:27
+#: apps/rules/forms.py:31
 msgid "Run on creation"
 msgstr "Uitvoeren na het aanmaken"
 
-#: apps/rules/forms.py:28
+#: apps/rules/forms.py:32
 msgid "Run on update"
 msgstr "Uitvoeren na het bijwerken"
 
-#: apps/rules/forms.py:29
+#: apps/rules/forms.py:33
 msgid "Run on delete"
 msgstr "Uitvoeren bij het verwijderen"
 
-#: apps/rules/forms.py:30
+#: apps/rules/forms.py:34
 msgid "If..."
 msgstr "Als..."
 
-#: apps/rules/forms.py:53
+#: apps/rules/forms.py:57
 msgid "You can add actions to this rule in the next screen."
 msgstr "U kunt in het volgende scherm acties aan deze regel toevoegen."
 
-#: apps/rules/forms.py:76
+#: apps/rules/forms.py:80
 msgid "Set field"
 msgstr "Veld instellen"
 
-#: apps/rules/forms.py:77 templates/cotton/transaction/item.html:123
-#: templates/insights/fragments/sankey.html:101
+#: apps/rules/forms.py:81 apps/splits/models.py:332
+#: templates/cotton/transaction/item.html:125
+#: templates/insights/fragments/sankey.html:102
 msgid "To"
 msgstr "Naar"
 
-#: apps/rules/forms.py:78 apps/rules/forms.py:158 apps/rules/models.py:20
-#: apps/rules/models.py:62 apps/rules/models.py:323
-#: templates/rules/fragments/list.html:23
+#: apps/rules/forms.py:82 apps/rules/forms.py:162 apps/rules/models.py:21
+#: apps/rules/models.py:75 apps/rules/models.py:340
+#: templates/rules/fragments/list.html:39
 msgid "Order"
 msgstr "Sorteer"
 
-#: apps/rules/forms.py:125
+#: apps/rules/forms.py:129
 msgid "A value for this field already exists in the rule."
 msgstr "Een waarde voor dit veld bestaat al in de regel."
 
-#: apps/rules/forms.py:159 apps/rules/forms.py:160 apps/rules/forms.py:161
-#: apps/rules/forms.py:162 apps/rules/forms.py:163 apps/rules/forms.py:164
-#: apps/rules/forms.py:165 apps/rules/forms.py:166 apps/rules/forms.py:167
-#: apps/rules/forms.py:168 apps/rules/forms.py:169 apps/rules/forms.py:170
-#: apps/rules/forms.py:171 apps/rules/forms.py:172
+#: apps/rules/forms.py:163 apps/rules/forms.py:164 apps/rules/forms.py:165
+#: apps/rules/forms.py:166 apps/rules/forms.py:167 apps/rules/forms.py:168
+#: apps/rules/forms.py:169 apps/rules/forms.py:170 apps/rules/forms.py:171
+#: apps/rules/forms.py:172 apps/rules/forms.py:173 apps/rules/forms.py:174
+#: apps/rules/forms.py:175 apps/rules/forms.py:176
 msgid "Operator"
 msgstr "Operator"
 
-#: apps/rules/forms.py:174 apps/rules/forms.py:188 apps/rules/models.py:36
-#: apps/rules/models.py:271 apps/transactions/forms.py:468
-#: apps/transactions/models.py:337 apps/transactions/models.py:730
-#: apps/transactions/models.py:1009 apps/transactions/models.py:1323
+#: apps/rules/forms.py:178 apps/rules/forms.py:192 apps/rules/models.py:48
+#: apps/rules/models.py:284 apps/transactions/forms.py:554
+#: apps/transactions/models.py:373 apps/transactions/models.py:860
+#: apps/transactions/models.py:1142 apps/transactions/models.py:1538
 #: templates/mini_tools/simulator.html:63
 msgid "Type"
 msgstr "Soort"
 
-#: apps/rules/forms.py:175 apps/rules/forms.py:189 apps/rules/models.py:37
-#: apps/rules/models.py:275 apps/transactions/filters.py:22
-#: apps/transactions/forms.py:472 apps/transactions/forms.py:650
-#: apps/transactions/models.py:339 apps/transactions/models.py:1325
-#: templates/cotton/transaction/item.html:23
-#: templates/cotton/transaction/item.html:34
+#: apps/rules/forms.py:179 apps/rules/forms.py:193 apps/rules/models.py:49
+#: apps/rules/models.py:288 apps/transactions/filters.py:29
+#: apps/transactions/forms.py:558 apps/transactions/forms.py:736
+#: apps/transactions/models.py:375 apps/transactions/models.py:1540
+#: templates/cotton/transaction/item.html:25
+#: templates/cotton/transaction/item.html:36
+#: templates/splits/pages/event_report.html:60
 #: templates/transactions/widgets/paid_toggle_button.html:10
 #: templates/transactions/widgets/unselectable_paid_toggle_button.html:13
 msgid "Paid"
 msgstr "Betaald"
 
-#: apps/rules/forms.py:177 apps/rules/forms.py:191 apps/rules/models.py:39
-#: apps/rules/models.py:283 apps/transactions/forms.py:90
-#: apps/transactions/forms.py:488 apps/transactions/forms.py:655
-#: apps/transactions/forms.py:868 apps/transactions/models.py:341
-#: apps/transactions/models.py:748 apps/transactions/models.py:1033
+#: apps/rules/forms.py:181 apps/rules/forms.py:195 apps/rules/models.py:51
+#: apps/rules/models.py:296 apps/transactions/forms.py:173
+#: apps/transactions/forms.py:574 apps/transactions/forms.py:741
+#: apps/transactions/forms.py:956 apps/transactions/models.py:377
+#: apps/transactions/models.py:878 apps/transactions/models.py:1166
 msgid "Reference Date"
 msgstr "Referentiedatum"
 
-#: apps/rules/forms.py:178 apps/rules/forms.py:192 apps/rules/models.py:41
-#: apps/rules/models.py:287 apps/transactions/forms.py:495
-#: apps/transactions/models.py:347 apps/transactions/models.py:1014
-#: apps/transactions/models.py:1331
-#: templates/insights/fragments/sankey.html:102
+#: apps/rules/forms.py:182 apps/rules/forms.py:196 apps/rules/models.py:53
+#: apps/rules/models.py:300 apps/splits/forms.py:379 apps/splits/models.py:235
+#: apps/splits/models.py:282 apps/splits/models.py:346
+#: apps/transactions/forms.py:75 apps/transactions/forms.py:581
+#: apps/transactions/models.py:383 apps/transactions/models.py:764
+#: apps/transactions/models.py:1147 apps/transactions/models.py:1546
+#: templates/insights/fragments/sankey.html:103
 #: templates/installment_plans/fragments/table.html:18
 #: templates/mini_tools/simulator.html:70
 #: templates/quick_transactions/fragments/list.html:15
 #: templates/recurring_transactions/fragments/table.html:20
+#: templates/splits/pages/event_report.html:89
+#: templates/splits/pages/event_report.html:122
 msgid "Amount"
 msgstr "Bedrag"
 
-#: apps/rules/forms.py:179 apps/rules/forms.py:193 apps/rules/models.py:14
-#: apps/rules/models.py:42 apps/rules/models.py:291
-#: apps/transactions/forms.py:499 apps/transactions/forms.py:659
-#: apps/transactions/models.py:352 apps/transactions/models.py:732
-#: apps/transactions/models.py:1017 apps/transactions/models.py:1336
+#: apps/rules/forms.py:183 apps/rules/forms.py:198 apps/rules/models.py:15
+#: apps/rules/models.py:55 apps/rules/models.py:304 apps/splits/forms.py:389
+#: apps/splits/models.py:25 apps/splits/models.py:230
+#: apps/transactions/forms.py:585 apps/transactions/forms.py:745
+#: apps/transactions/models.py:388 apps/transactions/models.py:862
+#: apps/transactions/models.py:1150 apps/transactions/models.py:1551
 msgid "Description"
 msgstr "Beschrijving"
 
-#: apps/rules/forms.py:182 apps/rules/forms.py:198 apps/rules/models.py:47
-#: apps/rules/models.py:299 apps/transactions/models.py:399
-#: apps/transactions/models.py:1358
+#: apps/rules/forms.py:186 apps/rules/forms.py:203 apps/rules/models.py:60
+#: apps/rules/models.py:312 apps/transactions/models.py:435
+#: apps/transactions/models.py:1573
 msgid "Internal Note"
 msgstr "Interne opmerking"
 
-#: apps/rules/forms.py:183 apps/rules/forms.py:199 apps/rules/models.py:48
-#: apps/rules/models.py:303 apps/transactions/models.py:401
-#: apps/transactions/models.py:1360
+#: apps/rules/forms.py:187 apps/rules/forms.py:204 apps/rules/models.py:61
+#: apps/rules/models.py:316 apps/transactions/models.py:437
+#: apps/transactions/models.py:1575
 msgid "Internal ID"
 msgstr "Interne ID"
 
-#: apps/rules/forms.py:186 apps/rules/forms.py:200 apps/rules/models.py:40
-#: apps/rules/models.py:319 apps/transactions/forms.py:672
-#: apps/transactions/models.py:251 apps/transactions/models.py:342
-#: apps/transactions/models.py:1326
+#: apps/rules/forms.py:190 apps/rules/forms.py:205 apps/rules/models.py:52
+#: apps/rules/models.py:336 apps/transactions/forms.py:758
+#: apps/transactions/models.py:266 apps/transactions/models.py:378
+#: apps/transactions/models.py:1541
 msgid "Mute"
 msgstr "Dempen"
 
-#: apps/rules/forms.py:215
+#: apps/rules/forms.py:220
 msgid "Search Criteria"
 msgstr "Zoek Vereisten"
 
-#: apps/rules/forms.py:360
+#: apps/rules/forms.py:365
 msgid "Set Values"
 msgstr "Waarden Instellen"
 
-#: apps/rules/forms.py:407 apps/rules/forms.py:442 apps/rules/forms.py:477
-#: apps/transactions/models.py:422 apps/transactions/models.py:667
+#: apps/rules/forms.py:428
+#, fuzzy
+#| msgid "Runs"
+msgid "Run"
+msgstr "Runs"
+
+#: apps/rules/forms.py:437 apps/rules/forms.py:472 apps/rules/forms.py:507
+#: apps/splits/forms.py:407 apps/splits/models.py:485
+#: apps/transactions/models.py:458 apps/transactions/models.py:737
+#: apps/transactions/models.py:797
 msgid "Transaction"
 msgstr "Verrichting"
 
-#: apps/rules/forms.py:411 apps/rules/forms.py:446 apps/rules/forms.py:481
+#: apps/rules/forms.py:441 apps/rules/forms.py:476 apps/rules/forms.py:511
 msgid "Type to search for a transaction"
 msgstr "Type om een transactie te zoeken"
 
-#: apps/rules/forms.py:422 apps/rules/forms.py:457 apps/rules/forms.py:491
+#: apps/rules/forms.py:452 apps/rules/forms.py:487 apps/rules/forms.py:521
 #: templates/rules/fragments/transaction_rule/dry_run/created.html:5
 #: templates/rules/fragments/transaction_rule/dry_run/deleted.html:5
 #: templates/rules/fragments/transaction_rule/dry_run/updated.html:5
-#: templates/rules/fragments/transaction_rule/view.html:117
+#: templates/rules/fragments/transaction_rule/view.html:125
 msgid "Test"
 msgstr "Test"
 
-#: apps/rules/models.py:15
+#: apps/rules/models.py:16
 msgid "Trigger"
 msgstr "Trigger"
 
-#: apps/rules/models.py:17
+#: apps/rules/models.py:18
 msgid "Sequenced"
 msgstr "Opeenvolgend"
 
-#: apps/rules/models.py:26
+#: apps/rules/models.py:27
 msgid "Transaction rule"
 msgstr "Verrichtingsregel"
 
-#: apps/rules/models.py:54 apps/rules/models.py:98
+#: apps/rules/models.py:67 apps/rules/models.py:111
+#: templates/rules/fragments/runs/progress.html:50
 msgid "Rule"
 msgstr "Regel"
 
-#: apps/rules/models.py:59
+#: apps/rules/models.py:72
 msgid "Field"
 msgstr "Veld"
 
-#: apps/rules/models.py:61 templates/investments/fragments/charts.html:86
+#: apps/rules/models.py:74 templates/investments/fragments/charts.html:86
 #: templates/investments/fragments/detail.html:68
 #: templates/investments/fragments/detail.html:127
 #: templates/investments/fragments/detail.html:245
@@ -1699,51 +1884,51 @@ msgstr "Veld"
 msgid "Value"
 msgstr "Waarde"
 
-#: apps/rules/models.py:69
+#: apps/rules/models.py:82
 msgid "Edit transaction actions"
 msgstr "Bewerk verrichtingsregel acties"
 
-#: apps/rules/models.py:84
+#: apps/rules/models.py:97
 msgid "is exactly"
 msgstr "is precies"
 
-#: apps/rules/models.py:85
+#: apps/rules/models.py:98
 msgid "contains"
 msgstr "bevat"
 
-#: apps/rules/models.py:86
+#: apps/rules/models.py:99
 msgid "starts with"
 msgstr "begint met"
 
-#: apps/rules/models.py:87
+#: apps/rules/models.py:100
 msgid "ends with"
 msgstr "eindigd op"
 
-#: apps/rules/models.py:88
+#: apps/rules/models.py:101
 msgid "equals"
 msgstr "gelijk aan"
 
-#: apps/rules/models.py:89
+#: apps/rules/models.py:102
 msgid "greater than"
 msgstr "groter dan"
 
-#: apps/rules/models.py:90
+#: apps/rules/models.py:103
 msgid "less than"
 msgstr "kleiner dan"
 
-#: apps/rules/models.py:91
+#: apps/rules/models.py:104
 msgid "greater than or equal"
 msgstr "groter dan of gelijk aan"
 
-#: apps/rules/models.py:92
+#: apps/rules/models.py:105
 msgid "less than or equal"
 msgstr "kleiner dan of gelijk aan"
 
-#: apps/rules/models.py:102
+#: apps/rules/models.py:115
 msgid "Filter"
 msgstr "Filter"
 
-#: apps/rules/models.py:105
+#: apps/rules/models.py:118
 msgid ""
 "Generic expression to enable or disable execution. Should evaluate to True "
 "or False"
@@ -1751,52 +1936,617 @@ msgstr ""
 "Generieke expressie om uitvoering in of uit te schakelen. Moet evalueren "
 "naar Waar of Onwaar"
 
-#: apps/rules/models.py:326
+#: apps/rules/models.py:343
 msgid "Update or create transaction action"
 msgstr "Bewerk of maak verrichtingsregel actie"
 
-#: apps/rules/views.py:79
+#: apps/rules/views.py:110
+msgid "A run is already waiting to start, try again later"
+msgstr ""
+
+#: apps/rules/views.py:182
 msgid "Rule deactivated successfully"
 msgstr "Regel succesvol uitgeschakeld"
 
-#: apps/rules/views.py:81
+#: apps/rules/views.py:184
 msgid "Rule activated successfully"
 msgstr "Regel succesvol ingeschakeld"
 
-#: apps/rules/views.py:100
+#: apps/rules/views.py:203
 msgid "Rule added successfully"
 msgstr "Regel succesvol toegevoegd"
 
-#: apps/rules/views.py:131
+#: apps/rules/views.py:234
 msgid "Rule updated successfully"
 msgstr "Regel succesvol bijgewerkt"
 
-#: apps/rules/views.py:186
+#: apps/rules/views.py:295
 msgid "Rule deleted successfully"
 msgstr "Regel succesvol verwijderd"
 
-#: apps/rules/views.py:306
+#: apps/rules/views.py:415
 msgid "Action updated successfully"
 msgstr "Actie succesvol bijgewerkt"
 
-#: apps/rules/views.py:341
+#: apps/rules/views.py:450
 msgid "Action deleted successfully"
 msgstr "Actie succesvol verwijderd"
 
-#: apps/rules/views.py:367
+#: apps/rules/views.py:476
 msgid "Update or Create Transaction action added successfully"
 msgstr "Verrichting Bijwerken Of Maken succesvol toegevoegd"
 
-#: apps/rules/views.py:402
+#: apps/rules/views.py:511
 msgid "Update or Create Transaction action updated successfully"
 msgstr "Verrichting Bijwerken Of Maken succesvol bijgewerkt"
 
-#: apps/rules/views.py:434
+#: apps/rules/views.py:543
 msgid "Update or Create Transaction action deleted successfully"
 msgstr "Verrichting Bijwerken Of Maken succesvol verwijderd"
 
-#: apps/transactions/filters.py:23 templates/cotton/transaction/item.html:23
-#: templates/cotton/transaction/item.html:34
+#: apps/splits/forms.py:45
+#, python-format
+msgid "%(name)s (inactive)"
+msgstr "%(name)s (inactief)"
+
+#: apps/splits/forms.py:108 apps/splits/models.py:98
+msgid "WYGIWYH User"
+msgstr "WYGIWYH-gebruiker"
+
+#: apps/splits/forms.py:134
+msgid "e.g. Alex"
+msgstr "bijv. Alex"
+
+#: apps/splits/forms.py:144
+msgid "Name cannot be empty."
+msgstr "Naam mag niet leeg zijn."
+
+#: apps/splits/forms.py:156 apps/splits/forms.py:256 apps/splits/forms.py:313
+#: apps/transactions/forms.py:356 templates/cotton/transaction/item.html:186
+#: templates/transactions/fragments/attachments.html:4
+msgid "Attachments"
+msgstr "Bijlagen"
+
+#: apps/splits/forms.py:157
+msgid "Optional receipts or files."
+msgstr "Optionele bonnetjes of bestanden."
+
+#: apps/splits/forms.py:197 apps/splits/forms.py:285
+#, python-format
+msgid "Amount (%(code)s)"
+msgstr "Bedrag (%(code)s)"
+
+#: apps/splits/forms.py:240
+#, python-format
+msgid "Invalid split value for %(name)s."
+msgstr "Ongeldige splitsingswaarde voor %(name)s."
+
+#: apps/splits/forms.py:257
+msgid "Optional proof of payment."
+msgstr "Optioneel betalingsbewijs."
+
+#: apps/splits/forms.py:336
+msgid "Create new WYGIWYH transaction"
+msgstr "Maak een nieuwe WYGIWYH-transactie"
+
+#: apps/splits/forms.py:337
+msgid "Link existing WYGIWYH transaction"
+msgstr "Bestaande WYGIWYH-transactie koppelen"
+
+#: apps/splits/forms.py:343
+msgid "Action"
+msgstr "Actie"
+
+#: apps/splits/forms.py:394 templates/includes/transactions_bulk_actions.html:9
+msgid "Mark as paid"
+msgstr "Markeren als betaald"
+
+#: apps/splits/forms.py:410
+msgid "Type to search for a transaction to link"
+msgstr "Typ om een transactie te zoeken die je wilt koppelen"
+
+#: apps/splits/forms.py:453
+msgid "Please select an account."
+msgstr "Selecteer een account."
+
+#: apps/splits/forms.py:455
+msgid "Amount must be greater than zero."
+msgstr "Het bedrag moet groter zijn dan nul."
+
+#: apps/splits/forms.py:463
+msgid "Please select a transaction to link."
+msgstr "Selecteer een transactie om te koppelen."
+
+#: apps/splits/forms.py:468
+#, fuzzy, python-format
+#| msgid "Transaction must be in %(currency)s."
+msgid "Pick a %(type)s in %(currency)s."
+msgstr "De transactie moet in %(currency)s zijn."
+
+#: apps/splits/forms.py:480
+#, fuzzy
+#| msgid " Are you sure?"
+msgid "Who are you?"
+msgstr " Weet je het zeker?"
+
+#: apps/splits/forms.py:485
+msgid "Username / nickname (optional)"
+msgstr ""
+
+#: apps/splits/forms.py:490 apps/users/forms.py:41 apps/users/forms.py:46
+#: templates/users/login.html:19
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: apps/splits/forms.py:495
+#, fuzzy
+#| msgid "Confirm New Password"
+msgid "Confirm password"
+msgstr "Bevestig Nieuw Wachtwoord"
+
+#: apps/splits/forms.py:517
+msgid "Incorrect password."
+msgstr ""
+
+#: apps/splits/forms.py:521
+msgid "Password must be at least 4 characters long."
+msgstr ""
+
+#: apps/splits/forms.py:524
+#, fuzzy
+#| msgid "The two password fields didn't match."
+msgid "Passwords do not match."
+msgstr "De twee wachtwoordvelden komen niet overeen."
+
+#: apps/splits/models.py:36
+#, fuzzy
+#| msgid "Create"
+msgid "Creator"
+msgstr "Aanmaken"
+
+#: apps/splits/models.py:42
+#, fuzzy
+#| msgid "Create token"
+msgid "Share token"
+msgstr "Token aanmaken"
+
+#: apps/splits/models.py:46
+msgid "Allow external access"
+msgstr ""
+
+#: apps/splits/models.py:48
+msgid "Allow external participants to access this event via the shared link."
+msgstr ""
+
+#: apps/splits/models.py:56
+msgid "Split Event"
+msgstr ""
+
+#: apps/splits/models.py:90 apps/splits/models.py:212 apps/splits/models.py:320
+#: apps/splits/models.py:398 apps/splits/models.py:473
+msgid "Event"
+msgstr ""
+
+#: apps/splits/models.py:101
+#, fuzzy
+#| msgid "Internal ID"
+msgid "External"
+msgstr "Interne ID"
+
+#: apps/splits/models.py:106
+msgid "External username"
+msgstr ""
+
+#: apps/splits/models.py:111
+msgid "External password hash"
+msgstr ""
+
+#: apps/splits/models.py:116
+#, fuzzy
+#| msgid "Created at"
+msgid "Claimed at"
+msgstr "Gemaakt op"
+
+#: apps/splits/models.py:121
+msgid "Split Participant"
+msgstr ""
+
+#: apps/splits/models.py:193
+msgid "An external participant cannot be linked to a WYGIWYH user."
+msgstr ""
+
+#: apps/splits/models.py:197
+msgid "A non-external participant must be linked to a WYGIWYH user."
+msgstr ""
+
+#: apps/splits/models.py:203
+#, fuzzy
+#| msgid "equals"
+msgid "Equal"
+msgstr "gelijk aan"
+
+#: apps/splits/models.py:204
+#, fuzzy
+#| msgid "Item amount"
+msgid "Exact amounts"
+msgstr "Artikelaantal"
+
+#: apps/splits/models.py:205
+#, fuzzy
+#| msgid "Percentage"
+msgid "Percentages"
+msgstr "Percentage"
+
+#: apps/splits/models.py:206 apps/splits/models.py:296
+#, fuzzy
+#| msgid "Share"
+msgid "Shares"
+msgstr "Deel"
+
+#: apps/splits/models.py:220
+#, fuzzy
+#| msgid "Paid"
+msgid "Paid by"
+msgstr "Betaald"
+
+#: apps/splits/models.py:228 apps/splits/models.py:340
+#, fuzzy
+#| msgid "Created at"
+msgid "Created by"
+msgstr "Gemaakt op"
+
+#: apps/splits/models.py:242
+msgid "Split type"
+msgstr ""
+
+#: apps/splits/models.py:249
+#, fuzzy
+#| msgid "Expense"
+msgid "Split Expense"
+msgstr "Uitgave"
+
+#: apps/splits/models.py:261
+msgid "Payer must be a participant of this event."
+msgstr ""
+
+#: apps/splits/models.py:270 apps/splits/models.py:406
+#: apps/splits/models.py:498 apps/transactions/models.py:361
+#: apps/transactions/models.py:1126 apps/transactions/models.py:1519
+#: templates/calendar_view/fragments/list.html:46
+#: templates/calendar_view/fragments/list.html:48
+#: templates/calendar_view/fragments/list.html:56
+#: templates/calendar_view/fragments/list.html:58
+#: templates/cotton/ui/quick_transactions_buttons.html:18
+#: templates/cotton/ui/transactions_fab.html:19
+#: templates/insights/fragments/overview/_results.html:13
+#: templates/mini_tools/simulator.html:65
+#: templates/splits/fragments/event/content.html:9
+#: templates/splits/pages/event_report.html:88
+msgid "Expense"
+msgstr "Uitgave"
+
+#: apps/splits/models.py:276
+#, fuzzy
+msgid "Participant"
+msgstr "Van Bedrag"
+
+#: apps/splits/models.py:289 templates/insights/fragments/sankey.html:104
+msgid "Percentage"
+msgstr "Percentage"
+
+#: apps/splits/models.py:300
+msgid "Split Expense Share"
+msgstr ""
+
+#: apps/splits/models.py:326 templates/cotton/transaction/item.html:125
+#: templates/insights/fragments/sankey.html:101
+msgid "From"
+msgstr "Van"
+
+#: apps/splits/models.py:354
+#, fuzzy
+msgid "Split Payment"
+msgstr "Beheer"
+
+#: apps/splits/models.py:379
+msgid "Sender must be a participant of this event."
+msgstr ""
+
+#: apps/splits/models.py:386
+msgid "Recipient must be a participant of this event."
+msgstr ""
+
+#: apps/splits/models.py:414 apps/splits/models.py:506
+#: templates/splits/fragments/event/content.html:14
+#: templates/splits/pages/event_report.html:121
+#, fuzzy
+msgid "Payment"
+msgstr "Beheer"
+
+#: apps/splits/models.py:419 apps/transactions/models.py:802
+msgid "File"
+msgstr "Bestand"
+
+#: apps/splits/models.py:421 apps/transactions/models.py:804
+msgid "Original Name"
+msgstr "Originele Naam"
+
+#: apps/splits/models.py:423 apps/transactions/models.py:806
+msgid "Content Type"
+msgstr "Inhoudstype"
+
+#: apps/splits/models.py:425 apps/transactions/models.py:808
+msgid "Size"
+msgstr "Grootte"
+
+#: apps/splits/models.py:432 apps/transactions/models.py:813
+msgid "Uploaded By"
+msgstr "Geüpload Door"
+
+#: apps/splits/models.py:437
+#, fuzzy
+#| msgid "Attachments"
+msgid "Split Attachment"
+msgstr "Bijlagen"
+
+#: apps/splits/models.py:438
+#, fuzzy
+#| msgid "Attachments"
+msgid "Split Attachments"
+msgstr "Bijlagen"
+
+#: apps/splits/models.py:449
+msgid "An attachment must belong to either an expense or a payment."
+msgstr ""
+
+#: apps/splits/models.py:463
+#, fuzzy
+#| msgid "Expense"
+msgid "Expense paid"
+msgstr "Uitgave"
+
+#: apps/splits/models.py:464
+#, fuzzy
+#| msgid "Payment Currency"
+msgid "Payment sent"
+msgstr "Betaal Munteenheid"
+
+#: apps/splits/models.py:465
+#, fuzzy
+#| msgid "Amount Received"
+msgid "Payment received"
+msgstr "Ontvangen bedrag"
+
+#: apps/splits/models.py:466
+msgid "Planned payment to send"
+msgstr ""
+
+#: apps/splits/models.py:467
+msgid "Planned payment to receive"
+msgstr ""
+
+#: apps/splits/models.py:479 apps/users/models.py:582
+msgid "User"
+msgstr "Gebruiker"
+
+#: apps/splits/models.py:490
+msgid "Kind"
+msgstr ""
+
+#: apps/splits/models.py:514
+msgid "Counterparty"
+msgstr ""
+
+#: apps/splits/models.py:519
+#, fuzzy
+#| msgid "Edit Transaction"
+msgid "Split Transaction Link"
+msgstr "Bewerk verrichting"
+
+#: apps/splits/services/splitting.py:76
+msgid "Select at least one participant for this expense."
+msgstr ""
+
+#: apps/splits/services/splitting.py:81
+#, fuzzy
+#| msgid "The rate must be greater than zero."
+msgid "Expense amount must be greater than zero."
+msgstr "Het tarief moet groter zijn dan nul."
+
+#: apps/splits/services/splitting.py:100
+#, python-format
+msgid "Exact amount for %(name)s cannot be negative."
+msgstr ""
+
+#: apps/splits/services/splitting.py:108
+#, python-format
+msgid "Exact amounts sum to %(entered)s, but the expense total is %(total)s."
+msgstr ""
+
+#: apps/splits/services/splitting.py:123
+#, python-format
+msgid "Percentage for %(name)s cannot be negative."
+msgstr ""
+
+#: apps/splits/services/splitting.py:130
+#, python-format
+msgid "Percentages must sum to 100%% (currently %(sum)s%%)."
+msgstr ""
+
+#: apps/splits/services/splitting.py:150
+#, python-format
+msgid "Shares for %(name)s cannot be negative."
+msgstr ""
+
+#: apps/splits/services/splitting.py:155
+#, fuzzy
+#| msgid "The rate must be greater than zero."
+msgid "Total shares must be greater than zero."
+msgstr "Het tarief moet groter zijn dan nul."
+
+#: apps/splits/services/splitting.py:167
+#, python-format
+msgid "Unsupported split type: %(type)s"
+msgstr ""
+
+#: apps/splits/views.py:426
+#, fuzzy
+#| msgid "API token created successfully"
+msgid "Split event created successfully"
+msgstr "API token succesvol aangemaakt"
+
+#: apps/splits/views.py:478
+#, fuzzy
+#| msgid "Entry updated successfully"
+msgid "Event updated successfully"
+msgstr "Invoer succesvol bijgewerkt"
+
+#: apps/splits/views.py:501
+#, fuzzy
+#| msgid "Entry deleted successfully"
+msgid "Event deleted successfully"
+msgstr "Invoer succesvol verwijderd"
+
+#: apps/splits/views.py:520
+#, fuzzy, python-format
+#| msgid "Delete %(name)s"
+msgid "You left %(name)s"
+msgstr "Verwijder %(name)s"
+
+#: apps/splits/views.py:588
+#, python-format
+msgid "Added %(name)s to the event"
+msgstr ""
+
+#: apps/splits/views.py:616
+#, python-format
+msgid "Added external participant %(name)s"
+msgstr ""
+
+#: apps/splits/views.py:643
+#, fuzzy, python-format
+#| msgid "Delete %(name)s"
+msgid "Reactivated %(name)s"
+msgstr "Verwijder %(name)s"
+
+#: apps/splits/views.py:648
+#, python-format
+msgid "Deactivated %(name)s (contributions preserved)"
+msgstr ""
+
+#: apps/splits/views.py:671
+#, fuzzy, python-format
+#| msgid "Delete %(name)s"
+msgid "Removed %(name)s"
+msgstr "Verwijder %(name)s"
+
+#: apps/splits/views.py:676
+#, python-format
+msgid ""
+"%(name)s has existing contributions and cannot be deleted. Deactivate them "
+"instead."
+msgstr ""
+
+#: apps/splits/views.py:700
+#, python-format
+msgid "Password reset for %(name)s. They can set a new password on next login."
+msgstr ""
+
+#: apps/splits/views.py:719
+msgid ""
+"Share link regenerated. Existing external sessions have been signed out."
+msgstr ""
+
+#: apps/splits/views.py:746
+#, fuzzy
+#| msgid "Entry added successfully"
+msgid "Expense added successfully"
+msgstr "Item succesvol toegevoegd"
+
+#: apps/splits/views.py:789
+#, fuzzy
+#| msgid "Entry updated successfully"
+msgid "Expense updated successfully"
+msgstr "Invoer succesvol bijgewerkt"
+
+#: apps/splits/views.py:810
+#, fuzzy
+#| msgid "Entry deleted successfully"
+msgid "Expense deleted successfully"
+msgstr "Invoer succesvol verwijderd"
+
+#: apps/splits/views.py:841
+#, fuzzy
+#| msgid "Data restored successfully"
+msgid "Payment recorded successfully"
+msgstr "Gegevens succesvol hersteld"
+
+#: apps/splits/views.py:891
+#, fuzzy
+#| msgid "Entry updated successfully"
+msgid "Payment updated successfully"
+msgstr "Invoer succesvol bijgewerkt"
+
+#: apps/splits/views.py:922
+#, fuzzy
+#| msgid "Attachment deleted successfully"
+msgid "Payment deleted successfully"
+msgstr "Bijlage succesvol verwijderd"
+
+#: apps/splits/views.py:954
+#, fuzzy
+#| msgid "Attachment deleted successfully"
+msgid "Attachment deleted"
+msgstr "Bijlage succesvol verwijderd"
+
+#: apps/splits/views.py:1069
+#, fuzzy
+#| msgid "Transaction converted into a transfer"
+msgid "Transaction created and linked"
+msgstr "Transactie omgezet in een overboeking"
+
+#: apps/splits/views.py:1082
+#, fuzzy
+#| msgid "Transaction rule"
+msgid "Transaction linked"
+msgstr "Verrichtingsregel"
+
+#: apps/splits/views.py:1138
+#, fuzzy
+#| msgid "Add notes to transactions"
+msgid "Add expense to my transactions"
+msgstr "Notities toevoegen aan verrichting"
+
+#: apps/splits/views.py:1157
+#, fuzzy
+#| msgid "Add description to transactions"
+msgid "Add received payment to my transactions"
+msgstr "Beschrijving toevoegen aan verrichting"
+
+#: apps/splits/views.py:1161
+#, fuzzy
+#| msgid "Add notes to transactions"
+msgid "Add sent payment to my transactions"
+msgstr "Notities toevoegen aan verrichting"
+
+#: apps/splits/views.py:1201
+#, python-format
+msgid "Expected payment from %(name)s"
+msgstr ""
+
+#: apps/splits/views.py:1206
+#, python-format
+msgid "Planned payment to %(name)s"
+msgstr ""
+
+#: apps/splits/views.py:1240
+#, fuzzy
+#| msgid "Transaction rule"
+msgid "Transaction unlinked"
+msgstr "Verrichtingsregel"
+
+#: apps/transactions/filters.py:30 templates/cotton/transaction/item.html:25
+#: templates/cotton/transaction/item.html:36
 #: templates/insights/fragments/overview/index.html:68
 #: templates/net_worth/net_worth.html:39 templates/net_worth/net_worth.html:43
 #: templates/transactions/widgets/paid_toggle_button.html:7
@@ -1804,142 +2554,137 @@ msgstr "Verrichting Bijwerken Of Maken succesvol verwijderd"
 msgid "Projected"
 msgstr "Ingepland"
 
-#: apps/transactions/filters.py:28 templates/categories/fragments/table.html:18
+#: apps/transactions/filters.py:35 templates/categories/fragments/table.html:18
 msgid "Muted"
 msgstr "Gedempt"
 
-#: apps/transactions/filters.py:63 apps/transactions/filters.py:140
+#: apps/transactions/filters.py:80 apps/transactions/filters.py:157
 msgid "Content"
 msgstr "Inhoud"
 
-#: apps/transactions/filters.py:69
+#: apps/transactions/filters.py:86
 msgid "Transaction Type"
 msgstr "Soort transactie"
 
-#: apps/transactions/filters.py:107
+#: apps/transactions/filters.py:124
 msgid "Mute Status"
 msgstr "Demp Status"
 
-#: apps/transactions/filters.py:112
+#: apps/transactions/filters.py:129
 msgid "Date from"
 msgstr "Datum vanaf"
 
-#: apps/transactions/filters.py:117 apps/transactions/filters.py:127
+#: apps/transactions/filters.py:134 apps/transactions/filters.py:144
 msgid "Until"
 msgstr "Tot"
 
-#: apps/transactions/filters.py:122
+#: apps/transactions/filters.py:139
 msgid "Reference date from"
 msgstr "Referentiedatum vanaf"
 
-#: apps/transactions/filters.py:132
+#: apps/transactions/filters.py:149
 msgid "Amount min"
 msgstr "Minimum bedrag"
 
-#: apps/transactions/filters.py:137
+#: apps/transactions/filters.py:154
 msgid "Amount max"
 msgstr "Maximaal bedrag"
 
-#: apps/transactions/filters.py:236
+#: apps/transactions/filters.py:253
 msgid "Include"
-msgstr ""
+msgstr "meerekenen"
 
-#: apps/transactions/filters.py:241
+#: apps/transactions/filters.py:258
 msgid "Exclude"
-msgstr ""
+msgstr "Uitsluiten"
 
-#: apps/transactions/filters.py:289
+#: apps/transactions/filters.py:306
 msgid "Categorized"
 msgstr "Gecategoriseerd"
 
-#: apps/transactions/filters.py:299
+#: apps/transactions/filters.py:316
 msgid "Tagged"
 msgstr "Gelabeld"
 
-#: apps/transactions/filters.py:306
+#: apps/transactions/filters.py:323
 msgid "Any entity"
 msgstr "Elk bedrijf"
 
-#: apps/transactions/forms.py:192
+#: apps/transactions/forms.py:277
 msgid "More"
 msgstr "Meer"
 
-#: apps/transactions/forms.py:229
+#: apps/transactions/forms.py:314
 msgid "Save and add similar"
 msgstr "Opslaan en vergelijkbaar toevoegen"
 
-#: apps/transactions/forms.py:234
+#: apps/transactions/forms.py:319
 msgid "Save and add another"
 msgstr "Opslaan en een andere toevoegen"
 
-#: apps/transactions/forms.py:271 templates/cotton/transaction/item.html:184
-#: templates/transactions/fragments/attachments.html:4
-msgid "Attachments"
-msgstr "Bijlagen"
-
-#: apps/transactions/forms.py:272
+#: apps/transactions/forms.py:357
 msgid ""
 "Files are private and only visible to users with access to this transaction."
 msgstr ""
 "Bestanden zijn privé en alleen zichtbaar voor gebruikers die toegang hebben "
 "tot deze transactie."
 
-#: apps/transactions/forms.py:283
+#: apps/transactions/forms.py:368
 msgid "Upload"
 msgstr "Uploaden"
 
-#: apps/transactions/forms.py:355 apps/transactions/forms.py:1120
-#: apps/transactions/models.py:947
+#: apps/transactions/forms.py:440 apps/transactions/forms.py:1223
+#: apps/transactions/models.py:1080
 msgid "To account"
 msgstr "Naar rekening"
 
-#: apps/transactions/forms.py:382 apps/transactions/forms.py:675
+#: apps/transactions/forms.py:467 apps/transactions/forms.py:761
 msgid "Muted transactions won't be displayed on monthly summaries"
 msgstr "Gedempte transacties worden niet weergegeven in maandoverzichten"
 
-#: apps/transactions/forms.py:594
+#: apps/transactions/forms.py:680
 msgid "From Amount"
 msgstr "Van Bedrag"
 
-#: apps/transactions/forms.py:599
+#: apps/transactions/forms.py:685
 msgid "To Amount"
 msgstr "Naar Bedrag"
 
-#: apps/transactions/forms.py:741 apps/transactions/models.py:992
-#: apps/transactions/models.py:1303 templates/cotton/transaction/item.html:52
-#: templates/cotton/transaction/item.html:60
-#: templates/cotton/transaction/item.html:270
-#: templates/cotton/transaction/item.html:302
+#: apps/transactions/forms.py:827 apps/transactions/models.py:1125
+#: apps/transactions/models.py:1518 templates/cotton/transaction/item.html:54
+#: templates/cotton/transaction/item.html:62
+#: templates/cotton/transaction/item.html:272
+#: templates/cotton/transaction/item.html:304
 #: templates/cotton/ui/quick_transactions_buttons.html:40
 #: templates/cotton/ui/transactions_fab.html:44
 msgid "Transfer"
 msgstr "Overschrijving"
 
-#: apps/transactions/forms.py:1005
+#: apps/transactions/forms.py:1095
 msgid "Tag name"
 msgstr "Labelnaam"
 
-#: apps/transactions/forms.py:1033
+#: apps/transactions/forms.py:1127
 msgid "Entity name"
 msgstr "Naam van bedrijf"
 
-#: apps/transactions/forms.py:1061
+#: apps/transactions/forms.py:1159
 msgid "Category name"
 msgstr "Naam van categorie"
 
-#: apps/transactions/forms.py:1063
+#: apps/transactions/forms.py:1161
 msgid "Muted categories won't be displayed on monthly summaries"
 msgstr "Gedempte categorieën worden niet weergegeven in maandoverzichten"
 
-#: apps/transactions/forms.py:1228
+#: apps/transactions/forms.py:1332
 msgid "future transactions"
 msgstr "toekomstige verrichtingen"
 
-#: apps/transactions/forms.py:1255
+#: apps/transactions/forms.py:1359
 msgid "End date should be after the start date"
 msgstr "De einddatum moet na de begindatum vallen"
 
-#: apps/transactions/models.py:256
+#: apps/transactions/models.py:271
 msgid ""
 "Deactivated categories won't be able to be selected when creating new "
 "transactions"
@@ -1947,26 +2692,44 @@ msgstr ""
 "Gedeactiveerde categorieën kunnen niet worden geselecteerd bij het maken van "
 "nieuwe transacties"
 
-#: apps/transactions/models.py:264
+#: apps/transactions/models.py:276 apps/transactions/models.py:307
+#: apps/transactions/models.py:338
+#, fuzzy
+msgid "Auto-match"
+msgstr "Automatisatie"
+
+#: apps/transactions/models.py:278
+msgid ""
+"Allow auto-tagging to automatically assign this category based on past "
+"transactions"
+msgstr ""
+
+#: apps/transactions/models.py:286
 msgid "Transaction Category"
 msgstr "Transactie categorie"
 
-#: apps/transactions/models.py:265
+#: apps/transactions/models.py:287
 msgid "Transaction Categories"
 msgstr "Transactie categorieën"
 
-#: apps/transactions/models.py:280
+#: apps/transactions/models.py:302
 msgid ""
 "Deactivated tags won't be able to be selected when creating new transactions"
 msgstr ""
 "Gedeactiveerde labels kunnen niet worden geselecteerd bij het maken van "
 "nieuwe verrichtingen"
 
-#: apps/transactions/models.py:288 apps/transactions/models.py:289
+#: apps/transactions/models.py:309
+msgid ""
+"Allow auto-tagging to automatically assign this tag based on past "
+"transactions"
+msgstr ""
+
+#: apps/transactions/models.py:317 apps/transactions/models.py:318
 msgid "Transaction Tags"
 msgstr "Verrichting Labels"
 
-#: apps/transactions/models.py:304
+#: apps/transactions/models.py:333
 msgid ""
 "Deactivated entities won't be able to be selected when creating new "
 "transactions"
@@ -1974,8 +2737,14 @@ msgstr ""
 "Gedeactiveerde bedrijven kunnen niet worden geselecteerd bij het maken van "
 "nieuwe verrichtingen"
 
-#: apps/transactions/models.py:324 apps/transactions/models.py:991
-#: apps/transactions/models.py:1302
+#: apps/transactions/models.py:340
+msgid ""
+"Allow auto-tagging to automatically assign this entity based on past "
+"transactions"
+msgstr ""
+
+#: apps/transactions/models.py:360 apps/transactions/models.py:1124
+#: apps/transactions/models.py:1517
 #: templates/calendar_view/fragments/list.html:42
 #: templates/calendar_view/fragments/list.html:44
 #: templates/calendar_view/fragments/list.html:52
@@ -1987,210 +2756,183 @@ msgstr ""
 #: templates/investments/fragments/detail.html:71
 #: templates/investments/fragments/detail.html:175
 #: templates/investments/fragments/detail.html:227
-#: templates/investments/fragments/detail.html:318
+#: templates/investments/fragments/detail.html:326
 #: templates/mini_tools/simulator.html:66
 #: templates/monthly_overview/fragments/monthly_summary.html:42
 msgid "Income"
 msgstr "Ontvangsten Transactie"
 
-#: apps/transactions/models.py:325 apps/transactions/models.py:993
-#: apps/transactions/models.py:1304
-#: templates/calendar_view/fragments/list.html:46
-#: templates/calendar_view/fragments/list.html:48
-#: templates/calendar_view/fragments/list.html:56
-#: templates/calendar_view/fragments/list.html:58
-#: templates/cotton/ui/quick_transactions_buttons.html:18
-#: templates/cotton/ui/transactions_fab.html:19
-#: templates/insights/fragments/overview/_results.html:13
-#: templates/mini_tools/simulator.html:65
-msgid "Expense"
-msgstr "Uitgave"
-
-#: apps/transactions/models.py:380 apps/transactions/models.py:787
-#: templates/cotton/transaction/item.html:260
-#: templates/cotton/transaction/item.html:287
-#: templates/cotton/transaction/item.html:297
+#: apps/transactions/models.py:416 apps/transactions/models.py:917
+#: templates/cotton/transaction/item.html:262
+#: templates/cotton/transaction/item.html:289
+#: templates/cotton/transaction/item.html:299
 msgid "Installment Plan"
 msgstr "Afbetalingsplan"
 
-#: apps/transactions/models.py:389 apps/transactions/models.py:1067
-#: templates/cotton/transaction/item.html:250
-#: templates/cotton/transaction/item.html:280
+#: apps/transactions/models.py:425 apps/transactions/models.py:1200
+#: templates/cotton/transaction/item.html:252
+#: templates/cotton/transaction/item.html:282
 msgid "Recurring Transaction"
 msgstr "Terugkerende verrichting"
 
-#: apps/transactions/models.py:397
+#: apps/transactions/models.py:433
 msgid "Linked Transaction"
 msgstr "Gekoppelde verrichting"
 
-#: apps/transactions/models.py:405
+#: apps/transactions/models.py:441
 msgid "Deleted"
 msgstr "Verwijderd"
 
-#: apps/transactions/models.py:410
+#: apps/transactions/models.py:446
 msgid "Deleted At"
 msgstr "Verwijderd Op"
 
-#: apps/transactions/models.py:518
+#: apps/transactions/models.py:555
 msgid "A transfer needs one expense and one income."
-msgstr ""
+msgstr "Een overboeking vereist één uitgave en één inkomst."
 
-#: apps/transactions/models.py:520
+#: apps/transactions/models.py:557
 msgid "A transfer needs two different accounts."
-msgstr ""
+msgstr "Voor een overboeking zijn twee verschillende rekeningen nodig."
 
-#: apps/transactions/models.py:524
+#: apps/transactions/models.py:561
 msgid "This transaction is already part of another transfer."
-msgstr ""
+msgstr "Deze transactie maakt al deel uit van een andere overdracht."
 
-#: apps/transactions/models.py:613
+#: apps/transactions/models.py:668
 msgid "No category"
 msgstr "Geen categorie"
 
-#: apps/transactions/models.py:615
+#: apps/transactions/models.py:670
 msgid "No description"
 msgstr "Geen Beschrijving"
 
-#: apps/transactions/models.py:672
-msgid "File"
-msgstr "Bestand"
+#: apps/transactions/models.py:769
+msgid "Sub-transaction"
+msgstr "Subtransactie"
 
-#: apps/transactions/models.py:674
-msgid "Original Name"
-msgstr "Originele Naam"
-
-#: apps/transactions/models.py:676
-msgid "Content Type"
-msgstr "Inhoudstype"
-
-#: apps/transactions/models.py:678
-msgid "Size"
-msgstr "Grootte"
-
-#: apps/transactions/models.py:683
-msgid "Uploaded By"
-msgstr "Geüpload Door"
-
-#: apps/transactions/models.py:688
+#: apps/transactions/models.py:818
 msgid "Transaction Attachment"
 msgstr "Transactiebijlage"
 
-#: apps/transactions/models.py:689
+#: apps/transactions/models.py:819
 msgid "Transaction Attachments"
 msgstr "Transactiebijlages"
 
-#: apps/transactions/models.py:719 templates/includes/sidebar.html:57
+#: apps/transactions/models.py:849 templates/includes/sidebar.html:57
 msgid "Yearly"
 msgstr "Jaarlijks"
 
-#: apps/transactions/models.py:720 apps/users/models.py:469
+#: apps/transactions/models.py:850 apps/users/models.py:469
 #: templates/includes/sidebar.html:51
 msgid "Monthly"
 msgstr "Maandelijks"
 
-#: apps/transactions/models.py:721
+#: apps/transactions/models.py:851
 msgid "Weekly"
 msgstr "Wekelijks"
 
-#: apps/transactions/models.py:722
+#: apps/transactions/models.py:852
 msgid "Daily"
 msgstr "Dagelijks"
 
-#: apps/transactions/models.py:735
+#: apps/transactions/models.py:865
 msgid "Number of Installments"
 msgstr "Aantal aflossingen"
 
-#: apps/transactions/models.py:740
+#: apps/transactions/models.py:870
 msgid "Installment Start"
 msgstr "Begin afbetaling"
 
-#: apps/transactions/models.py:741
+#: apps/transactions/models.py:871
 msgid "The installment number to start counting from"
 msgstr "Het nummer van de aflevering om mee te beginnen"
 
-#: apps/transactions/models.py:746 apps/transactions/models.py:1037
+#: apps/transactions/models.py:876 apps/transactions/models.py:1170
 msgid "Start Date"
 msgstr "Startdatum"
 
-#: apps/transactions/models.py:750 apps/transactions/models.py:1038
+#: apps/transactions/models.py:880 apps/transactions/models.py:1171
 msgid "End Date"
 msgstr "Einddatum"
 
-#: apps/transactions/models.py:755
+#: apps/transactions/models.py:885
 msgid "Recurrence"
 msgstr "Terugkeerpatroon"
 
-#: apps/transactions/models.py:758
+#: apps/transactions/models.py:888
 msgid "Installment Amount"
 msgstr "Termijnbedrag"
 
-#: apps/transactions/models.py:777 apps/transactions/models.py:1057
+#: apps/transactions/models.py:907 apps/transactions/models.py:1190
 msgid "Add description to transactions"
 msgstr "Beschrijving toevoegen aan verrichting"
 
-#: apps/transactions/models.py:780 apps/transactions/models.py:1060
+#: apps/transactions/models.py:910 apps/transactions/models.py:1193
 msgid "Add notes to transactions"
 msgstr "Notities toevoegen aan verrichting"
 
-#: apps/transactions/models.py:954
+#: apps/transactions/models.py:1087
 msgid "To amount"
 msgstr "Naar bedrag"
 
-#: apps/transactions/models.py:955
+#: apps/transactions/models.py:1088
 msgid "Leave empty to use the same amount"
 msgstr "Laat leeg om dezelfde hoeveelheid te gebruiken"
 
-#: apps/transactions/models.py:996 templates/mini_tools/simulator.html:129
+#: apps/transactions/models.py:1129 templates/mini_tools/simulator.html:129
 msgid "day(s)"
 msgstr "dag(en)"
 
-#: apps/transactions/models.py:997 templates/mini_tools/simulator.html:130
+#: apps/transactions/models.py:1130 templates/mini_tools/simulator.html:130
 msgid "week(s)"
 msgstr "we(e)k(en)"
 
-#: apps/transactions/models.py:998 templates/mini_tools/simulator.html:131
+#: apps/transactions/models.py:1131 templates/mini_tools/simulator.html:131
 msgid "month(s)"
 msgstr "maand(en)"
 
-#: apps/transactions/models.py:999 templates/mini_tools/simulator.html:132
+#: apps/transactions/models.py:1132 templates/mini_tools/simulator.html:132
 msgid "year(s)"
 msgstr "ja(a)r(en)"
 
-#: apps/transactions/models.py:1001
+#: apps/transactions/models.py:1134
 #: templates/recurring_transactions/fragments/list.html:18
 msgid "Paused"
 msgstr "Gepauzeerd"
 
-#: apps/transactions/models.py:1040
+#: apps/transactions/models.py:1173
 msgid "Recurrence Type"
 msgstr "Type Terugkeerpatroon"
 
-#: apps/transactions/models.py:1043
+#: apps/transactions/models.py:1176
 msgid "Recurrence Interval"
 msgstr "Terugkeer Interval"
 
-#: apps/transactions/models.py:1046
+#: apps/transactions/models.py:1179
 msgid "Keep at most"
 msgstr "Bewaar maximaal"
 
-#: apps/transactions/models.py:1050
+#: apps/transactions/models.py:1183
 msgid "Last Generated Date"
 msgstr "Laatste Gegenereerde Datum"
 
-#: apps/transactions/models.py:1053
+#: apps/transactions/models.py:1186
 msgid "Last Generated Reference Date"
 msgstr "Laatste Gegenereerde Referentiedatum"
 
-#: apps/transactions/models.py:1370 templates/cotton/transaction/item.html:243
+#: apps/transactions/models.py:1585 templates/cotton/transaction/item.html:245
 #: templates/cotton/ui/transactions_fab.html:59
 msgid "Quick Transaction"
 msgstr "Snelle verrichting"
 
-#: apps/transactions/models.py:1371 templates/includes/sidebar.html:98
-#: templates/quick_transactions/pages/index.html:5
-#: templates/quick_transactions/pages/index.html:15
-msgid "Quick Transactions"
-msgstr "Snelle Verrichtingen"
+#: apps/transactions/models.py:1615
+msgid "Auto-Tagger Model"
+msgstr ""
+
+#: apps/transactions/models.py:1616
+msgid "Auto-Tagger Models"
+msgstr ""
 
 #: apps/transactions/validators.py:8
 #, python-format
@@ -2202,43 +2944,43 @@ msgstr "%(value)s heeft te veel decimalen. Het maximum is 30."
 msgid "%(value)s is not a non-negative number"
 msgstr "%(value)s is geen niet-negatief getal"
 
-#: apps/transactions/views/actions.py:60
+#: apps/transactions/views/actions.py:61
 #, python-format
 msgid "%(count)s transaction marked as paid"
 msgid_plural "%(count)s transactions marked as paid"
 msgstr[0] "%(count)s verrichting gemarkeerd als betaald"
 msgstr[1] "%(count)s verrichtingen gemarkeerd als betaald"
 
-#: apps/transactions/views/actions.py:83
+#: apps/transactions/views/actions.py:84
 #, python-format
 msgid "%(count)s transaction marked as not paid"
 msgid_plural "%(count)s transactions marked as not paid"
 msgstr[0] "%(count)s verrichting gemarkeerd als niet betaald"
 msgstr[1] "%(count)s verrichtingen gemarkeerd als niet betaald"
 
-#: apps/transactions/views/actions.py:107
+#: apps/transactions/views/actions.py:108
 #, python-format
 msgid "%(count)s transaction deleted successfully"
 msgid_plural "%(count)s transactions deleted successfully"
 msgstr[0] "%(count)s verrichting succesvol verwijderd"
 msgstr[1] "%(count)s verrichtingen succesvol verwijderd"
 
-#: apps/transactions/views/actions.py:141
+#: apps/transactions/views/actions.py:142
 #, python-format
 msgid "%(count)s transaction restored successfully"
 msgid_plural "%(count)s transactions restored successfully"
 msgstr[0] "%(count)s verrichting succesvol hersteld"
 msgstr[1] "%(count)s verrichtingen succesvol hersteld"
 
-#: apps/transactions/views/actions.py:173
-#: apps/transactions/views/transactions.py:421
+#: apps/transactions/views/actions.py:174
+#: apps/transactions/views/transactions.py:441
 #, python-format
 msgid "%(count)s transaction updated successfully"
 msgid_plural "%(count)s transactions updated successfully"
 msgstr[0] "%(count)s verrichting succesvol bijgewerkt"
 msgstr[1] "%(count)s verrichtingen succesvol bijgewerkt"
 
-#: apps/transactions/views/actions.py:246
+#: apps/transactions/views/actions.py:251
 #, python-format
 msgid "%(count)s transaction duplicated successfully"
 msgid_plural "%(count)s transactions duplicated successfully"
@@ -2257,42 +2999,40 @@ msgstr "Categorie succesvol bijgewerkt"
 msgid "Category deleted successfully"
 msgstr "Categorie succesvol verwijderd"
 
-#: apps/transactions/views/conversions.py:73
+#: apps/transactions/views/conversions.py:77
 #: apps/transactions/views/quick_transactions.py:46 apps/users/views.py:252
 msgid "Item added successfully"
 msgstr "Item succesvol toegevoegd"
 
-#: apps/transactions/views/conversions.py:92
+#: apps/transactions/views/conversions.py:97
 msgid "Convert into quick transaction"
 msgstr "Omzetten in een snelle verrichting"
 
-#: apps/transactions/views/conversions.py:109
-#: apps/transactions/views/recurring_transactions.py:112
+#: apps/transactions/views/conversions.py:114
+#: apps/transactions/views/recurring_transactions.py:116
 msgid "Recurring Transaction added successfully"
 msgstr "Terugkerende Verrichting succesvol toegevoegd"
 
-#: apps/transactions/views/conversions.py:130
+#: apps/transactions/views/conversions.py:136
 msgid "Convert into recurring transaction"
 msgstr "Omzetten in een terugkerende verrichtingen"
 
-#: apps/transactions/views/conversions.py:149
-#: apps/transactions/views/installment_plans.py:87
+#: apps/transactions/views/conversions.py:155
+#: apps/transactions/views/installment_plans.py:91
 msgid "Installment Plan added successfully"
 msgstr "Afbetalingsplan succesvol toegevoegd"
 
-#: apps/transactions/views/conversions.py:168
+#: apps/transactions/views/conversions.py:175
 msgid "Convert into installment plan"
 msgstr "Omzetten in een Afbetalingsplan"
 
-#: apps/transactions/views/conversions.py:188
+#: apps/transactions/views/conversions.py:195
 msgid "Transaction converted into a transfer"
-msgstr ""
+msgstr "Transactie omgezet in een overboeking"
 
-#: apps/transactions/views/conversions.py:219
-#, fuzzy
-#| msgid "Convert into quick transaction"
+#: apps/transactions/views/conversions.py:226
 msgid "Convert into transfer"
-msgstr "Omzetten in een snelle verrichting"
+msgstr "Omzetten in een overboeking"
 
 #: apps/transactions/views/entities.py:72
 msgid "Entity added successfully"
@@ -2306,15 +3046,15 @@ msgstr "Bedrijf succesvol bijgewerkt"
 msgid "Entity deleted successfully"
 msgstr "Bedrijf succesvol verwijderd"
 
-#: apps/transactions/views/installment_plans.py:115
+#: apps/transactions/views/installment_plans.py:119
 msgid "Installment Plan updated successfully"
 msgstr "Afbetalingsplan succesvol bijgewerkt"
 
-#: apps/transactions/views/installment_plans.py:140
+#: apps/transactions/views/installment_plans.py:144
 msgid "Installment Plan refreshed successfully"
 msgstr "Afbetalingsplan succesvol vernieuwd"
 
-#: apps/transactions/views/installment_plans.py:158
+#: apps/transactions/views/installment_plans.py:162
 msgid "Installment Plan deleted successfully"
 msgstr "Afbetalingsplan succesvol verwijderd"
 
@@ -2326,29 +3066,29 @@ msgstr "Item succesvol bijgewerkt"
 msgid "Item deleted successfully"
 msgstr "Item succesvol verwijderd"
 
-#: apps/transactions/views/quick_transactions.py:164
-#: apps/transactions/views/transactions.py:156
-#: apps/transactions/views/transactions.py:343
+#: apps/transactions/views/quick_transactions.py:165
+#: apps/transactions/views/transactions.py:172
+#: apps/transactions/views/transactions.py:361
 msgid "Transaction added successfully"
 msgstr "Verrichting succesvol toegevoegd"
 
-#: apps/transactions/views/recurring_transactions.py:142
+#: apps/transactions/views/recurring_transactions.py:146
 msgid "Recurring Transaction updated successfully"
 msgstr "Terugkerende Verrichting succesvol bijgewerkt"
 
-#: apps/transactions/views/recurring_transactions.py:186
+#: apps/transactions/views/recurring_transactions.py:190
 msgid "Recurring transaction unpaused successfully"
 msgstr "Terugkerende Verrichting succesvol hervat"
 
-#: apps/transactions/views/recurring_transactions.py:189
+#: apps/transactions/views/recurring_transactions.py:193
 msgid "Recurring transaction paused successfully"
 msgstr "Terugkerende Verrichting succesvol onderbroken"
 
-#: apps/transactions/views/recurring_transactions.py:215
+#: apps/transactions/views/recurring_transactions.py:219
 msgid "Recurring transaction finished successfully"
 msgstr "Terugkerende Verrichting succesvol voltooid"
 
-#: apps/transactions/views/recurring_transactions.py:235
+#: apps/transactions/views/recurring_transactions.py:239
 msgid "Recurring Transaction deleted successfully"
 msgstr "Terugkerende Verrichting succesvol verwijderd"
 
@@ -2364,35 +3104,35 @@ msgstr "Label succesvol bijgewerkt"
 msgid "Tag deleted successfully"
 msgstr "Label succesvol verwijderd"
 
-#: apps/transactions/views/transactions.py:65
+#: apps/transactions/views/transactions.py:83
 msgid "Attachment uploaded successfully"
 msgstr "Bijlage succesvol geüpload"
 
-#: apps/transactions/views/transactions.py:116
+#: apps/transactions/views/transactions.py:132
 msgid "Attachment deleted successfully"
 msgstr "Bijlage succesvol verwijderd"
 
-#: apps/transactions/views/transactions.py:370
+#: apps/transactions/views/transactions.py:388
 msgid "Transaction updated successfully"
 msgstr "Verrichting succesvol bijgewerkt"
 
-#: apps/transactions/views/transactions.py:448
+#: apps/transactions/views/transactions.py:468
 msgid "Transaction duplicated successfully"
 msgstr "Verrichting succesvol gedupliceerd"
 
-#: apps/transactions/views/transactions.py:493
+#: apps/transactions/views/transactions.py:516
 msgid "Transaction deleted successfully"
 msgstr "Verrichting succesvol verwijderd"
 
-#: apps/transactions/views/transactions.py:523
+#: apps/transactions/views/transactions.py:546
 msgid "Transaction restored successfully"
 msgstr "Verrichting succesvol hersteld"
 
-#: apps/transactions/views/transactions.py:549
+#: apps/transactions/views/transactions.py:572
 msgid "Transfer added successfully"
 msgstr "Transactie succesvol toegevoegd"
 
-#: apps/transactions/views/transactions.py:579
+#: apps/transactions/views/transactions.py:602
 msgid "Transfer updated successfully"
 msgstr "Transactie succesvol bijgewerkt"
 
@@ -2425,10 +3165,6 @@ msgstr "Belangrijke datums"
 msgid "E-mail"
 msgstr "E-mailadres"
 
-#: apps/users/forms.py:41 apps/users/forms.py:46 templates/users/login.html:19
-msgid "Password"
-msgstr "Wachtwoord"
-
 #: apps/users/forms.py:53
 msgid "Invalid e-mail or password"
 msgstr "Ongeldig e-mailadres of wachtwoord"
@@ -2445,15 +3181,15 @@ msgstr "Deze gebruiker is gedeactiveerd"
 msgid "Default"
 msgstr "Standaard"
 
-#: apps/users/forms.py:113 apps/users/models.py:494
+#: apps/users/forms.py:113 apps/users/models.py:501
 msgid "Date Format"
 msgstr "Datumnotatie"
 
-#: apps/users/forms.py:118 apps/users/models.py:499
+#: apps/users/forms.py:118 apps/users/models.py:506
 msgid "Datetime Format"
 msgstr "Tijdsnotatie"
 
-#: apps/users/forms.py:124 apps/users/models.py:502
+#: apps/users/forms.py:124 apps/users/models.py:509
 msgid "Number Format"
 msgstr "Schrijfwijze Nummers"
 
@@ -2461,7 +3197,7 @@ msgstr "Schrijfwijze Nummers"
 msgid "Default Account"
 msgstr "Standaard Rekening"
 
-#: apps/users/forms.py:139 apps/users/models.py:490
+#: apps/users/forms.py:139 apps/users/models.py:497
 msgid "Volume"
 msgstr "Volume"
 
@@ -2469,7 +3205,7 @@ msgstr "Volume"
 msgid "Set to 0 to mute all sounds"
 msgstr "Zet in op 0 om alle geluiden te dempen"
 
-#: apps/users/forms.py:196
+#: apps/users/forms.py:198
 #, python-format
 msgid ""
 "This changes the language (if available) and how numbers and dates are "
@@ -2480,19 +3216,19 @@ msgstr ""
 "weergegeven\n"
 "Overweeg om WYGIWYH te helpen vertalen naar jouw taal op %(translation_link)s"
 
-#: apps/users/forms.py:205
+#: apps/users/forms.py:207
 msgid "New Password"
 msgstr "Nieuw Wachtwoord"
 
-#: apps/users/forms.py:208
+#: apps/users/forms.py:210
 msgid "Leave blank to keep the current password."
 msgstr "Laat leeg om het huidige wachtwoord te behouden."
 
-#: apps/users/forms.py:211
+#: apps/users/forms.py:213
 msgid "Confirm New Password"
 msgstr "Bevestig Nieuw Wachtwoord"
 
-#: apps/users/forms.py:223 apps/users/forms.py:380
+#: apps/users/forms.py:225 apps/users/forms.py:382
 msgid ""
 "Designates whether this user should be treated as active. Unselect this "
 "instead of deleting accounts."
@@ -2500,7 +3236,7 @@ msgstr ""
 "Geeft aan of deze gebruiker als actief moet worden behandeld. Deselecteer "
 "dit in plaats van accounts te verwijderen."
 
-#: apps/users/forms.py:226 apps/users/forms.py:383
+#: apps/users/forms.py:228 apps/users/forms.py:385
 msgid ""
 "Designates that this user has all permissions without explicitly assigning "
 "them."
@@ -2508,56 +3244,56 @@ msgstr ""
 "Geeft aan dat deze gebruiker alle rechten heeft zonder ze expliciet toe te "
 "kennen."
 
-#: apps/users/forms.py:293
+#: apps/users/forms.py:295
 msgid "This email address is already in use by another account."
 msgstr "Dit e-mailadres wordt al gebruikt door een ander account."
 
-#: apps/users/forms.py:301
+#: apps/users/forms.py:303
 msgid "The two password fields didn't match."
 msgstr "De twee wachtwoordvelden komen niet overeen."
 
-#: apps/users/forms.py:303
+#: apps/users/forms.py:305
 msgid "Please confirm your new password."
 msgstr "Bevestig je nieuwe wachtwoord."
 
-#: apps/users/forms.py:305
+#: apps/users/forms.py:307
 msgid "Please enter the new password first."
 msgstr "Geef eerst het nieuwe wachtwoord op."
 
-#: apps/users/forms.py:325
+#: apps/users/forms.py:327
 msgid "You cannot deactivate your own account using this form."
 msgstr "Je kunt je eigen account niet deactiveren met dit formulier."
 
-#: apps/users/forms.py:338
+#: apps/users/forms.py:340
 msgid "Cannot remove status from the last superuser."
 msgstr "Kan de status van de laatste Hoofdadmin niet verwijderen."
 
-#: apps/users/forms.py:344
+#: apps/users/forms.py:346
 msgid "You cannot remove your own superuser status using this form."
 msgstr "Je kunt je eigen hoofdadminrechten niet verwijderen met dit formulier."
 
-#: apps/users/forms.py:437
+#: apps/users/forms.py:439
 msgid "A user with this email address already exists."
 msgstr "Er bestaat al een gebruiker met dit e-mailadres."
 
-#: apps/users/forms.py:457
+#: apps/users/forms.py:459
 msgid "Token name"
 msgstr "Token naam"
 
-#: apps/users/forms.py:459
+#: apps/users/forms.py:461
 msgid "Use a descriptive name such as n8n, Home Assistant, or backup job."
 msgstr ""
 "Gebruik een beschrijvende naam, zoals n8n, Home Assistant of back-uptaak."
 
-#: apps/users/forms.py:465
+#: apps/users/forms.py:467
 msgid "Expires in days"
 msgstr "Verloopt over X dagen"
 
-#: apps/users/forms.py:466
+#: apps/users/forms.py:468
 msgid "Leave empty for a non-expiring token."
 msgstr "Laat dit veld leeg voor een token zonder vervaldatum."
 
-#: apps/users/forms.py:481
+#: apps/users/forms.py:483
 msgid "Create token"
 msgstr "Token aanmaken"
 
@@ -2593,64 +3329,71 @@ msgstr "Combineer overschrijvingen"
 msgid "Show both sides of a transfer as a single item"
 msgstr "Toon beide kanten van een overboeking als één item"
 
-#: apps/users/models.py:509
+#: apps/users/models.py:489
+#, fuzzy
+msgid "Auto-tagging"
+msgstr "Automatisatie"
+
+#: apps/users/models.py:491
+msgid ""
+"Automatically assign categories, tags, and entities to new unclassified "
+"transactions based on your past transactions"
+msgstr ""
+
+#: apps/users/models.py:516
 msgid "Language"
 msgstr "Taal"
 
-#: apps/users/models.py:515
+#: apps/users/models.py:522
 msgid "Time Zone"
 msgstr "Tijdszone"
 
-#: apps/users/models.py:521
+#: apps/users/models.py:528
 msgid "Start page"
 msgstr "Startpagina"
 
-#: apps/users/models.py:526
+#: apps/users/models.py:533
 msgid "Default account"
 msgstr "Standaard rekening"
 
-#: apps/users/models.py:527
+#: apps/users/models.py:534
 msgid "Selects the account by default when creating new transactions"
 msgstr ""
 "Selecteer het account automatisch bij het maken van nieuwe verrichtingen"
 
-#: apps/users/models.py:575
-msgid "User"
-msgstr "Gebruiker"
-
-#: apps/users/models.py:582
+#: apps/users/models.py:589
 msgid "Token key"
 msgstr "Token-sleutel"
 
-#: apps/users/models.py:584
+#: apps/users/models.py:591
 msgid "Token hash"
 msgstr "Token-hash"
 
-#: apps/users/models.py:588
+#: apps/users/models.py:595
 msgid "Last used at"
 msgstr "Laatst gebruikt op"
 
-#: apps/users/models.py:593
+#: apps/users/models.py:600
 msgid "Expires at"
 msgstr "Verloopt op"
 
-#: apps/users/models.py:598
+#: apps/users/models.py:605
 msgid "Revoked at"
 msgstr "Ingetrokken op"
 
-#: apps/users/models.py:600
+#: apps/users/models.py:607
 msgid "Created at"
 msgstr "Gemaakt op"
 
-#: apps/users/models.py:601
+#: apps/users/models.py:608
 msgid "Updated at"
 msgstr "Bijgewerkt op"
 
-#: apps/users/models.py:611
+#: apps/users/models.py:618
 msgid "API token"
 msgstr "API sleutel"
 
-#: apps/users/models.py:612
+#: apps/users/models.py:619
 msgid "API tokens"
 msgstr "API sleutels"
 
@@ -2709,7 +3452,7 @@ msgstr "Rekeningsgroep bewerken"
 #: templates/investment_classes/fragments/list.html:36
 #: templates/quick_transactions/fragments/list.html:22
 #: templates/recurring_transactions/fragments/table.html:27
-#: templates/rules/fragments/list.html:31
+#: templates/rules/fragments/list.html:47
 #: templates/tags/fragments/table.html:24
 #: templates/users/fragments/list.html:35
 msgid "Actions"
@@ -2719,7 +3462,7 @@ msgstr "Acties"
 #: templates/accounts/fragments/list.html:37
 #: templates/bank_sync/fragments/list.html:33
 #: templates/categories/fragments/table.html:29
-#: templates/cotton/transaction/item.html:178
+#: templates/cotton/transaction/item.html:180
 #: templates/cotton/ui/transactions_action_bar.html:56
 #: templates/cotton/ui/transactions_action_bar.html:90
 #: templates/currencies/fragments/list.html:34
@@ -2732,13 +3475,14 @@ msgstr "Acties"
 #: templates/import_app/fragments/profiles/list.html:46
 #: templates/installment_plans/fragments/table.html:28
 #: templates/investment_classes/fragments/list.html:39
-#: templates/investments/fragments/detail.html:302
-#: templates/investments/fragments/detail.html:330
+#: templates/investments/fragments/detail.html:310
+#: templates/investments/fragments/detail.html:338
 #: templates/quick_transactions/fragments/list.html:25
 #: templates/recurring_transactions/fragments/table.html:30
 #: templates/rules/fragments/transaction_rule/view.html:22
 #: templates/rules/fragments/transaction_rule/view.html:52
 #: templates/rules/fragments/transaction_rule/view.html:85
+#: templates/splits/fragments/event/activity_item.html:97
 #: templates/tags/fragments/table.html:28
 #: templates/users/fragments/list.html:39
 msgid "Edit"
@@ -2750,7 +3494,7 @@ msgstr "Bewerken"
 #: templates/dca/fragments/strategy/list.html:51
 #: templates/entities/fragments/table.html:35
 #: templates/import_app/fragments/profiles/list.html:54
-#: templates/rules/fragments/list.html:41
+#: templates/rules/fragments/list.html:65
 #: templates/tags/fragments/table.html:35
 msgid "Take ownership"
 msgstr "Eigendom nemen"
@@ -2761,7 +3505,9 @@ msgstr "Eigendom nemen"
 #: templates/dca/fragments/strategy/list.html:59
 #: templates/entities/fragments/table.html:44
 #: templates/import_app/fragments/profiles/list.html:63
-#: templates/rules/fragments/list.html:50
+#: templates/rules/fragments/list.html:74
+#: templates/splits/fragments/event/share_menu.html:4
+#: templates/splits/pages/event_report.html:61
 #: templates/tags/fragments/table.html:44
 msgid "Share"
 msgstr "Deel"
@@ -2770,8 +3516,8 @@ msgstr "Deel"
 #: templates/accounts/fragments/list.html:71
 #: templates/bank_sync/fragments/list.html:50
 #: templates/categories/fragments/table.html:51
-#: templates/cotton/transaction/item.html:190
-#: templates/cotton/transaction/item.html:331
+#: templates/cotton/transaction/item.html:192
+#: templates/cotton/transaction/item.html:333
 #: templates/cotton/ui/deleted_transactions_action_bar.html:57
 #: templates/cotton/ui/transactions_action_bar.html:75
 #: templates/cotton/ui/transactions_action_bar.html:107
@@ -2790,13 +3536,15 @@ msgstr "Deel"
 #: templates/mini_tools/unit_price_calculator.html:16
 #: templates/quick_transactions/fragments/list.html:32
 #: templates/recurring_transactions/fragments/table.html:87
-#: templates/rules/fragments/list.html:56
+#: templates/rules/fragments/list.html:80
 #: templates/rules/fragments/transaction_rule/dry_run/deleted.html:5
 #: templates/rules/fragments/transaction_rule/view.html:59
 #: templates/rules/fragments/transaction_rule/view.html:92
-#: templates/rules/fragments/transaction_rule/view.html:133
+#: templates/rules/fragments/transaction_rule/view.html:141
+#: templates/splits/fragments/attachments_existing.html:13
+#: templates/splits/fragments/event/activity_item.html:107
 #: templates/tags/fragments/table.html:51
-#: templates/transactions/fragments/filter_presets.html:28
+#: templates/transactions/fragments/filter_presets.html:42
 #: templates/users/fragments/api_tokens.html:93
 msgid "Delete"
 msgstr "Verwijderen"
@@ -2805,8 +3553,8 @@ msgstr "Verwijderen"
 #: templates/accounts/fragments/list.html:75
 #: templates/bank_sync/fragments/list.html:54
 #: templates/categories/fragments/table.html:56
-#: templates/cotton/transaction/item.html:192
-#: templates/cotton/transaction/item.html:337
+#: templates/cotton/transaction/item.html:194
+#: templates/cotton/transaction/item.html:339
 #: templates/cotton/ui/deleted_transactions_action_bar.html:58
 #: templates/cotton/ui/transactions_action_bar.html:76
 #: templates/cotton/ui/transactions_action_bar.html:105
@@ -2827,9 +3575,12 @@ msgstr "Verwijderen"
 #: templates/recurring_transactions/fragments/table.html:65
 #: templates/recurring_transactions/fragments/table.html:79
 #: templates/recurring_transactions/fragments/table.html:92
-#: templates/rules/fragments/list.html:60
+#: templates/rules/fragments/list.html:84
 #: templates/rules/fragments/transaction_rule/view.html:63
 #: templates/rules/fragments/transaction_rule/view.html:96
+#: templates/splits/fragments/attachments_existing.html:17
+#: templates/splits/fragments/event/activity_item.html:103
+#: templates/splits/fragments/participants/manage.html:125
 #: templates/tags/fragments/table.html:55
 msgid "Are you sure?"
 msgstr "Weet je het zeker?"
@@ -2837,8 +3588,8 @@ msgstr "Weet je het zeker?"
 #: templates/account_groups/fragments/list.html:59
 #: templates/accounts/fragments/list.html:76
 #: templates/categories/fragments/table.html:57
-#: templates/cotton/transaction/item.html:193
-#: templates/cotton/transaction/item.html:338
+#: templates/cotton/transaction/item.html:195
+#: templates/cotton/transaction/item.html:340
 #: templates/cotton/ui/deleted_transactions_action_bar.html:58
 #: templates/cotton/ui/transactions_action_bar.html:76
 #: templates/cotton/ui/transactions_action_bar.html:105
@@ -2850,9 +3601,12 @@ msgstr "Weet je het zeker?"
 #: templates/exchange_rates_services/fragments/list.html:52
 #: templates/exchange_rates_services/fragments/table.html:36
 #: templates/import_app/fragments/profiles/list.html:86
-#: templates/rules/fragments/list.html:61
+#: templates/rules/fragments/list.html:85
 #: templates/rules/fragments/transaction_rule/view.html:64
 #: templates/rules/fragments/transaction_rule/view.html:97
+#: templates/splits/fragments/attachments_existing.html:18
+#: templates/splits/fragments/event/activity_item.html:104
+#: templates/splits/fragments/participants/manage.html:126
 #: templates/tags/fragments/table.html:56
 msgid "You won't be able to revert this!"
 msgstr "Je kunt dit niet meer terugdraaien!"
@@ -2861,8 +3615,8 @@ msgstr "Je kunt dit niet meer terugdraaien!"
 #: templates/accounts/fragments/list.html:77
 #: templates/bank_sync/fragments/list.html:56
 #: templates/categories/fragments/table.html:58
-#: templates/cotton/transaction/item.html:194
-#: templates/cotton/transaction/item.html:339
+#: templates/cotton/transaction/item.html:196
+#: templates/cotton/transaction/item.html:341
 #: templates/currencies/fragments/list.html:46
 #: templates/dca/fragments/strategy/details.html:77
 #: templates/dca/fragments/strategy/list.html:44
@@ -2876,9 +3630,13 @@ msgstr "Je kunt dit niet meer terugdraaien!"
 #: templates/investment_classes/fragments/list.html:51
 #: templates/quick_transactions/fragments/list.html:39
 #: templates/recurring_transactions/fragments/table.html:94
-#: templates/rules/fragments/list.html:62
+#: templates/rules/fragments/list.html:86
 #: templates/rules/fragments/transaction_rule/view.html:65
 #: templates/rules/fragments/transaction_rule/view.html:98
+#: templates/splits/fragments/attachments_existing.html:19
+#: templates/splits/fragments/event/activity_item.html:105
+#: templates/splits/fragments/event/edit.html:19
+#: templates/splits/fragments/participants/manage.html:127
 #: templates/tags/fragments/table.html:57
 #: templates/transactions/fragments/attachments.html:22
 #: templates/users/fragments/api_tokens.html:101
@@ -2909,11 +3667,11 @@ msgstr "Huidige saldo"
 
 #: templates/accounts/fragments/account_reconciliation.html:79
 #: templates/net_worth/net_worth.html:179
-#: templates/net_worth/net_worth.html:439
+#: templates/net_worth/net_worth.html:444
 msgid "Difference"
 msgstr "Verschil"
 
-#: templates/accounts/fragments/account_reconciliation.html:108
+#: templates/accounts/fragments/account_reconciliation.html:110
 msgid "Reconcile balances"
 msgstr "Correcte saldo"
 
@@ -2942,11 +3700,17 @@ msgstr "Niet gevolgd"
 msgid "No accounts"
 msgstr "Geen rekeningen"
 
+#: templates/accounts/fragments/share.html:8
+msgid ""
+"Everyone who can see this account can add, edit and delete its transactions, "
+"installment plans and recurring transactions."
+msgstr ""
+"Iedereen die dit account kan inzien, kan transacties, afbetalingsplannen en "
+"terugkerende transacties toevoegen, bewerken en verwijderen."
+
 #: templates/bank_sync/fragments/accounts.html:31
-#, fuzzy
-#| msgid "No transactions for this year"
 msgid "No accounts found on this service"
-msgstr "Geen verrichtingen voor dit jaar"
+msgstr "Geen accounts gevonden op deze dienst"
 
 #: templates/bank_sync/fragments/list.html:21
 #: templates/exchange_rates_services/fragments/list.html:29
@@ -2954,20 +3718,16 @@ msgid "Service"
 msgstr "Dienst"
 
 #: templates/bank_sync/fragments/list.html:23
-#, fuzzy
-#| msgid "Last fetch"
 msgid "Last sync"
-msgstr "Laatst opgehaald"
+msgstr "Laatste synchronisatie"
 
 #: templates/bank_sync/fragments/list.html:45
 msgid "Sync now"
-msgstr ""
+msgstr "Nu synchroniseren"
 
 #: templates/bank_sync/fragments/list.html:55
-#, fuzzy
-#| msgid "Add transaction rule"
 msgid "Synced transactions are kept."
-msgstr "Verrichtingsregel toevoegen"
+msgstr "Gesynchroniseerde transacties blijven bewaard."
 
 #: templates/bank_sync/fragments/list.html:80
 #: templates/exchange_rates_services/fragments/list.html:77
@@ -3006,7 +3766,7 @@ msgstr "ZON"
 msgid "Transactions on"
 msgstr "Verrichtingen op"
 
-#: templates/calendar_view/fragments/list_transactions.html:13
+#: templates/calendar_view/fragments/list_transactions.html:14
 msgid "No transactions on this date"
 msgstr "Geen verrichtingen op deze datum"
 
@@ -3042,68 +3802,77 @@ msgstr "Sluiten"
 msgid "Search"
 msgstr "Zoeken"
 
-#: templates/cotton/transaction/item.html:12
+#: templates/cotton/transaction/item.html:14
 msgid "Select"
 msgstr "Selecteer"
 
-#: templates/cotton/transaction/item.html:123
-#: templates/insights/fragments/sankey.html:100
-msgid "From"
-msgstr "Van"
-
-#: templates/cotton/transaction/item.html:207
-#: templates/cotton/transaction/item.html:218
-#: templates/cotton/transaction/item.html:228
+#: templates/cotton/transaction/item.html:209
+#: templates/cotton/transaction/item.html:220
+#: templates/cotton/transaction/item.html:230
 msgid "Show on summaries"
 msgstr "Toon op samenvattingen"
 
-#: templates/cotton/transaction/item.html:209
+#: templates/cotton/transaction/item.html:211
 msgid "Controlled by account"
 msgstr "Gecontroleerd door account"
 
-#: templates/cotton/transaction/item.html:220
+#: templates/cotton/transaction/item.html:222
 msgid "Controlled by category"
 msgstr "Gecontroleerd door categorie"
 
-#: templates/cotton/transaction/item.html:233
+#: templates/cotton/transaction/item.html:235
 #: templates/includes/transactions_bulk_actions.html:15
 msgid "Hide from summaries"
 msgstr "Verbergen in samenvattingen"
 
-#: templates/cotton/transaction/item.html:237
+#: templates/cotton/transaction/item.html:239
 msgid "Convert"
 msgstr "Omzetten"
 
-#: templates/cotton/transaction/item.html:252
-#: templates/cotton/transaction/item.html:262
-#: templates/cotton/transaction/item.html:272
+#: templates/cotton/transaction/item.html:254
+#: templates/cotton/transaction/item.html:264
+#: templates/cotton/transaction/item.html:274
 msgid "Already part of a plan or recurrence"
 msgstr "Reeds onderdeel van een plan of terugkerende verrichting"
 
-#: templates/cotton/transaction/item.html:289
+#: templates/cotton/transaction/item.html:291
 msgid "Not available for transfers"
 msgstr "Niet beschikbaar voor overboekingen"
 
-#: templates/cotton/transaction/item.html:311
+#: templates/cotton/transaction/item.html:313
 #: templates/includes/transactions_bulk_actions.html:22
 msgid "Move to previous month"
 msgstr "Ga naar vorige maand"
 
-#: templates/cotton/transaction/item.html:315
+#: templates/cotton/transaction/item.html:317
 #: templates/includes/transactions_bulk_actions.html:28
 msgid "Move to next month"
 msgstr "Ga naar volgende maand"
 
-#: templates/cotton/transaction/item.html:318
+#: templates/cotton/transaction/item.html:320
 #: templates/includes/transactions_bulk_actions.html:33
 msgid "Move to today"
 msgstr "Ga naar vandaag"
 
-#: templates/cotton/transaction/item.html:322
+#: templates/cotton/transaction/item.html:324
 #: templates/cotton/ui/transactions_action_bar.html:71
 #: templates/cotton/ui/transactions_action_bar.html:98
 msgid "Duplicate"
 msgstr "Dupliceren"
+
+#: templates/cotton/transaction/item.html:327
+#: templates/cotton/ui/deleted_transactions_action_bar.html:53
+#: templates/export_app/fragments/restore.html:39
+#: templates/export_app/pages/index.html:18
+msgid "Restore"
+msgstr "Herstel"
+
+#: templates/cotton/transaction/item.html:373
+#, python-format
+msgid "%(counter)s item"
+msgid_plural "%(counter)s items"
+msgstr[0] "%(counter)s item"
+msgstr[1] "%(counter)s items"
 
 #: templates/cotton/ui/account_card.html:10
 #: templates/cotton/ui/currency_card.html:10
@@ -3227,14 +3996,13 @@ msgstr "Terugkerende"
 
 #: templates/cotton/ui/quick_transactions_buttons.html:47
 #: templates/cotton/ui/transactions_fab.html:52
+#: templates/splits/pages/event_report.html:64
 msgid "Balance"
 msgstr "Saldo"
 
 #: templates/cotton/ui/transactions_action_bar.html:83
-#, fuzzy
-#| msgid "Transactions"
 msgid "More actions"
-msgstr "Verrichtingen"
+msgstr "Meer acties"
 
 #: templates/currencies/fragments/add.html:5
 msgid "Add currency"
@@ -3287,8 +4055,8 @@ msgid "No entries for this DCA"
 msgstr "Geen idems in deze DCA"
 
 #: templates/dca/fragments/strategy/details.html:120
-#: templates/monthly_overview/fragments/list.html:61
-#: templates/transactions/fragments/list_all.html:61
+#: templates/monthly_overview/fragments/list.html:17
+#: templates/transactions/fragments/list_all.html:17
 msgid "Try adding one"
 msgstr "Probeer er een toe te voegen"
 
@@ -3409,7 +4177,7 @@ msgstr "Geen wisselkoersen"
 
 #: templates/exchange_rates/fragments/table.html:56
 #: templates/exchange_rates_services/fragments/table.html:57
-#: templates/transactions/fragments/list_all.html:72
+#: templates/transactions/fragments/list_all.html:28
 msgid "Page navigation"
 msgstr "Paginanavigatie"
 
@@ -3440,7 +4208,33 @@ msgstr "munteenheden"
 msgid "accounts"
 msgstr "rekeningen"
 
-#: templates/export_app/pages/index.html:4 templates/includes/sidebar.html:225
+#: templates/export_app/fragments/export.html:26
+#: templates/export_app/pages/index.html:12
+msgid "Export"
+msgstr "Exporteer"
+
+#: templates/export_app/fragments/export.html:29
+msgid "Preparing your export. The download starts on its own when it is ready."
+msgstr ""
+"Je export wordt voorbereid. De download start automatisch zodra deze klaar "
+"is."
+
+#: templates/export_app/fragments/restore.html:18
+msgid "ZIP file"
+msgstr "ZIP-bestand"
+
+#: templates/export_app/fragments/restore.html:25
+msgid "Individual CSV files"
+msgstr "Afzonderlijke CSV-bestanden"
+
+#: templates/export_app/fragments/restore.html:42
+msgid "Restoring your data. This can take a while for large backups."
+msgstr ""
+"Uw gegevens worden hersteld. Bij grote back-ups kan dit enige tijd in beslag "
+"nemen."
+
+#: templates/export_app/pages/index.html:4
+#: templates/export_app/pages/index.html:8 templates/includes/sidebar.html:231
 msgid "Export and Restore"
 msgstr "Exporteren en Herstellen"
 
@@ -3523,6 +4317,7 @@ msgstr ""
 "Je kunt dit niet terugdraaien! Alle geïmporteerde items blijven behouden."
 
 #: templates/import_app/fragments/runs/list.html:129
+#: templates/rules/fragments/runs/list.html:25
 msgid "No runs yet"
 msgstr "Nog geen runs"
 
@@ -3576,6 +4371,7 @@ msgid "Reload"
 msgstr "Herlaad"
 
 #: templates/includes/scripts/hyperscript/swal.html:13
+#: templates/oauth2_provider/authorize.html:38
 #: templates/transactions/fragments/filter_actions.html:4
 msgid "Cancel"
 msgstr "Annuleer"
@@ -3612,63 +4408,61 @@ msgstr "Prullenbak"
 msgid "Tools"
 msgstr "Hulpmiddelen"
 
-#: templates/includes/sidebar.html:118 templates/includes/sidebar.html:188
+#: templates/includes/sidebar.html:118 templates/includes/sidebar.html:194
 #: templates/investment_classes/fragments/list.html:29
 #: templates/investments/fragments/detail.html:35
 #: templates/investments/fragments/list.html:9
 #: templates/investments/pages/detail.html:4
 #: templates/investments/pages/index.html:4
-#, fuzzy
-#| msgid "Installments"
 msgid "Investments"
-msgstr "Aflossingen"
+msgstr "Investeringen"
 
 #: templates/includes/sidebar.html:124
 msgid "Dollar Cost Average Tracker"
 msgstr "Dollar Kostgemiddelde Tracker"
 
-#: templates/includes/sidebar.html:130
+#: templates/includes/sidebar.html:136
 #: templates/mini_tools/unit_price_calculator.html:4
 #: templates/mini_tools/unit_price_calculator.html:9
 msgid "Unit Price Calculator"
 msgstr "Eenheidsprijs berekenen"
 
-#: templates/includes/sidebar.html:136
+#: templates/includes/sidebar.html:142
 #: templates/mini_tools/currency_converter/currency_converter.html:7
 #: templates/mini_tools/currency_converter/currency_converter.html:14
 msgid "Currency Converter"
 msgstr "Valuta omrekenen"
 
-#: templates/includes/sidebar.html:142 templates/mini_tools/simulator.html:5
+#: templates/includes/sidebar.html:148 templates/mini_tools/simulator.html:5
 #: templates/mini_tools/simulator.html:21
 msgid "Simulator"
 msgstr "Simulator"
 
-#: templates/includes/sidebar.html:151
+#: templates/includes/sidebar.html:157
 msgid "Management"
 msgstr "Beheer"
 
-#: templates/includes/sidebar.html:210
+#: templates/includes/sidebar.html:216
 msgid "Automation"
 msgstr "Automatisatie"
 
-#: templates/includes/sidebar.html:245
+#: templates/includes/sidebar.html:251
 msgid "Admin"
 msgstr "Admin"
 
-#: templates/includes/sidebar.html:253
+#: templates/includes/sidebar.html:259
 msgid "Django Admin"
 msgstr "Django Beheerder"
 
-#: templates/includes/sidebar.html:254
+#: templates/includes/sidebar.html:260
 msgid "Only use this if you know what you're doing"
 msgstr "Gebruik dit alleen als je weet wat je doet"
 
-#: templates/includes/sidebar.html:269
+#: templates/includes/sidebar.html:275
 msgid "is available"
 msgstr "is beschikbaar"
 
-#: templates/includes/sidebar.html:277
+#: templates/includes/sidebar.html:283
 msgid "Calculator"
 msgstr "Rekenmachine"
 
@@ -3676,12 +4470,8 @@ msgstr "Rekenmachine"
 msgid "Mark as unpaid"
 msgstr "Markeren als niet betaald"
 
-#: templates/includes/transactions_bulk_actions.html:9
-msgid "Mark as paid"
-msgstr "Markeren als betaald"
-
-#: templates/insights/fragments/category_explorer/charts/account.html:100
-#: templates/insights/fragments/category_explorer/charts/currency.html:92
+#: templates/insights/fragments/category_explorer/charts/account.html:101
+#: templates/insights/fragments/category_explorer/charts/currency.html:93
 #: templates/monthly_overview/fragments/monthly_account_summary.html:14
 #: templates/monthly_overview/fragments/monthly_currency_summary.html:13
 #: templates/transactions/fragments/all_account_summary.html:14
@@ -3745,6 +4535,7 @@ msgstr "Geen recente betalingen"
 #: templates/insights/fragments/year_by_year.html:140
 #: templates/investment_classes/fragments/list.html:65
 #: templates/monthly_overview/fragments/monthly_summary.html:168
+#: templates/transactions/widgets/sub_transactions.html:55
 msgid "Total"
 msgstr "Totaal"
 
@@ -3836,10 +4627,6 @@ msgstr "Huidige"
 #: templates/insights/fragments/overview/index.html:76
 msgid "Final total"
 msgstr "Eindtotaal"
-
-#: templates/insights/fragments/sankey.html:103
-msgid "Percentage"
-msgstr "Percentage"
 
 #: templates/insights/fragments/year_by_year.html:202
 msgid "No transactions"
@@ -3943,93 +4730,94 @@ msgstr "Geen afbetalingsplannen"
 
 #: templates/investment_classes/fragments/form.html:5
 msgid "Edit asset class"
-msgstr ""
+msgstr "Activaklasse bewerken"
 
 #: templates/investment_classes/fragments/form.html:5
 msgid "Add asset class"
-msgstr ""
+msgstr "Activaklasse toevoegen"
 
 #: templates/investment_classes/fragments/list.html:19
 #: templates/investments/fragments/rebalance.html:10
 #, python-format
 msgid "Targets add up to %(total)s%%. Set them to 100%% to see the rebalance."
 msgstr ""
+"De doelstellingen vormen samen %(total)s%%. Stel ze in op 100%% om de "
+"herbalancering te zien."
 
 #: templates/investment_classes/fragments/list.html:28
 #: templates/investments/fragments/rebalance.html:25
-#, fuzzy
-#| msgid "Targeting"
 msgid "Target"
-msgstr "Gericht op"
+msgstr "Doel"
 
 #: templates/investment_classes/fragments/list.html:50
 msgid "Its investments will be left without an asset class."
-msgstr ""
+msgstr "De beleggingen zullen zonder activaklasse komen te zitten."
 
 #: templates/investment_classes/fragments/list.html:74
 msgid "No asset classes"
-msgstr ""
+msgstr "Geen activaklassen"
 
 #: templates/investments/fragments/_allocation.html:3
 msgid "Allocation chart"
-msgstr ""
+msgstr "Toewijzingsoverzicht"
 
 #: templates/investments/fragments/_allocation.html:10
 #, python-format
 msgid "target %(target)s%%"
-msgstr ""
+msgstr "doel %(target)s%%"
 
 #: templates/investments/fragments/_mwr.html:1
 msgid "/yr"
-msgstr ""
+msgstr "/jaar"
+
+#: templates/investments/fragments/_rebalance_move.html:3
+#: templates/investments/fragments/detail.html:146
+msgid "Buy"
+msgstr "Koop"
+
+#: templates/investments/fragments/_rebalance_move.html:5
+#: templates/investments/fragments/detail.html:147
+msgid "Sell"
+msgstr "Verkoop"
 
 #: templates/investments/fragments/_totals.html:5
 msgid "Portfolio value"
-msgstr ""
+msgstr "Portefeuillewaarde"
 
 #: templates/investments/fragments/_totals.html:12
 #: templates/investments/fragments/detail.html:57
-#, fuzzy
-#| msgid "One time"
 msgid "all time"
-msgstr "Een Keer"
+msgstr "altijd"
 
 #: templates/investments/fragments/_totals.html:18
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
 #: templates/investments/fragments/_totals.html:22
 #: templates/investments/fragments/charts.html:96
 #: templates/investments/fragments/detail.html:128
 #: templates/investments/fragments/detail.html:215
-#, fuzzy
-#| msgid "Total Invested"
 msgid "Invested"
-msgstr "Totaal Geïnvesteerd"
+msgstr "Geïnvesteerd"
 
 #: templates/investments/fragments/_totals.html:31
-#, fuzzy
-#| msgid "Currency Code"
 msgid "Currency effect"
-msgstr "Munteenheids Code"
+msgstr "Munteenheid effect"
 
 #: templates/investments/fragments/_totals.html:36
 #: templates/investments/fragments/detail.html:254
-#, fuzzy
-#| msgid "No exchange rates"
 msgid "Needs historical exchange rates"
-msgstr "Geen wisselkoersen"
+msgstr "Vereist historische wisselkoersen"
 
 #: templates/investments/fragments/_totals.html:44
 #: templates/investments/fragments/detail.html:242
-#, fuzzy, python-format
-#| msgid "Delete %(name)s"
+#, python-format
 msgid "In %(name)s"
-msgstr "Verwijder %(name)s"
+msgstr "In %(name)s"
 
 #: templates/investments/fragments/charts.html:10
 msgid "By asset class"
-msgstr ""
+msgstr "Naar activaklasse"
 
 #: templates/investments/fragments/charts.html:17
 #: templates/net_worth/net_worth.html:52
@@ -4038,205 +4826,171 @@ msgid "By currency"
 msgstr "Op munteenheid"
 
 #: templates/investments/fragments/charts.html:24
-#, fuzzy
-#| msgid "Total Invested"
 msgid "Value and invested"
-msgstr "Totaal Geïnvesteerd"
+msgstr "Waarde en investering"
 
 #: templates/investments/fragments/charts.html:31
 msgid "Return by investment"
-msgstr ""
+msgstr "Rendement op investering"
 
 #: templates/investments/fragments/charts.html:38
-#, fuzzy
-#| msgid "Nothing to see here..."
 msgid "Nothing to chart yet"
-msgstr "Hier is niets te zien..."
+msgstr "Nog niets om in kaart te brengen"
 
 #: templates/investments/fragments/detail.html:10
 msgid "Buy / Contribute"
-msgstr ""
+msgstr "Kopen / Bijdragen"
 
 #: templates/investments/fragments/detail.html:16
 msgid "Sell / Withdraw"
-msgstr ""
+msgstr "Verkopen / Opnemen"
 
 #: templates/investments/fragments/detail.html:23
 msgid "Dividend / Income"
-msgstr ""
+msgstr "Dividend / Inkomen"
 
 #: templates/investments/fragments/detail.html:30
-#, fuzzy
-#| msgid "Updated at"
 msgid "Update value"
-msgstr "Bijgewerkt op"
+msgstr "Waarde bijwerken"
 
 #: templates/investments/fragments/detail.html:45
 #: templates/investments/fragments/list.html:59
 msgid "Tracked by value"
-msgstr ""
+msgstr "Gevolgd op waarde"
 
 #: templates/investments/fragments/detail.html:69
 #: templates/investments/fragments/detail.html:144
 #: templates/investments/fragments/detail.html:206
-#, fuzzy
-#| msgid "Entry Price"
 msgid "Price"
-msgstr "Ingangsprijs"
+msgstr "Prijs"
 
 #: templates/investments/fragments/detail.html:70
 #: templates/investments/fragments/detail.html:165
 #: templates/investments/fragments/detail.html:219
 #: templates/investments/fragments/detail.html:282
-#, fuzzy
-#| msgid "Warning"
 msgid "Earnings"
-msgstr "Waarschuwing"
+msgstr "Inkomsten"
 
 #: templates/investments/fragments/detail.html:145
 #: templates/investments/fragments/detail.html:210
 msgid "Average cost"
-msgstr ""
-
-#: templates/investments/fragments/detail.html:146
-#: templates/investments/fragments/rebalance.html:40
-#, fuzzy
-#| msgid "By"
-msgid "Buy"
-msgstr "Bij"
-
-#: templates/investments/fragments/detail.html:147
-#: templates/investments/fragments/rebalance.html:42
-msgid "Sell"
-msgstr ""
+msgstr "Gemiddelde kosten"
 
 #: templates/investments/fragments/detail.html:191
 msgid ""
 "Some units moved in or out without a linked payment, so they were valued at "
 "the market price of that day."
 msgstr ""
+"Sommige eenheden kwamen binnen of gingen eruit zonder gekoppelde betaling; "
+"deze werden daarom gewaardeerd tegen de marktprijs van die dag."
 
 #: templates/investments/fragments/detail.html:198
 msgid "Your position"
-msgstr ""
+msgstr "Jouw positie"
 
 #: templates/investments/fragments/detail.html:202
 msgid "Units"
-msgstr ""
+msgstr "Eenheden"
 
 #: templates/investments/fragments/detail.html:219
-#, fuzzy
-#| msgid "Uncategorized"
 msgid "Unrealized"
-msgstr "Ongecategoriseerd"
+msgstr "Niet-gerealiseerd"
 
 #: templates/investments/fragments/detail.html:223
 msgid "Realized"
-msgstr ""
+msgstr "Gerealiseerd"
 
 #: templates/investments/fragments/detail.html:231
 msgid "Put in"
-msgstr ""
+msgstr "Inbrengen"
 
 #: templates/investments/fragments/detail.html:235
 msgid "Taken out"
-msgstr ""
+msgstr "Uitgehaald"
 
 #: templates/investments/fragments/detail.html:249
 msgid "Return"
-msgstr ""
+msgstr "Opbrengst"
 
 #: templates/investments/fragments/detail.html:253
-#, fuzzy
-#| msgid "No exchange rates"
 msgid "From exchange rates"
-msgstr "Geen wisselkoersen"
+msgstr "Op basis van wisselkoersen"
 
 #: templates/investments/fragments/detail.html:263
-#, fuzzy
-#| msgid "Management"
 msgid "Movements"
-msgstr "Beheer"
+msgstr "Bewegingen"
 
 #: templates/investments/fragments/detail.html:276
 msgid "Bought / contributed"
-msgstr ""
+msgstr "Gekocht / bijgedragen"
 
 #: templates/investments/fragments/detail.html:276
 msgid "Sold / withdrew"
-msgstr ""
+msgstr "Verkocht / ingetrokken"
 
 #: templates/investments/fragments/detail.html:280
 msgid "Money in"
-msgstr ""
+msgstr "Geld in"
 
 #: templates/investments/fragments/detail.html:280
 msgid "Money out"
-msgstr ""
+msgstr "Geld uit"
 
 #: templates/investments/fragments/detail.html:282
 msgid "Gain"
-msgstr ""
+msgstr "Winst"
 
 #: templates/investments/fragments/detail.html:282
 msgid "Loss, tax or fee"
-msgstr ""
+msgstr "Verlies, belasting of vergoeding"
 
-#: templates/investments/fragments/detail.html:312
-#, fuzzy
-#| msgid "No presets yet"
+#: templates/investments/fragments/detail.html:320
 msgid "No movements yet"
-msgstr "Nog geen voorinstellingen"
+msgstr "Nog geen bewegingen"
 
-#: templates/investments/fragments/detail.html:312
+#: templates/investments/fragments/detail.html:320
 msgid "Use the + button to buy or contribute"
-msgstr ""
+msgstr "Gebruik de + knop om te kopen of bij te dragen"
 
 #: templates/investments/fragments/list.html:21
 msgid "Holdings"
-msgstr ""
+msgstr "Belangen"
 
 #: templates/investments/fragments/list.html:27
-#, fuzzy
-#| msgid "Account Group"
 msgid "Account group"
 msgstr "Accountgroep"
 
 #: templates/investments/fragments/list.html:77
 msgid "Charts"
-msgstr ""
+msgstr "Grafieken"
 
 #: templates/investments/fragments/list.html:82
-#, fuzzy
-#| msgid "New balance"
 msgid "Rebalance"
-msgstr "Nieuw saldo"
+msgstr "Herbalanceren"
 
 #: templates/investments/fragments/list.html:90
-#, fuzzy
-#| msgid "No presets yet"
 msgid "No investments yet"
-msgstr "Nog geen voorinstellingen"
+msgstr "Nog geen investeringen"
 
 #: templates/investments/fragments/list.html:91
 msgid "Mark an account as an investment in its settings to see it here"
 msgstr ""
+"Markeer een rekening in de instellingen ervan als belegging om deze hier te "
+"zien"
 
 #: templates/investments/fragments/rebalance.html:4
 msgid "No allocation targets"
-msgstr ""
+msgstr "Geen allocatiedoelstellingen"
 
 #: templates/investments/fragments/rebalance.html:5
 msgid "Set a target for your asset classes to see what to buy and sell"
 msgstr ""
+"Stel een doelstelling vast voor je activaklassen om te bepalen wat je moet "
+"kopen en verkopen"
 
 #: templates/investments/fragments/rebalance.html:26
 msgid "To reach the target"
-msgstr ""
-
-#: templates/investments/fragments/rebalance.html:54
-msgid "Left out: investments without an asset class or a target"
-msgstr ""
+msgstr "Om het doel te bereiken"
 
 #: templates/layouts/base.html:38
 msgid "This is a demo!"
@@ -4389,11 +5143,6 @@ msgid "Item"
 msgstr "Artikel"
 
 #: templates/monthly_overview/fragments/list.html:16
-#: templates/transactions/fragments/list_all.html:16
-msgid "late"
-msgstr "laat"
-
-#: templates/monthly_overview/fragments/list.html:60
 msgid "No transactions this month"
 msgstr "Geen verrichtingen deze maand"
 
@@ -4418,6 +5167,7 @@ msgid "projected"
 msgstr "verwacht"
 
 #: templates/monthly_overview/fragments/monthly_summary.html:105
+#: templates/splits/pages/event_report.html:83
 msgid "Expenses"
 msgstr "Uitgaven"
 
@@ -4426,6 +5176,7 @@ msgid "Distribution"
 msgstr "Verdeling"
 
 #: templates/monthly_overview/pages/overview.html:49
+#: templates/splits/fragments/event/share_menu.html:16
 msgid "Summary"
 msgstr "Samenvatting"
 
@@ -4462,13 +5213,44 @@ msgstr "Evolutie"
 msgid "By account"
 msgstr "Op rekening"
 
-#: templates/net_worth/net_worth.html:303
+#: templates/net_worth/net_worth.html:305
 msgid "Evolution by currency"
 msgstr "Evolutie per munteenheid"
 
-#: templates/net_worth/net_worth.html:377
+#: templates/net_worth/net_worth.html:381
 msgid "Evolution by account"
 msgstr "Evolutie per rekening"
+
+#: templates/oauth2_provider/authorize.html:4
+#: templates/oauth2_provider/authorize.html:39
+msgid "Authorize"
+msgstr "Autoriseren"
+
+#: templates/oauth2_provider/authorize.html:19
+#, python-format
+msgid "Allow %(name)s to use your WYGIWYH?"
+msgstr "Toestaan dat %(name)s je WYGIWYH gebruikt?"
+
+#: templates/oauth2_provider/authorize.html:22
+#, python-format
+msgid "Signed in as %(email)s"
+msgstr "Aangemeld als %(email)s"
+
+#: templates/oauth2_provider/authorize.html:26
+msgid ""
+"It will be able to see and change everything you can: accounts, "
+"transactions, categories and the rest."
+msgstr ""
+"Het zal alles kunnen zien en wijzigen wat jij ook kunt: accounts, "
+"transacties, categorieën en de rest."
+
+#: templates/oauth2_provider/authorize.html:29
+msgid "Your answer is sent to"
+msgstr "Je antwoord is verstuurd naar"
+
+#: templates/oauth2_provider/authorize.html:43
+msgid "This app can't be authorized"
+msgstr "Deze app kan niet worden geautoriseerd"
 
 #: templates/quick_transactions/fragments/add.html:5
 #: templates/quick_transactions/fragments/create_menu.html:5
@@ -4548,32 +5330,149 @@ msgstr ""
 msgid "No recurring transactions"
 msgstr "Geen terugkerende verrichtingen"
 
-#: templates/rules/fragments/list.html:34
+#: templates/rules/fragments/list.html:20
+#: templates/rules/fragments/runs/detail.html:19
+#: templates/rules/fragments/runs/list.html:4
+msgid "Run history"
+msgstr ""
+
+#: templates/rules/fragments/list.html:27
+#: templates/rules/fragments/list.html:57 templates/rules/fragments/run.html:5
+#: templates/rules/fragments/transaction_rule/view.html:118
+#, fuzzy
+#| msgid "No late transactions"
+msgid "Run on all transactions"
+msgstr "Geen betalingsachterstanden"
+
+#: templates/rules/fragments/list.html:50
 msgid "View"
 msgstr "Toon"
 
-#: templates/rules/fragments/list.html:71
+#: templates/rules/fragments/list.html:95
+#: templates/splits/fragments/participants/manage.html:103
+#: templates/splits/fragments/participants/manage.html:104
 msgid "Deactivate"
 msgstr "Uitschakelen"
 
-#: templates/rules/fragments/list.html:71
+#: templates/rules/fragments/list.html:95
 msgid "Activate"
 msgstr "Inschakelen"
 
-#: templates/rules/fragments/list.html:77
+#: templates/rules/fragments/list.html:101
 msgid "Only the owner can change this"
 msgstr "Alleen de eigenaar kan dit wijzigen"
 
-#: templates/rules/fragments/list.html:96
+#: templates/rules/fragments/list.html:120
 msgid "No rules"
 msgstr "Geen regels"
+
+#: templates/rules/fragments/run.html:11
+#, python-format
+msgid ""
+"The selected rules will be applied to %(count)s transaction, old and new."
+msgid_plural ""
+"The selected rules will be applied to all %(count)s transactions, old and "
+"new."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/rules/fragments/run.html:13
+msgid "This changes your data and can't be undone."
+msgstr ""
+
+#: templates/rules/fragments/run.html:17
+msgid ""
+"This includes transactions in shared and public accounts you have access to."
+msgstr ""
+
+#: templates/rules/fragments/run.html:18
+msgid "Inactive rules also run if you select them."
+msgstr ""
+
+#: templates/rules/fragments/run.html:19
+msgid ""
+"is_on_create, is_on_update and is_on_delete are all False, and old_ values "
+"are not available."
+msgstr ""
+
+#: templates/rules/fragments/run.html:20
+msgid "Update or create actions can create duplicates if run more than once."
+msgstr ""
+
+#: templates/rules/fragments/runs/detail.html:4
+#, fuzzy
+#| msgid "Rule"
+msgid "Rule run"
+msgstr "Regel"
+
+#: templates/rules/fragments/runs/list.html:20
+#: templates/rules/fragments/runs/progress.html:26
+#: templates/rules/fragments/runs/progress.html:51
+msgid "Applied"
+msgstr ""
+
+#: templates/rules/fragments/runs/progress.html:5
+#, python-format
+msgid "%(processed)s of %(total)s transactions"
+msgstr ""
+
+#: templates/rules/fragments/runs/progress.html:9
+msgid "Progress"
+msgstr ""
+
+#: templates/rules/fragments/runs/progress.html:14
+msgid "Waiting for the background worker to start this run."
+msgstr ""
+
+#: templates/rules/fragments/runs/progress.html:17
+#, fuzzy
+#| msgid ""
+#| "There was an error restoring your data. Check the logs for more details."
+msgid "The run stopped before finishing. Check the server logs for details."
+msgstr ""
+"Er is een fout opgetreden bij het herstellen van uw gegevens. Controleer de "
+"logboeken voor meer details."
+
+#: templates/rules/fragments/runs/progress.html:21
+msgid "You can close this panel, the run continues in the background."
+msgstr ""
+
+#: templates/rules/fragments/runs/progress.html:34
+#, fuzzy
+msgid "No match"
+msgstr "Automatisatie"
+
+#: templates/rules/fragments/runs/progress.html:39
+#, fuzzy
+#| msgid "Skipped Items"
+msgid "Skipped"
+msgstr "Overgeslagen artikelen"
+
+#: templates/rules/fragments/runs/progress.html:45
+msgid "Results by rule"
+msgstr ""
+
+#: templates/rules/fragments/runs/progress.html:68
+#, fuzzy
+#| msgid "Error"
+msgid "Errors"
+msgstr "Fout"
+
+#: templates/rules/fragments/runs/progress.html:70
+msgid "A rule that failed made no changes to that transaction."
+msgstr ""
+
+#: templates/rules/fragments/runs/progress.html:72
+#, python-format
+msgid "Only the first %(limit)s errors are listed."
+msgstr ""
 
 #: templates/rules/fragments/transaction_rule/add.html:5
 msgid "Add transaction rule"
 msgstr "Verrichtingsregel toevoegen"
 
 #: templates/rules/fragments/transaction_rule/dry_run/created.html:5
-#: templates/rules/fragments/transaction_rule/view.html:123
+#: templates/rules/fragments/transaction_rule/view.html:131
 msgid "Create"
 msgstr "Aanmaken"
 
@@ -4650,17 +5549,602 @@ msgstr "Bewerken om te bekijken"
 msgid "This rule has no actions"
 msgstr "Deze regel heeft geen acties"
 
-#: templates/rules/fragments/transaction_rule/view.html:140
+#: templates/rules/fragments/transaction_rule/view.html:148
 msgid "Add new action"
 msgstr "Nieuwe actie toevoegen"
 
-#: templates/rules/fragments/transaction_rule/view.html:145
+#: templates/rules/fragments/transaction_rule/view.html:153
 msgid "Edit Transaction"
 msgstr "Bewerk verrichting"
 
-#: templates/rules/fragments/transaction_rule/view.html:148
+#: templates/rules/fragments/transaction_rule/view.html:156
 msgid "Update or Create Transaction"
 msgstr "Bewerk of Maak Verrichting"
+
+#: templates/splits/fragments/event/activity_flags.html:1
+#, fuzzy
+#| msgid "Attachments"
+msgid "Has attachments"
+msgstr "Bijlagen"
+
+#: templates/splits/fragments/event/activity_flags.html:1
+#, fuzzy
+#| msgid "Linked Transaction"
+msgid "Linked to your transactions"
+msgstr "Gekoppelde verrichting"
+
+#: templates/splits/fragments/event/activity_item.html:17
+#, python-format
+msgid "You paid %(to)s"
+msgstr ""
+
+#: templates/splits/fragments/event/activity_item.html:18
+#, python-format
+msgid "%(from)s paid you"
+msgstr ""
+
+#: templates/splits/fragments/event/activity_item.html:19
+#, python-format
+msgid "%(from)s paid %(to)s"
+msgstr ""
+
+#: templates/splits/fragments/event/activity_item.html:26
+msgid "You paid"
+msgstr ""
+
+#: templates/splits/fragments/event/activity_item.html:26
+#, fuzzy, python-format
+#| msgid "In %(name)s"
+msgid "%(name)s paid"
+msgstr "In %(name)s"
+
+#: templates/splits/fragments/event/activity_item.html:36
+msgid "not involved"
+msgstr ""
+
+#: templates/splits/fragments/event/activity_item.html:38
+msgid "you lent"
+msgstr ""
+
+#: templates/splits/fragments/event/activity_item.html:41
+#, fuzzy
+#| msgid "tomorrow"
+msgid "you borrowed"
+msgstr "morgen"
+
+#: templates/splits/fragments/event/activity_item.html:44
+msgid "settled"
+msgstr ""
+
+#: templates/splits/fragments/event/activity_item.html:60
+#: templates/splits/fragments/event/content.html:100
+#: templates/splits/fragments/event/content.html:102
+msgid "You"
+msgstr ""
+
+#: templates/splits/fragments/event/activity_item.html:66
+#, python-format
+msgid "Split by %(mode)s"
+msgstr ""
+
+#: templates/splits/fragments/event/activity_item.html:90
+#: templates/splits/fragments/event/content.html:123
+#, fuzzy
+#| msgid "Add notes to transactions"
+msgid "Add to my transactions"
+msgstr "Notities toevoegen aan verrichting"
+
+#: templates/splits/fragments/event/add.html:5
+#, fuzzy
+#| msgid "Add entity"
+msgid "Add event"
+msgstr "Bedrijf tevoegen"
+
+#: templates/splits/fragments/event/content.html:28
+#: templates/splits/fragments/participants/manage.html:4
+msgid "People"
+msgstr ""
+
+#: templates/splits/fragments/event/content.html:33
+#: templates/splits/fragments/event/edit.html:5
+#, fuzzy
+#| msgid "Edit entity"
+msgid "Edit event"
+msgstr "Bewerk bedrijf"
+
+#: templates/splits/fragments/event/content.html:39
+#, fuzzy
+#| msgid "Save preset"
+msgid "Leave event"
+msgstr "Opslaan voorinstelling"
+
+#: templates/splits/fragments/event/content.html:42
+#, fuzzy
+#| msgid "Delete this attachment?"
+msgid "Leave this event?"
+msgstr "Deze bijlage verwijderen?"
+
+#: templates/splits/fragments/event/content.html:43
+msgid ""
+"It disappears from your list. Expenses and payments you were part of stay, "
+"so the others still see correct balances."
+msgstr ""
+
+#: templates/splits/fragments/event/content.html:44
+msgid "Leave"
+msgstr ""
+
+#: templates/splits/fragments/event/content.html:52
+#: templates/splits/fragments/event/content.html:59
+#: templates/splits/fragments/event/list.html:63
+#: templates/splits/pages/event_report.html:30
+#, fuzzy, python-format
+#| msgid "%(counter)s item"
+#| msgid_plural "%(counter)s items"
+msgid "%(counter)s person"
+msgid_plural "%(counter)s people"
+msgstr[0] "%(counter)s item"
+msgstr[1] "%(counter)s items"
+
+#: templates/splits/fragments/event/content.html:60
+#: templates/splits/fragments/event/content.html:83
+#: templates/splits/pages/event_report.html:31
+#, fuzzy
+#| msgid "Group name"
+msgid "Group total"
+msgstr "Groepsnaam"
+
+#: templates/splits/fragments/event/content.html:70
+msgid "You are settled up"
+msgstr ""
+
+#: templates/splits/fragments/event/content.html:70
+msgid "Everyone is settled up"
+msgstr ""
+
+#: templates/splits/fragments/event/content.html:73
+#, fuzzy
+#| msgid "Sounds are now muted"
+msgid "You are owed"
+msgstr "De Geluiden zijn nu gedempt"
+
+#: templates/splits/fragments/event/content.html:73
+msgid "You owe"
+msgstr ""
+
+#: templates/splits/fragments/event/content.html:94
+#: templates/splits/fragments/event/share_menu.html:23
+#: templates/splits/pages/event_report.html:37
+msgid "Settle up"
+msgstr ""
+
+#: templates/splits/fragments/event/content.html:117
+#, fuzzy
+#| msgid "Mark as paid"
+msgid "Record as paid"
+msgstr "Markeren als betaald"
+
+#: templates/splits/fragments/event/content.html:122
+#, fuzzy
+#| msgid "Add description to transactions"
+msgid "Add as planned expense in my transactions"
+msgstr "Beschrijving toevoegen aan verrichting"
+
+#: templates/splits/fragments/event/content.html:122
+#, fuzzy
+#| msgid "Add description to transactions"
+msgid "Add as expected income in my transactions"
+msgstr "Beschrijving toevoegen aan verrichting"
+
+#: templates/splits/fragments/event/content.html:138
+#: templates/splits/fragments/event/share_menu.html:30
+#: templates/splits/pages/event_report.html:55
+#, fuzzy
+#| msgid "Balance"
+msgid "Balances"
+msgstr "Saldo"
+
+#: templates/splits/fragments/event/content.html:145
+msgid "you"
+msgstr ""
+
+#: templates/splits/fragments/event/content.html:146
+#: templates/splits/pages/event_report.html:70
+#, fuzzy
+#| msgid "Active"
+msgid "inactive"
+msgstr "Actief"
+
+#: templates/splits/fragments/event/content.html:161
+msgid "paid"
+msgstr ""
+
+#: templates/splits/fragments/event/content.html:162
+#, fuzzy
+#| msgid "Share"
+msgid "share"
+msgstr "Deel"
+
+#: templates/splits/fragments/event/content.html:172
+#, fuzzy
+#| msgid "Activate"
+msgid "Activity"
+msgstr "Inschakelen"
+
+#: templates/splits/fragments/event/content.html:181
+#, fuzzy
+#| msgid "Nothing to chart yet"
+msgid "Nothing here yet"
+msgstr "Nog niets om in kaart te brengen"
+
+#: templates/splits/fragments/event/content.html:182
+msgid "Add the first expense with the + button"
+msgstr ""
+
+#: templates/splits/fragments/event/edit.html:17
+#, fuzzy
+#| msgid "Delete this attachment?"
+msgid "Delete this event?"
+msgstr "Deze bijlage verwijderen?"
+
+#: templates/splits/fragments/event/edit.html:18
+msgid ""
+"All its expenses, payments and attachments are deleted. Transactions you "
+"linked in your accounts are kept."
+msgstr ""
+
+#: templates/splits/fragments/event/edit.html:21
+#, fuzzy
+#| msgid "Deleted At"
+msgid "Delete event"
+msgstr "Verwijderd Op"
+
+#: templates/splits/fragments/event/export_script.html:52
+msgid "Couldn't create the image."
+msgstr ""
+
+#: templates/splits/fragments/event/list.html:15
+#, fuzzy
+#| msgid "Archived"
+msgid "Show archived"
+msgstr "Gearchiveerd"
+
+#: templates/splits/fragments/event/list.html:22
+#, fuzzy
+#| msgid "No movements yet"
+msgid "No events yet"
+msgstr "Nog geen bewegingen"
+
+#: templates/splits/fragments/event/list.html:23
+msgid "Create one for a trip, a shared flat or a dinner"
+msgstr ""
+
+#: templates/splits/fragments/event/list.html:42
+#, fuzzy
+#| msgid "Total impact"
+msgid "Total spent"
+msgstr "Totale impact"
+
+#: templates/splits/fragments/event/list.html:51
+#, fuzzy
+#| msgid "Current balance"
+msgid "Your balance"
+msgstr "Huidige saldo"
+
+#: templates/splits/fragments/event/list.html:64
+#: templates/splits/fragments/participants/manage.html:74
+msgid "Organizer"
+msgstr ""
+
+#: templates/splits/fragments/event/share_menu.html:9
+msgid "Full report (PDF)"
+msgstr ""
+
+#: templates/splits/fragments/event/share_menu.html:12
+msgid "Image"
+msgstr ""
+
+#: templates/splits/fragments/expense/form.html:6
+#, fuzzy
+#| msgid "Expense"
+msgid "Edit expense"
+msgstr "Uitgave"
+
+#: templates/splits/fragments/expense/form.html:6
+#, fuzzy
+#| msgid "Expense"
+msgid "Add expense"
+msgstr "Uitgave"
+
+#: templates/splits/fragments/expense/form.html:27
+msgid "Split between"
+msgstr ""
+
+#: templates/splits/fragments/expense/form.html:67
+msgid "Divided equally between the people checked"
+msgstr ""
+
+#: templates/splits/fragments/expense/form.html:68
+msgid "Amounts must add up to the total"
+msgstr ""
+
+#: templates/splits/fragments/expense/form.html:69
+msgid "Percentages must add up to 100"
+msgstr ""
+
+#: templates/splits/fragments/expense/form.html:70
+msgid "Weights, e.g. 2 pays twice as much as 1"
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:8
+#: templates/splits/fragments/participants/manage.html:12
+#, fuzzy
+#| msgid "Share settings"
+msgid "Share link"
+msgstr "Deel instellingen"
+
+#: templates/splits/fragments/participants/manage.html:16
+#, fuzzy
+#| msgid "copied!"
+msgid "Copied!"
+msgstr "gekopieerd!"
+
+#: templates/splits/fragments/participants/manage.html:16
+#: templates/splits/fragments/participants/manage.html:18
+#: templates/users/fragments/api_tokens.html:31
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: templates/splits/fragments/participants/manage.html:21
+msgid ""
+"People without an account open this link, pick their name and set a password "
+"the first time."
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:28
+msgid "Regenerate share link?"
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:29
+msgid ""
+"The current link stops working and everyone signed in through it is signed "
+"out."
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:30
+msgid "Regenerate"
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:32
+msgid "Regenerate link"
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:37
+msgid ""
+"Link sharing is off. Turn on \"Allow external access\" in the event settings "
+"to share it."
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:43
+#, fuzzy
+#| msgid "Add description to transactions"
+msgid "Add person without an account"
+msgstr "Beschrijving toevoegen aan verrichting"
+
+#: templates/splits/fragments/participants/manage.html:56
+#: templates/users/fragments/add.html:5
+msgid "Add user"
+msgstr "Gebruiker toevoegen"
+
+#: templates/splits/fragments/participants/manage.html:67
+#, fuzzy
+msgid "Participants"
+msgstr "Van Bedrag"
+
+#: templates/splits/fragments/participants/manage.html:77
+#, fuzzy
+#| msgid "Password"
+msgid "Password set"
+msgstr "Wachtwoord"
+
+#: templates/splits/fragments/participants/manage.html:79
+#, fuzzy
+#| msgid "never used"
+msgid "Never signed in"
+msgstr "nooit gebruikt"
+
+#: templates/splits/fragments/participants/manage.html:82
+#, fuzzy
+#| msgid "Active"
+msgid "Inactive"
+msgstr "Actief"
+
+#: templates/splits/fragments/participants/manage.html:88
+#: templates/splits/fragments/participants/manage.html:89
+#, fuzzy
+#| msgid "New Password"
+msgid "Reset password"
+msgstr "Nieuw Wachtwoord"
+
+#: templates/splits/fragments/participants/manage.html:93
+#, fuzzy
+#| msgid "New Password"
+msgid "Reset password?"
+msgstr "Nieuw Wachtwoord"
+
+#: templates/splits/fragments/participants/manage.html:94
+msgid "They will choose a new one the next time they sign in."
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:95
+msgid "Reset"
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:111
+#: templates/splits/fragments/participants/manage.html:112
+#, fuzzy
+#| msgid "Deactivate"
+msgid "Reactivate"
+msgstr "Uitschakelen"
+
+#: templates/splits/fragments/participants/manage.html:138
+msgid "People with expenses or payments can't be removed, only deactivated."
+msgstr ""
+
+#: templates/splits/fragments/payment/form.html:6
+#, fuzzy
+#| msgid "Edit entity"
+msgid "Edit payment"
+msgstr "Bewerk bedrijf"
+
+#: templates/splits/fragments/payment/form.html:6
+#, fuzzy
+msgid "Record payment"
+msgstr "Beheer"
+
+#: templates/splits/fragments/payment/form.html:29
+msgid "Record"
+msgstr ""
+
+#: templates/splits/fragments/sync/form.html:17
+#, fuzzy
+#| msgid "Create"
+msgid "Create new"
+msgstr "Aanmaken"
+
+#: templates/splits/fragments/sync/form.html:20
+#, fuzzy
+#| msgid "Link transaction"
+msgid "Link existing"
+msgstr "Koppel verrichting"
+
+#: templates/splits/fragments/sync/form.html:28
+msgid "Creates an income transaction in one of your accounts."
+msgstr ""
+
+#: templates/splits/fragments/sync/form.html:30
+msgid "Creates an expense transaction in one of your accounts."
+msgstr ""
+
+#: templates/splits/fragments/sync/form.html:32
+#, python-format
+msgid "Amounts are in %(code)s."
+msgstr ""
+
+#: templates/splits/fragments/tx_links.html:4
+#, fuzzy
+#| msgid "Linked Transaction"
+msgid "Linked transaction"
+msgstr "Gekoppelde verrichting"
+
+#: templates/splits/fragments/tx_links.html:4
+#, fuzzy
+#| msgid "Linked Transaction"
+msgid "Linked transaction, not paid yet"
+msgstr "Gekoppelde verrichting"
+
+#: templates/splits/fragments/tx_links.html:6
+#: templates/splits/fragments/tx_links.html:11
+msgid "Unlink"
+msgstr ""
+
+#: templates/splits/fragments/tx_links.html:9
+#, fuzzy
+#| msgid "Link transaction"
+msgid "Unlink this transaction?"
+msgstr "Koppel verrichting"
+
+#: templates/splits/fragments/tx_links.html:10
+#, fuzzy
+#| msgid "Synced transactions are kept."
+msgid "The transaction itself is kept."
+msgstr "Gesynchroniseerde transacties blijven bewaard."
+
+#: templates/splits/pages/event_report.html:9
+#, fuzzy
+#| msgid "Import"
+msgid "Report"
+msgstr "Importeer"
+
+#: templates/splits/pages/event_report.html:22
+msgid "Save as PDF"
+msgstr ""
+
+#: templates/splits/pages/event_report.html:50
+msgid "Everyone is settled up."
+msgstr ""
+
+#: templates/splits/pages/event_report.html:59
+#, fuzzy
+#| msgid "Personal info"
+msgid "Person"
+msgstr "Persoonlijke gegevens"
+
+#: templates/splits/pages/event_report.html:62
+msgid "Sent"
+msgstr ""
+
+#: templates/splits/pages/event_report.html:63
+#, fuzzy
+#| msgid "Total Received"
+msgid "Received"
+msgstr "Totaal Ontvangen"
+
+#: templates/splits/pages/event_report.html:99
+#, fuzzy, python-format
+#| msgid "In %(name)s"
+msgid "Paid by %(name)s"
+msgstr "In %(name)s"
+
+#: templates/splits/pages/event_report.html:110
+#, fuzzy
+#| msgid "Expenses"
+msgid "No expenses."
+msgstr "Uitgaven"
+
+#: templates/splits/pages/event_report.html:116
+#, fuzzy
+msgid "Payments"
+msgstr "Beheer"
+
+#: templates/splits/pages/event_report.html:136
+#, fuzzy
+msgid "No payments."
+msgstr "Beheer"
+
+#: templates/splits/pages/external_auth.html:19
+msgid ""
+"Nobody without an account has been added yet. Ask the organizer to add your "
+"name."
+msgstr ""
+
+#: templates/splits/pages/external_auth.html:27
+msgid ""
+"First time here: pick a password so only you can sign in as this person."
+msgstr ""
+
+#: templates/splits/pages/external_auth.html:36
+#: templates/splits/pages/external_auth.html:50
+#, fuzzy
+#| msgid "Content"
+msgid "Continue"
+msgstr "Inhoud"
+
+#: templates/splits/pages/external_auth.html:49
+msgid "Set password and join"
+msgstr ""
+
+#: templates/splits/pages/external_auth.html:50
+msgid "Sign in"
+msgstr ""
+
+#: templates/splits/pages/external_base.html:39
+msgid "Sign out"
+msgstr ""
+
+#: templates/splits/pages/external_disabled.html:12
+msgid "The organizer turned off link access for this event."
+msgstr ""
 
 #: templates/tags/fragments/add.html:5
 msgid "Add tag"
@@ -4669,6 +6153,10 @@ msgstr "Label toevoegen"
 #: templates/tags/fragments/edit.html:5
 msgid "Edit tag"
 msgstr "Label bewerken"
+
+#: templates/transactions/fragments/_divider.html:11
+msgid "late"
+msgstr "laat"
 
 #: templates/transactions/fragments/add.html:5
 #: templates/transactions/pages/add.html:5
@@ -4715,7 +6203,11 @@ msgstr "Instellingen filter opslaan"
 msgid "Preset name"
 msgstr "Preset snaam"
 
-#: templates/transactions/fragments/filter_actions.html:40
+#: templates/transactions/fragments/filter_actions.html:18
+msgid "Keep dates relative to today"
+msgstr "Houd data relatief ten opzichte van vandaag"
+
+#: templates/transactions/fragments/filter_actions.html:52
 msgid "Save preset"
 msgstr "Opslaan voorinstelling"
 
@@ -4728,25 +6220,42 @@ msgstr "Filters wissen"
 msgid "Filter presets"
 msgstr "Filter voorinstelling"
 
-#: templates/transactions/fragments/filter_presets.html:21
+#: templates/transactions/fragments/filter_presets.html:20
+msgid "Dates relative to today"
+msgstr "Data ten opzichte van vandaag"
+
+#: templates/transactions/fragments/filter_presets.html:25
+msgid "Default preset, applied when the page opens"
+msgstr ""
+
+#: templates/transactions/fragments/filter_presets.html:25
+msgid "Set as default"
+msgstr ""
+
+#: templates/transactions/fragments/filter_presets.html:26
+#, python-format
+msgid "Use %(name)s as default"
+msgstr ""
+
+#: templates/transactions/fragments/filter_presets.html:35
 #, python-format
 msgid "Delete %(name)s"
 msgstr "Verwijder %(name)s"
 
-#: templates/transactions/fragments/filter_presets.html:26
+#: templates/transactions/fragments/filter_presets.html:40
 msgid "Delete filter preset?"
 msgstr "Voorinstelling filter verwijderen?"
 
-#: templates/transactions/fragments/filter_presets.html:27
+#: templates/transactions/fragments/filter_presets.html:41
 #, python-format
 msgid "Delete “%(name)s”?"
 msgstr "Verwijder “%(name)s”?"
 
-#: templates/transactions/fragments/filter_presets.html:34
+#: templates/transactions/fragments/filter_presets.html:48
 msgid "No saved presets"
 msgstr "Geen opgeslagen voorinstellingen"
 
-#: templates/transactions/fragments/list_all.html:60
+#: templates/transactions/fragments/list_all.html:16
 msgid "No transactions found"
 msgstr "Geen Verrichtingen gevonden"
 
@@ -4767,14 +6276,14 @@ msgstr "Geen verwijderde verrichtingen om te tonen"
 msgid "Deleted transactions"
 msgstr "Verwijderde verrichtingen"
 
+#: templates/transactions/widgets/sub_transactions.html:53
+msgid "Add sub-transaction"
+msgstr "Subtransactie toevoegen"
+
 #: templates/transactions/widgets/unselectable_income_expense_toggle_buttons.html:11
 #: templates/transactions/widgets/unselectable_paid_toggle_button.html:7
 msgid "Unchanged"
 msgstr "Ongewijzigd"
-
-#: templates/users/fragments/add.html:5
-msgid "Add user"
-msgstr "Gebruiker toevoegen"
 
 #: templates/users/fragments/api_tokens.html:5
 msgid "API Tokens"
@@ -4795,10 +6304,6 @@ msgstr "Kopieer deze token nu"
 #: templates/users/fragments/api_tokens.html:16
 msgid "It will not be shown again after this response."
 msgstr "Na dit antwoord wordt het niet meer weergegeven."
-
-#: templates/users/fragments/api_tokens.html:31
-msgid "Copy"
-msgstr "Kopiëren"
 
 #: templates/users/fragments/api_tokens.html:52
 msgid "Revoked"
@@ -4909,16 +6414,17 @@ msgstr "Aanmelden met"
 msgid "Yearly Overview"
 msgstr "Jaaroverzicht"
 
+#~ msgid "Left out: investments without an asset class or a target"
+#~ msgstr "Niet meegenomen: beleggingen zonder activaklasse of doelstelling"
+
 #~ msgid "Invert election"
 #~ msgstr "Electie omkeren"
 
 #, fuzzy
-#~| msgid "Info"
 #~ msgid "In"
 #~ msgstr "Info"
 
 #, fuzzy
-#~| msgid "Currency Code"
 #~ msgid "currency effect"
 #~ msgstr "Munteenheids Code"
 
@@ -4935,7 +6441,6 @@ msgstr "Jaaroverzicht"
 #~ msgstr "Categorieën Overzicht"
 
 #, fuzzy
-#~| msgid "Categories Overview"
 #~ msgid "Entities Overview"
 #~ msgstr "Categorieën Overzicht"
 
@@ -4949,9 +6454,6 @@ msgstr "Jaaroverzicht"
 #~ msgid "Final Total"
 #~ msgstr "Eindtotaal"
 
-#~ msgid " Are you sure?"
-#~ msgstr " Weet je het zeker?"
-
 #~ msgid " You won't be able to revert this!"
 #~ msgstr " Je kunt dit niet meer terugdraaien!"
 
@@ -4962,7 +6464,6 @@ msgstr "Jaaroverzicht"
 #~ msgstr "In- Uitklapbaar"
 
 #, fuzzy
-#~| msgid "Automation"
 #~ msgid "Automatic"
 #~ msgstr "Automatisatie"
 
@@ -4970,196 +6471,145 @@ msgstr "Jaaroverzicht"
 #~ msgstr "Profiel"
 
 #, fuzzy
-#~| msgid "No tags"
 #~ msgid "Show tags"
 #~ msgstr "Geen labels"
 
 #, fuzzy
-#~| msgid "From Amount"
-#~ msgid "Principal Amount"
-#~ msgstr "Van Bedrag"
-
-#, fuzzy
-#~| msgid "Interval"
 #~ msgid "Interest"
 #~ msgstr "Interval"
 
 #, fuzzy
-#~| msgid "Management"
-#~ msgid "Loan Payment"
-#~ msgstr "Beheer"
-
-#, fuzzy
-#~| msgid "Management"
-#~ msgid "Loan Payments"
-#~ msgstr "Beheer"
-
-#, fuzzy
-#~| msgid "Installment Plans"
 #~ msgid "Installment Planss"
 #~ msgstr "Afbetalingsplannen"
 
 #, fuzzy
-#~| msgid "Start Date"
 #~ msgid "Search Date"
 #~ msgstr "Startdatum"
 
 #, fuzzy
-#~| msgid "Internal Note"
 #~ msgid "Search Internal Note"
 #~ msgstr "Interne opmerking"
 
 #, fuzzy
-#~| msgid "Set field"
 #~ msgid "Is Paid"
 #~ msgstr "Veld instellen"
 
 #, fuzzy
-#~| msgid "From Account"
 #~ msgid "Search Account"
 #~ msgstr "Van rekening"
 
 #, fuzzy
-#~| msgid "Account Group"
 #~ msgid "Account Operator"
 #~ msgstr "Accountgroep"
 
 #, fuzzy
-#~| msgid "Recurrence Type"
 #~ msgid "Search Type"
 #~ msgstr "Type Terugkeerpatroon"
 
 #, fuzzy
-#~| msgid "Search"
 #~ msgid "Search Is Paid"
 #~ msgstr "Zoeken"
 
 #, fuzzy
-#~| msgid "Add action to transaction rule"
 #~ msgid "Expression to match transaction date"
 #~ msgstr "Actie toevoegen aan verrichtingsregel"
 
 #, fuzzy
-#~| msgid "Date Format"
 #~ msgid "Date Operator"
 #~ msgstr "Datumnotatie"
 
 #, fuzzy
-#~| msgid "Reference Date"
 #~ msgid "Search Reference Date"
 #~ msgstr "Referentiedatum"
 
 #, fuzzy
-#~| msgid "Reference date from"
 #~ msgid "Reference Date Operator"
 #~ msgstr "Referentiedatum vanaf"
 
 #, fuzzy
-#~| msgid "Amount max"
 #~ msgid "Amount Operator"
 #~ msgstr "Maximaal bedrag"
 
 #, fuzzy
-#~| msgid "Description"
 #~ msgid "Search Description"
 #~ msgstr "Beschrijving"
 
 #, fuzzy
-#~| msgid "Edit transaction rule action"
 #~ msgid "Expression to match transaction description"
 #~ msgstr "Bewerk verrichtingsregel actie"
 
 #, fuzzy
-#~| msgid "Description"
 #~ msgid "Description Operator"
 #~ msgstr "Beschrijving"
 
 #, fuzzy
-#~| msgid "Search"
 #~ msgid "Search Notes"
 #~ msgstr "Zoeken"
 
 #, fuzzy
-#~| msgid "Category"
 #~ msgid "Search Category"
 #~ msgstr "Categorie"
 
 #, fuzzy
-#~| msgid "Search"
 #~ msgid "Search Tags"
 #~ msgstr "Zoeken"
 
 #, fuzzy
-#~| msgid "Entities"
 #~ msgid "Search Entities"
 #~ msgstr "Bedrijven"
 
 #, fuzzy
-#~| msgid "Entities"
 #~ msgid "Entities Operator"
 #~ msgstr "Bedrijven"
 
 #, fuzzy
-#~| msgid "Internal Note"
 #~ msgid "Internal Note Operator"
 #~ msgstr "Interne opmerking"
 
 #, fuzzy
-#~| msgid "Internal ID"
 #~ msgid "Search Internal ID"
 #~ msgstr "Interne ID"
 
 #, fuzzy
-#~| msgid "Internal ID"
 #~ msgid "Internal ID Operator"
 #~ msgstr "Interne ID"
 
 #, fuzzy
-#~| msgid "Recurrence Type"
 #~ msgid "Set Type"
 #~ msgstr "Type Terugkeerpatroon"
 
 #, fuzzy
-#~| msgid "Start Date"
 #~ msgid "Set Date"
 #~ msgstr "Startdatum"
 
 #, fuzzy
-#~| msgid "Amount"
 #~ msgid "Set Amount"
 #~ msgstr "Bedrag"
 
 #, fuzzy
-#~| msgid "Notes"
 #~ msgid "Set Notes"
 #~ msgstr "Opmerkingen"
 
 #, fuzzy
-#~| msgid "Internal Note"
 #~ msgid "Set Internal Note"
 #~ msgstr "Interne opmerking"
 
 #, fuzzy
-#~| msgid "Internal ID"
 #~ msgid "Set Internal ID"
 #~ msgstr "Interne ID"
 
 #, fuzzy
-#~| msgid "Entities"
 #~ msgid "Set Entities"
 #~ msgstr "Bedrijven"
 
 #, fuzzy
-#~| msgid "Category"
 #~ msgid "Set Category"
 #~ msgstr "Categorie"
 
 #, fuzzy
-#~| msgid "Tags"
 #~ msgid "Set Tags"
 #~ msgstr "Labels"
 
 #, fuzzy
-#~| msgid "Exchange rate deleted successfully"
 #~ msgid "Exchange rates queued to be fetched successfully"
 #~ msgstr "Wisselkoers succesvol verwijderd"

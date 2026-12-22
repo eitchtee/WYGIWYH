@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "apps.calendar_view.apps.CalendarViewConfig",
     "apps.dca.apps.DcaConfig",
     "apps.investments.apps.InvestmentsConfig",
+    "apps.splits.apps.SplitsConfig",
     "pwa",
     "allauth",
     "allauth.account",
@@ -147,7 +148,12 @@ WSGI_APPLICATION = "WYGIWYH.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
-THREADS = int(os.getenv("GUNICORN_THREADS", 1))
+# Web and task worker share these settings, so size every pool for whichever runs more threads.
+# The pool opens connections on demand (min_size=1), so the larger cap costs nothing when idle.
+THREADS = max(
+    int(os.getenv("WEB_THREADS") or os.getenv("GUNICORN_THREADS") or 1),
+    int(os.getenv("PROCRASTINATE_WORKER_CONCURRENCY") or 1),
+)
 MAX_POOL_SIZE = THREADS + 1
 
 DATABASES = {
@@ -474,11 +480,11 @@ if DEBUG:
 
 
 REST_FRAMEWORK = {
-    # Use Django's standard `django.contrib.auth` permissions,
-    # or allow read-only access for unauthenticated users.
+    # Same access as the web UI: any signed-in user, limited by the user-scoped
+    # querysets and, for shared objects, SharedObjectPermission.
     "DEFAULT_PERMISSION_CLASSES": [
         "apps.api.permissions.NotInDemoMode",
-        "rest_framework.permissions.DjangoModelPermissions",
+        "rest_framework.permissions.IsAuthenticated",
     ],
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
@@ -512,11 +518,23 @@ OAUTH2_PROVIDER = {
 OAUTH2_DCR_ENABLED = os.getenv("OAUTH2_DCR_ENABLED", "false").lower() == "true"
 OAUTH2_DCR_INITIAL_ACCESS_TOKEN = os.getenv("OAUTH2_DCR_INITIAL_ACCESS_TOKEN", "")
 
+# Native MCP server at /mcp/. Off by default; when off, /mcp/ and its OAuth
+# protected-resource metadata return 404.
+MCP_ENABLED = os.getenv("MCP_ENABLED", "false").lower() == "true"
+
 SPECTACULAR_SETTINGS = {
     "TITLE": "WYGIWYH API",
     "DESCRIPTION": "A no-frills expense tracker",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    # Separate request schemas so read-only fields (id, owner, nested
+    # account...) don't show up as inputs for generated clients.
+    "COMPONENT_SPLIT_REQUEST": True,
+    # Several models have a "type" field with different choices
+    "ENUM_NAME_OVERRIDES": {
+        "TransactionTypeEnum": "apps.transactions.models.Transaction.Type",
+        "TemplateTypeEnum": "apps.transactions.models.QuickTransaction.Type",
+    },
     # OTHER SETTINGS
 }
 
@@ -581,7 +599,12 @@ else:
         },
     }
 
-CACHALOT_UNCACHABLE_TABLES = ("django_migrations", "procrastinate_jobs")
+CACHALOT_UNCACHABLE_TABLES = (
+    "django_migrations",
+    "procrastinate_jobs",
+    # Polled for progress while the worker writes to it
+    "rules_rulerun",
+)
 
 # Procrastinate
 PROCRASTINATE_ON_APP_READY = "apps.common.procrastinate.on_app_ready"

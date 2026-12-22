@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 
 from apps.dca.models import DCAEntry, DCAStrategy
@@ -37,6 +38,16 @@ class DCAEntrySerializer(serializers.ModelSerializer):
             "entry_price",
         ]
         read_only_fields = ["created_at", "updated_at"]
+        extra_kwargs = {
+            "amount_paid": {"min_value": 0},
+            "amount_received": {"min_value": 0},
+        }
+
+    def validate_strategy(self, strategy):
+        # SharedObjectPermission can't see the target strategy on create or move
+        if not strategy.is_editable_by(self.context["request"].user):
+            raise PermissionDenied
+        return strategy
 
 
 class DCAStrategySerializer(serializers.ModelSerializer):

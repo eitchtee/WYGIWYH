@@ -241,6 +241,8 @@
         <div id="transactions"
              class="show-loading"
              hx-get="{% url 'transactions_all_list' %}"
+             data-moves-transactions="page"
+             _="install transaction_mover"
              hx-trigger="load, updated from:window" hx-include="#filter, #page, #order">
         </div>
       </div>

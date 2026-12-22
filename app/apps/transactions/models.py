@@ -47,9 +47,22 @@ class FilterPreset(models.Model):
     )
     name = models.CharField(max_length=100)
     parameters = models.JSONField(default=dict)
+    # When set, the saved dates are moved along with today when the preset is
+    # applied, keeping the distance they had to this date
+    relative_to = models.DateField(null=True, blank=True)
+    # Applied when a page with the transaction filter opens without filters
+    # of its own. A user has at most one.
+    is_default = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["name", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["owner"],
+                condition=Q(is_default=True),
+                name="unique_default_filter_preset",
+            ),
+        ]
 
     def __str__(self):
         return self.name
@@ -258,6 +271,13 @@ class TransactionCategory(SharedObject):
             "Deactivated categories won't be able to be selected when creating new transactions"
         ),
     )
+    auto_match = models.BooleanField(
+        default=True,
+        verbose_name=_("Auto-match"),
+        help_text=_(
+            "Allow auto-tagging to automatically assign this category based on past transactions"
+        ),
+    )
 
     objects = SharedObjectManager()
     all_objects = models.Manager()  # Unfiltered manager
@@ -282,6 +302,13 @@ class TransactionTag(SharedObject):
             "Deactivated tags won't be able to be selected when creating new transactions"
         ),
     )
+    auto_match = models.BooleanField(
+        default=True,
+        verbose_name=_("Auto-match"),
+        help_text=_(
+            "Allow auto-tagging to automatically assign this tag based on past transactions"
+        ),
+    )
 
     objects = SharedObjectManager()
     all_objects = models.Manager()  # Unfiltered manager
@@ -304,6 +331,13 @@ class TransactionEntity(SharedObject):
         verbose_name=_("Active"),
         help_text=_(
             "Deactivated entities won't be able to be selected when creating new transactions"
+        ),
+    )
+    auto_match = models.BooleanField(
+        default=True,
+        verbose_name=_("Auto-match"),
+        help_text=_(
+            "Allow auto-tagging to automatically assign this entity based on past transactions"
         ),
     )
 
@@ -1359,38 +1393,116 @@ class RecurringTransaction(TransferTemplate):
         """
         Updates all unpaid transactions associated with this RecurringTransaction.
 
-        Only unpaid transactions (`is_paid=False`) are modified. Updates fields like
-        amount, description, category, notes, and many-to-many relationships (tags, entities).
+        Only unpaid transactions (`is_paid=False`) are modified. They keep their dates
+        and take the account, type, amount, description, category, notes, tags and
+        entities of the recurrence; a transfer's "to" side takes the "to" account and
+        amount. Turning the recurrence into a transfer adds the missing "to" sides,
+        and turning it into an income or expense removes them. Unpaid ones after a
+        new end date are removed.
         """
-        unpaid_transactions = self.transactions.filter(is_paid=False)
+        self._remove_occurrences_after_end()
+
+        unpaid_transactions = list(
+            self.transactions.filter(is_paid=False).select_related(
+                "linked_transaction"
+            )
+        )
+        to_side_ids = {
+            existing_transaction.pk
+            for existing_transaction in unpaid_transactions
+            if self._is_to_side(existing_transaction)
+        }
 
         for existing_transaction in unpaid_transactions:
-            # Update fields based on RecurringTransaction
-            is_to_side = (
-                existing_transaction.linked_transaction_id
-                and existing_transaction.type == Transaction.Type.INCOME
+            if existing_transaction.pk in to_side_ids:
+                if self.is_transfer:
+                    self._apply_to(
+                        existing_transaction,
+                        self.to_account,
+                        Transaction.Type.INCOME,
+                        self.to_amount or self.amount,
+                        existing_transaction.date,
+                        existing_transaction.reference_date,
+                    )
+                # Otherwise its unpaid "from" side removes it below
+                continue
+
+            if (
+                not self.is_transfer
+                and existing_transaction.linked_transaction_id in to_side_ids
+            ):
+                to_side = existing_transaction.linked_transaction
+                existing_transaction.linked_transaction = None
+                to_side.linked_transaction = None
+                to_side.delete(_with_partner=False)
+
+            partner = existing_transaction.linked_transaction
+            if (
+                partner
+                and partner.recurring_transaction_id != self.pk
+                and (
+                    {self.transaction_type, partner.type}
+                    != {Transaction.Type.INCOME, Transaction.Type.EXPENSE}
+                    or self.account_id == partner.account_id
+                )
+            ):
+                # A link made elsewhere (e.g. a DCA entry) that the new type or account
+                # would break: unlink it and keep the partner
+                Transaction.all_objects.filter(pk=partner.pk).update(
+                    linked_transaction=None
+                )
+                existing_transaction.linked_transaction = None
+
+            self._apply_to(
+                existing_transaction,
+                self.account,
+                self.transaction_type,
+                self.amount,
+                existing_transaction.date,
+                existing_transaction.reference_date,
             )
-            existing_transaction.amount = (
-                self.to_amount or self.amount if is_to_side else self.amount
-            )
-            existing_transaction.description = (
-                self.description if self.add_description_to_transaction else ""
-            )
-            existing_transaction.category = self.category
-            existing_transaction.notes = (
-                self.notes if self.add_notes_to_transaction else ""
+            if not existing_transaction.linked_transaction_id:
+                self.complete_transfer(existing_transaction)
+
+    def _remove_occurrences_after_end(self):
+        """Removes unpaid occurrences an earlier end date no longer reaches, and
+        moves the generation bookmark back so a later extension fills the gap."""
+        if not self.end_date:
+            return
+
+        removed = set()
+        stale = self.transactions.filter(
+            is_paid=False, date__gt=self.end_date
+        ).select_related("linked_transaction")
+        for existing_transaction in stale:
+            if existing_transaction.pk in removed:
+                continue
+            partner = existing_transaction.linked_transaction
+            own_partner = bool(partner and partner.recurring_transaction_id == self.pk)
+            if partner and not own_partner:
+                # A link made elsewhere (e.g. a DCA entry): keep the partner
+                Transaction.all_objects.filter(pk=partner.pk).update(
+                    linked_transaction=None
+                )
+            existing_transaction.delete(_with_partner=own_partner)
+            removed.update({existing_transaction.pk, partner.pk if own_partner else None})
+
+        if self.last_generated_date and self.last_generated_date > self.end_date:
+            last = self.transactions.order_by("-date").first()
+            self.last_generated_date = last.date if last else None
+            self.last_generated_reference_date = last.reference_date if last else None
+            self.save(
+                update_fields=["last_generated_date", "last_generated_reference_date"]
             )
 
-            # Update many-to-many relationships (see create_transaction)
-            existing_transaction.tags.set(self.tags(manager="all_objects").all())
-            existing_transaction.entities.set(
-                self.entities(manager="all_objects").all()
-            )
-
-            existing_transaction.copy_sub_transactions_from(self)
-
-            # Save updated transaction
-            existing_transaction.save()
+    def _is_to_side(self, existing_transaction):
+        """Whether a transaction is the "to" side of a transfer this generated."""
+        return bool(
+            existing_transaction.linked_transaction_id
+            and existing_transaction.type == Transaction.Type.INCOME
+            and existing_transaction.linked_transaction.recurring_transaction_id
+            == self.pk
+        )
 
     def delete_unpaid_transactions(self):
         """
@@ -1511,3 +1623,23 @@ class QuickTransaction(TransferTemplate, OwnedObject):
 
     def __str__(self):
         return self.name
+
+
+class AutoTaggerModel(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="auto_tagger_model",
+    )
+    data = models.BinaryField(default=b"")
+    transaction_count = models.PositiveIntegerField(default=0)
+    version = models.PositiveSmallIntegerField(default=1)
+    trained_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("Auto-Tagger Model")
+        verbose_name_plural = _("Auto-Tagger Models")
+        db_table = "auto_tagger_models"
+
+    def __str__(self):
+        return f"AutoTaggerModel({self.user_id}, n={self.transaction_count})"
