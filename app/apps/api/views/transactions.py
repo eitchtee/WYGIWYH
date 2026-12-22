@@ -3,7 +3,7 @@ from copy import deepcopy
 from django.db.models import Count, Sum
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema, inline_serializer
-from rest_framework import serializers, viewsets
+from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -15,6 +15,7 @@ from apps.api.serializers import (
     InstallmentPlanSerializer,
     TransactionEntitySerializer,
     RecurringTransactionSerializer,
+    QuickTransactionSerializer,
 )
 from apps.transactions.models import (
     Transaction,
@@ -23,6 +24,7 @@ from apps.transactions.models import (
     InstallmentPlan,
     TransactionEntity,
     RecurringTransaction,
+    QuickTransaction,
 )
 from apps.rules.signals import transaction_updated, transaction_created
 from apps.api.permissions import SHARED_OBJECT_PERMISSIONS
@@ -275,3 +277,43 @@ class RecurringTransactionViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         return RecurringTransaction.objects.prefetch_related("sub_transactions")
+
+
+class QuickTransactionViewSet(viewsets.ModelViewSet):
+    """Saved templates that create a transaction or transfer in one step, through `use`. `amount` is required unless `sub_transactions` is sent; then it's their sum."""
+
+    queryset = QuickTransaction.objects.all()
+    serializer_class = QuickTransactionSerializer
+    filterset_fields = {
+        "name": ["exact", "icontains"],
+        "account": ["exact"],
+        "type": ["exact"],
+        "amount": ["exact", "gte", "lte", "gt", "lt"],
+        "description": ["exact", "icontains"],
+        "category": ["exact", "isnull"],
+    }
+    search_fields = ["name", "description", "notes"]
+    ordering_fields = "__all__"
+    ordering = ["name"]
+
+    def get_queryset(self):
+        return QuickTransaction.objects.prefetch_related("sub_transactions")
+
+    @extend_schema(
+        summary="Create a transaction from a quick transaction",
+        description=(
+            "Creates the transaction with today's date and returns it. A transfer "
+            "creates both sides and returns the expense; `linked_transaction` is the income."
+        ),
+        request=None,
+        responses={201: TransactionSerializer},
+    )
+    @action(detail=True, methods=["post"], serializer_class=TransactionSerializer)
+    def use(self, request, pk=None):
+        new_transaction, to_transaction = self.get_object().create_transaction()
+        transaction_created.send(sender=new_transaction)
+        if to_transaction:
+            transaction_created.send(sender=to_transaction)
+        return Response(
+            self.get_serializer(new_transaction).data, status=status.HTTP_201_CREATED
+        )

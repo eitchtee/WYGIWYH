@@ -15,6 +15,7 @@ from apps.transactions.models import (
     TransactionTag,
     TransactionEntity,
     InstallmentPlan,
+    QuickTransaction,
     RecurringTransaction,
 )
 
@@ -717,3 +718,41 @@ class InstallmentRecurringIsolationTests(TestCase):
         self.assertTrue(
             RecurringTransaction.all_objects.filter(id=self.user2_recurring.id).exists()
         )
+
+    def test_user_cannot_reach_other_users_quick_transactions(self):
+        quick = QuickTransaction.all_objects.create(
+            name="User2 Quick",
+            account=self.user2_account,
+            type="EX",
+            amount=Decimal("5"),
+            owner=self.user2,
+        )
+        url = f"/api/quick-transactions/{quick.id}/"
+
+        self.assertEqual(self.client1.get("/api/quick-transactions/").data["results"], [])
+        self.assertIn(self.client1.get(url).status_code, ACCESS_DENIED_CODES)
+        self.assertIn(
+            self.client1.patch(url, {"name": "Hacked"}).status_code, ACCESS_DENIED_CODES
+        )
+        self.assertIn(self.client1.delete(url).status_code, ACCESS_DENIED_CODES)
+        self.assertIn(self.client1.post(f"{url}use/").status_code, ACCESS_DENIED_CODES)
+
+        quick.refresh_from_db()
+        self.assertEqual(quick.name, "User2 Quick")
+        self.assertFalse(
+            Transaction.userless_all_objects.filter(account=self.user2_account).exists()
+        )
+
+    def test_user_cannot_save_quick_transaction_in_other_users_account(self):
+        own = {"name": "Mine", "account": self.user1_account.id, "type": "EX", "amount": "5"}
+        for data, field in (
+            ({"account": self.user2_account.id}, "account"),
+            ({"type": "TR", "to_account": self.user2_account.id}, "to_account"),
+        ):
+            with self.subTest(field):
+                response = self.client1.post(
+                    "/api/quick-transactions/", {**own, **data}, format="json"
+                )
+
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn(field, response.data)
