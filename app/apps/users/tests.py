@@ -10,6 +10,7 @@ from django.contrib.auth.models import Permission
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
+from rest_framework.authtoken.models import Token
 
 from apps.users.models import APIToken
 
@@ -317,3 +318,39 @@ class LocalLoginDisabledTests(TestCase):
 
         self.assertTrue(member.has_perm("accounts.view_account"))
         self.assertFalse(member.has_perm("accounts.delete_account"))
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+        },
+    }
+)
+class UserAdminLookupTests(TestCase):
+    def test_view_only_staff_cannot_probe_auth_tokens(self):
+        superuser = get_user_model().objects.create_superuser(
+            email="admin@example.com", password="test-password"
+        )
+        Token.objects.create(user=superuser, key="3231" + "0" * 36)
+        staff = get_user_model().objects.create_user(
+            email="staff@example.com", password="test-password", is_staff=True
+        )
+        staff.user_permissions.add(
+            Permission.objects.get(
+                content_type__app_label="users", codename="view_user"
+            )
+        )
+        self.client.force_login(staff)
+        url = reverse("admin:users_user_changelist")
+
+        self.assertContains(self.client.get(url), "admin@example.com")
+        for lookup in (
+            "auth_token__key__startswith",
+            "auth_token__pk__startswith",
+            "auth_token__gt",
+        ):
+            with self.subTest(lookup=lookup):
+                response = self.client.get(url, {lookup: "3231"})
+                self.assertEqual(response.status_code, 400)
