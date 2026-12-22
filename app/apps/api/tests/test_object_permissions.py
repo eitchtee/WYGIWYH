@@ -110,6 +110,74 @@ class SharedObjectAPIPermissionTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
         self.assertTrue(DCAEntry.objects.filter(pk=entry.pk).exists())
 
+    def _strategy(self, owner, visibility="private"):
+        return DCAStrategy.all_objects.create(
+            name="Strategy",
+            owner=owner,
+            visibility=visibility,
+            target_currency=self.currency,
+            payment_currency=self.currency,
+        )
+
+    def _visible_strategies(self):
+        shared = self._strategy(self.owner)
+        shared.shared_with.add(self.attacker)
+        return {"shared": shared, "public": self._strategy(self.owner, "public")}
+
+    @staticmethod
+    def _entry_payload(strategy):
+        return {
+            "strategy": strategy.id,
+            "date": "2025-01-01",
+            "amount_paid": "100",
+            "amount_received": "1",
+        }
+
+    def test_cannot_add_entry_to_visible_strategy(self):
+        for name, strategy in self._visible_strategies().items():
+            with self.subTest(name):
+                response = self.api.post(
+                    "/api/dca/entries/", self._entry_payload(strategy), format="json"
+                )
+
+                self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+                self.assertFalse(strategy.entries.exists())
+
+    def test_cannot_move_own_entry_into_visible_strategy(self):
+        own = self._strategy(self.attacker)
+        for name, strategy in self._visible_strategies().items():
+            for method, payload in (
+                ("patch", {"strategy": strategy.id}),
+                ("put", self._entry_payload(strategy)),
+            ):
+                with self.subTest(name, method=method):
+                    entry = DCAEntry.objects.create(
+                        strategy=own,
+                        date=date(2025, 1, 1),
+                        amount_paid=Decimal("5"),
+                        amount_received=Decimal("1"),
+                    )
+
+                    response = getattr(self.api, method)(
+                        f"/api/dca/entries/{entry.id}/", payload, format="json"
+                    )
+
+                    self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+                    entry.refresh_from_db()
+                    self.assertEqual(entry.strategy, own)
+
+    def test_can_add_entry_to_own_and_unowned_strategies(self):
+        for name, owner in (("own", self.attacker), ("unowned", None)):
+            with self.subTest(name):
+                strategy = self._strategy(owner)
+
+                response = self.api.post(
+                    "/api/dca/entries/", self._entry_payload(strategy), format="json"
+                )
+
+                self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+                self.assertEqual(strategy.entries.count(), 1)
+
     def test_reads_of_shared_objects_still_work(self):
         account = Account.all_objects.create(
             name="Public account",
