@@ -429,8 +429,11 @@ $breakpoints: (
         display: block;
     }
 
+    // .dropdown-submenu-inline is set by bootstrap.js when the flyout would not fit
     @include media-breakpoint-up(md) {
-        > .dropdown-submenu-content {
+        &:not(.dropdown-submenu-inline) > .dropdown-submenu-content {
+            display: block;
+            visibility: hidden;
             position: absolute;
             top: calc(-1 * (var(--dropdown-padding-y) + var(--dropdown-border-width)));
             left: 100%;
@@ -446,16 +449,14 @@ $breakpoints: (
             box-shadow: var(--dropdown-box-shadow);
             // Delay hiding: moving the pointer diagonally into the flyout crosses the
             // items below the parent, and the delay keeps it open long enough to reach it.
-            // Delaying display (not visibility) keeps the flyout inheriting the menu's
-            // visibility, so it still disappears together with the main menu.
-            transition-property: display;
-            transition-duration: 0s;
-            transition-delay: 300ms;
-            transition-behavior: allow-discrete;
+            // Delaying visibility, not display: browsers ignore the pointer on an element
+            // that is transitioning to display: none, so the flyout couldn't be reached.
+            transition: visibility 0s 500ms;
         }
 
-        &:hover > .dropdown-submenu-content,
-        &:focus-within > .dropdown-submenu-content {
+        &:not(.dropdown-submenu-inline):hover > .dropdown-submenu-content,
+        &:not(.dropdown-submenu-inline):focus-within > .dropdown-submenu-content {
+            visibility: inherit; // not visible, so it still disappears with the main menu
             transition-delay: 0s;
         }
     }
