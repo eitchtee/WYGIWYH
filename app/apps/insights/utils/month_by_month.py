@@ -83,6 +83,29 @@ def get_month_by_month_data(year=None, group_by="categories"):
             "grand_total": {"currencies": {}},
         }
 
+    amounts = {
+        "expense_total": Coalesce(
+            Sum(
+                Case(
+                    When(type=Transaction.Type.EXPENSE, then="amount"),
+                    default=Value(0),
+                    output_field=models.DecimalField(),
+                )
+            ),
+            Decimal("0"),
+        ),
+        "income_total": Coalesce(
+            Sum(
+                Case(
+                    When(type=Transaction.Type.INCOME, then="amount"),
+                    default=Value(0),
+                    output_field=models.DecimalField(),
+                )
+            ),
+            Decimal("0"),
+        ),
+    }
+
     # Aggregate by group, month, and currency
     metrics = (
         transactions.values(
@@ -97,28 +120,7 @@ def get_month_by_month_data(year=None, group_by="categories"):
             "account__currency__suffix",
             exchange_currency_id=shown_exchange_currency("account__currency__"),
         )
-        .annotate(
-            expense_total=Coalesce(
-                Sum(
-                    Case(
-                        When(type=Transaction.Type.EXPENSE, then="amount"),
-                        default=Value(0),
-                        output_field=models.DecimalField(),
-                    )
-                ),
-                Decimal("0"),
-            ),
-            income_total=Coalesce(
-                Sum(
-                    Case(
-                        When(type=Transaction.Type.INCOME, then="amount"),
-                        default=Value(0),
-                        output_field=models.DecimalField(),
-                    )
-                ),
-                Decimal("0"),
-            ),
-        )
+        .annotate(**amounts)
         .order_by(name_field, "reference_date__month")
     )
 
@@ -219,25 +221,36 @@ def get_month_by_month_data(year=None, group_by="categories"):
             "final_total"
         ] += final_total
 
-        # Accumulate month total (across all items for this month)
-        if month not in result["month_totals"]:
-            result["month_totals"][month] = {"currencies": {}}
-        if currency_id not in result["month_totals"][month]["currencies"]:
-            result["month_totals"][month]["currencies"][currency_id] = {
-                "currency": currency_data["currency"].copy(),
-                "final_total": Decimal("0"),
-            }
-        result["month_totals"][month]["currencies"][currency_id]["final_total"] += (
-            final_total
-        )
+        # Make room for this currency in the month total and the grand total
+        for total in (
+            result["month_totals"].setdefault(month, {"currencies": {}}),
+            result["grand_total"],
+        ):
+            total["currencies"].setdefault(
+                currency_id,
+                {
+                    "currency": currency_data["currency"].copy(),
+                    "final_total": Decimal("0"),
+                },
+            )
 
-        # Accumulate grand total
-        if currency_id not in result["grand_total"]["currencies"]:
-            result["grand_total"]["currencies"][currency_id] = {
-                "currency": currency_data["currency"].copy(),
-                "final_total": Decimal("0"),
-            }
-        result["grand_total"]["currencies"][currency_id]["final_total"] += final_total
+    # Totals are summed on their own: a transaction with several tags or entities
+    # is in several items, so adding the items up would count it more than once
+    totals = (
+        transactions.values("reference_date__month", "account__currency")
+        .annotate(**amounts)
+        .order_by()
+    )
+
+    for metric in totals:
+        currency_id = metric["account__currency"]
+        final_total = metric["income_total"] - metric["expense_total"]
+
+        for total in (
+            result["month_totals"][metric["reference_date__month"]],
+            result["grand_total"],
+        ):
+            total["currencies"][currency_id]["final_total"] += final_total
 
     # Add currency conversion for item totals
     for item_key, item_data in result["items"].items():
