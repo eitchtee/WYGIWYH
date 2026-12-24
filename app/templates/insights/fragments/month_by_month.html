@@ -45,35 +45,34 @@
     </div>
   </div>
 
-  {% if data.items %}
+  {% if data.available_years %}
     <div class="card bg-base-100 card-border">
       <div class="card-body">
         {# Year dropdown - left aligned #}
-        {% if data.available_years %}
-          <div class="mb-4">
-            <div>
-              <button class="btn btn-ghost" type="button"
-                      data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="fa-solid fa-calendar fa-fw me-1"></i>
-                {{ selected_year }}
-                <i class="fa-solid fa-chevron-down fa-fw ms-1"></i>
-              </button>
-              <ul class="dropdown-menu menu">
-                {% for year in data.available_years %}
-                  <li>
-                    <button class="{% if year == selected_year %}menu-active{% endif %}" type="button"
-                            _="on click remove .menu-active from <li > button/> in the closest <ul/>
-                              then add .menu-active to me
-                              then set the value of #year-selector to '{{ year }}'
-                              then trigger change on #year-selector">
-                      {{ year }}
-                    </button>
-                  </li>
-                {% endfor %}
-              </ul>
-            </div>
+        <div class="mb-4">
+          <div>
+            <button class="btn btn-ghost" type="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-calendar fa-fw me-1"></i>
+              {{ selected_year }}
+              <i class="fa-solid fa-chevron-down fa-fw ms-1"></i>
+            </button>
+            <ul class="dropdown-menu menu">
+              {% for year in data.available_years %}
+                <li>
+                  <button class="{% if year == selected_year %}menu-active{% endif %}" type="button"
+                          _="on click remove .menu-active from <li > button/> in the closest <ul/>
+                            then add .menu-active to me
+                            then set the value of #year-selector to '{{ year }}'
+                            then trigger change on #year-selector">
+                    {{ year }}
+                  </button>
+                </li>
+              {% endfor %}
+            </ul>
           </div>
-        {% endif %}
+        </div>
+        {% if data.items %}
         <div class="overflow-x-auto">
 
           <table class="table">
@@ -247,6 +246,9 @@
             </tfoot>
           </table>
         </div>
+        {% else %}
+          <c-msg.empty title="{% translate 'No transactions for this year' %}"></c-msg.empty>
+        {% endif %}
       </div>
     </div>
   {% else %}

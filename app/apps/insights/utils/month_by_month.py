@@ -12,11 +12,12 @@ from apps.currencies.utils.display import shown_exchange_currency
 from apps.transactions.models import Transaction
 
 
-def get_month_by_month_data(year=None, group_by="categories"):
+def get_month_by_month_data(user, year=None, group_by="categories"):
     """
     Aggregate transaction totals by month for a specific year, grouped by categories, tags, or entities.
 
     Args:
+        user: Accounts this user has untracked are left out
         year: The year to filter transactions (defaults to current year)
         group_by: One of "categories", "tags", or "entities"
 
@@ -44,10 +45,14 @@ def get_month_by_month_data(year=None, group_by="categories"):
         year = timezone.localdate(timezone.now()).year
 
     # Base queryset - all paid transactions, non-muted
-    transactions = Transaction.objects.filter(
-        is_paid=True,
-        account__is_archived=False,
-    ).exclude(account__currency__is_archived=True)
+    transactions = (
+        Transaction.objects.filter(
+            is_paid=True,
+            account__is_archived=False,
+        )
+        .exclude(account__currency__is_archived=True)
+        .exclude(account__in=user.untracked_accounts.all())
+    )
 
     # Get available years for the selector
     available_years = list(

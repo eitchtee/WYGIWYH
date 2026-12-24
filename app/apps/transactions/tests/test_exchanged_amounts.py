@@ -153,8 +153,8 @@ class TotalsExchangedAmountTests(ExchangedAmountsTestBase):
 
     def test_insights_hide_it(self):
         def exchanged_totals():
-            month_data = get_month_by_month_data(year=2026)
-            year_data = get_year_by_year_data()
+            month_data = get_month_by_month_data(self.user, year=2026)
+            year_data = get_year_by_year_data(self.user)
             return [
                 month_data["grand_total"]["currencies"][self.eur.id],
                 month_data["month_totals"][3]["currencies"][self.eur.id],
