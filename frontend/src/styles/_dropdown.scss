@@ -447,17 +447,21 @@ $breakpoints: (
             border: var(--dropdown-border-width) solid var(--dropdown-border-color);
             border-radius: var(--dropdown-border-radius);
             box-shadow: var(--dropdown-box-shadow);
-            // Delay hiding: moving the pointer diagonally into the flyout crosses the
-            // items below the parent, and the delay keeps it open long enough to reach it.
-            // Delaying visibility, not display: browsers ignore the pointer on an element
-            // that is transitioning to display: none, so the flyout couldn't be reached.
+            transition: none;
+        }
+
+        // Delay hiding: moving the pointer diagonally into the flyout crosses the
+        // items below the parent, and the delay keeps it open long enough to reach it.
+        // Delaying visibility, not display: browsers ignore the pointer on an element
+        // that is transitioning to display: none, so the flyout couldn't be reached.
+        // Only while the pointer is in the menu, or the flyout would outlive it.
+        .dropdown-menu:hover > &:not(.dropdown-submenu-inline, :hover, :focus-within) > .dropdown-submenu-content {
             transition: visibility 0s 500ms;
         }
 
         &:not(.dropdown-submenu-inline):hover > .dropdown-submenu-content,
         &:not(.dropdown-submenu-inline):focus-within > .dropdown-submenu-content {
             visibility: inherit; // not visible, so it still disappears with the main menu
-            transition-delay: 0s;
         }
     }
 }
