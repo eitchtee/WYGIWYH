@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-24 14:23+0000\n"
-"PO-Revision-Date: 2026-11-21 21:58+0000\n"
+"PO-Revision-Date: 2026-12-24 14:35+0000\n"
 "Last-Translator: Herculino Trotta <netotrotta@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translations.herculino.com/"
 "projects/wygiwyh/app/pt_BR/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: apps/accounts/forms.py:33
 msgid "Group name"
@@ -534,10 +534,8 @@ msgid "Either 'date' or 'reference_date' must be provided."
 msgstr "É necessário fornecer “date” ou “reference_date”."
 
 #: apps/api/serializers/transactions.py:365
-#, fuzzy
-#| msgid "A user with this email address already exists."
 msgid "A quick transaction with this name already exists."
-msgstr "Já existe um usuário com esse endereço de e-mail."
+msgstr "Já existe uma transação rápida com esse nome."
 
 #: apps/api/serializers/transactions.py:376 apps/dca/forms.py:322
 #: apps/transactions/forms.py:866 apps/transactions/models.py:1111
@@ -1414,10 +1412,8 @@ msgid "Split Expenses"
 msgstr "Divisão de despesas"
 
 #: apps/export_app/forms.py:102
-#, fuzzy
-#| msgid "Includes the providers' API keys"
 msgid "Includes the events' share links"
-msgstr "Inclui as chaves de API dos provedores"
+msgstr "Inclui os links de compartilhamento dos eventos"
 
 #: apps/export_app/forms.py:108 apps/export_app/forms.py:164
 #: templates/import_app/fragments/profiles/list.html:21
@@ -1830,10 +1826,8 @@ msgid "Set Values"
 msgstr "Definir valores"
 
 #: apps/rules/forms.py:428
-#, fuzzy
-#| msgid "Runs"
 msgid "Run"
-msgstr "Importações"
+msgstr "Executar"
 
 #: apps/rules/forms.py:437 apps/rules/forms.py:472 apps/rules/forms.py:507
 #: apps/splits/forms.py:407 apps/splits/models.py:485
@@ -1941,7 +1935,7 @@ msgstr "Ação de atualizar ou criar transação"
 
 #: apps/rules/views.py:110
 msgid "A run is already waiting to start, try again later"
-msgstr ""
+msgstr "Já há uma execução aguardando para iniciar, tente novamente mais tarde"
 
 #: apps/rules/views.py:182
 msgid "Rule deactivated successfully"
@@ -4249,7 +4243,7 @@ msgstr ""
 #: templates/import_app/fragments/runs/list.html:129
 #: templates/rules/fragments/runs/list.html:25
 msgid "No runs yet"
-msgstr "Nenhuma importação ainda"
+msgstr "Nenhuma execução ainda"
 
 #: templates/import_app/fragments/runs/log.html:5
 msgid "Logs for"
@@ -5253,15 +5247,13 @@ msgstr "Nenhuma transação recorrente"
 #: templates/rules/fragments/runs/detail.html:19
 #: templates/rules/fragments/runs/list.html:4
 msgid "Run history"
-msgstr ""
+msgstr "Histórico de execuções"
 
 #: templates/rules/fragments/list.html:27
 #: templates/rules/fragments/list.html:57 templates/rules/fragments/run.html:5
 #: templates/rules/fragments/transaction_rule/view.html:118
-#, fuzzy
-#| msgid "No late transactions"
 msgid "Run on all transactions"
-msgstr "Nenhuma transação atrasada"
+msgstr "Executar em todas as transações"
 
 #: templates/rules/fragments/list.html:50
 msgid "View"
@@ -5293,99 +5285,97 @@ msgid_plural ""
 "The selected rules will be applied to all %(count)s transactions, old and "
 "new."
 msgstr[0] ""
+"As regras selecionadas serão aplicadas a %(count)s transação, antiga ou nova."
 msgstr[1] ""
+"As regras selecionadas serão aplicadas a todas as %(count)s transações, "
+"antigas e novas."
 
 #: templates/rules/fragments/run.html:13
 msgid "This changes your data and can't be undone."
-msgstr ""
+msgstr "Isso altera seus dados e não pode ser desfeito."
 
 #: templates/rules/fragments/run.html:17
 msgid ""
 "This includes transactions in shared and public accounts you have access to."
 msgstr ""
+"Isso inclui transações em contas compartilhadas e públicas às quais você tem "
+"acesso."
 
 #: templates/rules/fragments/run.html:18
 msgid "Inactive rules also run if you select them."
-msgstr ""
+msgstr "Regras inativas também são executadas se você as selecionar."
 
 #: templates/rules/fragments/run.html:19
 msgid ""
 "is_on_create, is_on_update and is_on_delete are all False, and old_ values "
 "are not available."
 msgstr ""
+"is_on_create, is_on_update e is_on_delete são todos False, e os valores old_ "
+"não estão disponíveis."
 
 #: templates/rules/fragments/run.html:20
 msgid "Update or create actions can create duplicates if run more than once."
 msgstr ""
+"Ações de atualizar ou criar podem gerar duplicatas se executadas mais de uma "
+"vez."
 
 #: templates/rules/fragments/runs/detail.html:4
-#, fuzzy
-#| msgid "Rule"
 msgid "Rule run"
-msgstr "Regra"
+msgstr "Execução de regras"
 
 #: templates/rules/fragments/runs/list.html:20
 #: templates/rules/fragments/runs/progress.html:26
 #: templates/rules/fragments/runs/progress.html:51
 msgid "Applied"
-msgstr ""
+msgstr "Aplicadas"
 
 #: templates/rules/fragments/runs/progress.html:5
 #, python-format
 msgid "%(processed)s of %(total)s transactions"
-msgstr ""
+msgstr "%(processed)s de %(total)s transações"
 
 #: templates/rules/fragments/runs/progress.html:9
 msgid "Progress"
-msgstr ""
+msgstr "Progresso"
 
 #: templates/rules/fragments/runs/progress.html:14
 msgid "Waiting for the background worker to start this run."
-msgstr ""
+msgstr "Aguardando o processo em segundo plano iniciar esta execução."
 
 #: templates/rules/fragments/runs/progress.html:17
-#, fuzzy
-#| msgid ""
-#| "There was an error restoring your data. Check the logs for more details."
 msgid "The run stopped before finishing. Check the server logs for details."
 msgstr ""
-"Ocorreu um erro ao restaurar seus dados. Verifique o log para obter mais "
-"detalhes."
+"A execução parou antes de terminar. Verifique os logs do servidor para obter "
+"mais detalhes."
 
 #: templates/rules/fragments/runs/progress.html:21
 msgid "You can close this panel, the run continues in the background."
-msgstr ""
+msgstr "Você pode fechar este painel, a execução continua em segundo plano."
 
 #: templates/rules/fragments/runs/progress.html:34
-#, fuzzy
-#| msgid "Auto-match"
 msgid "No match"
-msgstr "Correspondência automática"
+msgstr "Sem correspondência"
 
 #: templates/rules/fragments/runs/progress.html:39
-#, fuzzy
-#| msgid "Skipped Items"
 msgid "Skipped"
-msgstr "Itens Pulados"
+msgstr "Puladas"
 
 #: templates/rules/fragments/runs/progress.html:45
 msgid "Results by rule"
-msgstr ""
+msgstr "Resultados por regra"
 
 #: templates/rules/fragments/runs/progress.html:68
-#, fuzzy
-#| msgid "Error"
 msgid "Errors"
-msgstr "Erro"
+msgstr "Erros"
 
 #: templates/rules/fragments/runs/progress.html:70
 msgid "A rule that failed made no changes to that transaction."
-msgstr ""
+msgstr "Uma regra que falhou não fez nenhuma alteração naquela transação."
 
 #: templates/rules/fragments/runs/progress.html:72
 #, python-format
 msgid "Only the first %(limit)s errors are listed."
-msgstr ""
+msgstr "Somente os primeiros %(limit)s erros são listados."
 
 #: templates/rules/fragments/transaction_rule/add.html:5
 msgid "Add transaction rule"
