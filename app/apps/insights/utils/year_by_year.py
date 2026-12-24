@@ -32,11 +32,11 @@ def get_year_by_year_data(group_by="categories"):
                 },
                 ...
             },
-            "year_totals": {  # Sum across all items for each year
+            "year_totals": {  # Each transaction counted once per year
                 2025: {"currencies": {...}},
                 ...
             },
-            "grand_total": {"currencies": {...}}  # Sum of everything
+            "grand_total": {"currencies": {...}}  # Each transaction counted once
         }
     """
     # Base queryset - all paid transactions, non-muted
@@ -72,6 +72,29 @@ def get_year_by_year_data(group_by="categories"):
             "grand_total": {"currencies": {}},
         }
 
+    amounts = {
+        "expense_total": Coalesce(
+            Sum(
+                Case(
+                    When(type=Transaction.Type.EXPENSE, then="amount"),
+                    default=Value(0),
+                    output_field=models.DecimalField(),
+                )
+            ),
+            Decimal("0"),
+        ),
+        "income_total": Coalesce(
+            Sum(
+                Case(
+                    When(type=Transaction.Type.INCOME, then="amount"),
+                    default=Value(0),
+                    output_field=models.DecimalField(),
+                )
+            ),
+            Decimal("0"),
+        ),
+    }
+
     # Aggregate by group, year, and currency
     metrics = (
         transactions.values(
@@ -86,28 +109,7 @@ def get_year_by_year_data(group_by="categories"):
             "account__currency__suffix",
             exchange_currency_id=shown_exchange_currency("account__currency__"),
         )
-        .annotate(
-            expense_total=Coalesce(
-                Sum(
-                    Case(
-                        When(type=Transaction.Type.EXPENSE, then="amount"),
-                        default=Value(0),
-                        output_field=models.DecimalField(),
-                    )
-                ),
-                Decimal("0"),
-            ),
-            income_total=Coalesce(
-                Sum(
-                    Case(
-                        When(type=Transaction.Type.INCOME, then="amount"),
-                        default=Value(0),
-                        output_field=models.DecimalField(),
-                    )
-                ),
-                Decimal("0"),
-            ),
-        )
+        .annotate(**amounts)
         .order_by(name_field, "-reference_date__year")
     )
 
@@ -115,8 +117,8 @@ def get_year_by_year_data(group_by="categories"):
     result = {
         "years": years,
         "items": OrderedDict(),
-        "year_totals": {},  # Totals per year across all items
-        "grand_total": {"currencies": {}},  # Grand total across everything
+        "year_totals": {},  # Totals per year
+        "grand_total": {"currencies": {}},  # Grand total across all years
     }
 
     # Store currency info for later use in totals
@@ -206,25 +208,36 @@ def get_year_by_year_data(group_by="categories"):
             "final_total"
         ] += final_total
 
-        # Accumulate year total (across all items for this year)
-        if year not in result["year_totals"]:
-            result["year_totals"][year] = {"currencies": {}}
-        if currency_id not in result["year_totals"][year]["currencies"]:
-            result["year_totals"][year]["currencies"][currency_id] = {
-                "currency": currency_data["currency"].copy(),
-                "final_total": Decimal("0"),
-            }
-        result["year_totals"][year]["currencies"][currency_id]["final_total"] += (
-            final_total
-        )
+        # Make room for this currency in the year total and the grand total
+        for total in (
+            result["year_totals"].setdefault(year, {"currencies": {}}),
+            result["grand_total"],
+        ):
+            total["currencies"].setdefault(
+                currency_id,
+                {
+                    "currency": currency_data["currency"].copy(),
+                    "final_total": Decimal("0"),
+                },
+            )
 
-        # Accumulate grand total
-        if currency_id not in result["grand_total"]["currencies"]:
-            result["grand_total"]["currencies"][currency_id] = {
-                "currency": currency_data["currency"].copy(),
-                "final_total": Decimal("0"),
-            }
-        result["grand_total"]["currencies"][currency_id]["final_total"] += final_total
+    # Totals are summed on their own: a transaction with several tags or entities
+    # is in several items, so adding the items up would count it more than once
+    totals = (
+        transactions.values("reference_date__year", "account__currency")
+        .annotate(**amounts)
+        .order_by()
+    )
+
+    for metric in totals:
+        currency_id = metric["account__currency"]
+        final_total = metric["income_total"] - metric["expense_total"]
+
+        for total in (
+            result["year_totals"][metric["reference_date__year"]],
+            result["grand_total"],
+        ):
+            total["currencies"][currency_id]["final_total"] += final_total
 
     # Add currency conversion for item totals
     for item_key, item_data in result["items"].items():

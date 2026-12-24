@@ -87,6 +87,11 @@
                   {% else %}
                     {% trans 'Entity' %}
                   {% endif %}
+                  {% if group_by != "categories" %}
+                    <c-ui.help-icon
+                        content="{% trans 'Transaction amounts associated with multiple tags or entities will be counted once for each one of them' %}"
+                        icon="fa-solid fa-circle-exclamation"></c-ui.help-icon>
+                  {% endif %}
                 </th>
                 <th scope="col" class="font-bold">{% trans 'Total' %}</th>
                 {% for month in data.months %}
