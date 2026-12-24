@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 14:21+0000\n"
+"POT-Creation-Date: 2026-12-24 14:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1515,8 +1515,8 @@ msgstr ""
 #: apps/insights/forms.py:118 apps/insights/utils/sankey.py:36
 #: apps/insights/utils/sankey.py:167 apps/insights/views.py:45
 #: apps/transactions/filters.py:307
-#: templates/insights/fragments/month_by_month.html:119
-#: templates/insights/fragments/year_by_year.html:73
+#: templates/insights/fragments/month_by_month.html:124
+#: templates/insights/fragments/year_by_year.html:78
 msgid "Uncategorized"
 msgstr ""
 
@@ -1572,8 +1572,8 @@ msgid "Tag"
 msgstr ""
 
 #: apps/insights/views.py:52 apps/transactions/filters.py:316
-#: templates/insights/fragments/month_by_month.html:121
-#: templates/insights/fragments/year_by_year.html:75
+#: templates/insights/fragments/month_by_month.html:126
+#: templates/insights/fragments/year_by_year.html:80
 msgid "Untagged"
 msgstr ""
 
@@ -1589,8 +1589,8 @@ msgid "Entity"
 msgstr ""
 
 #: apps/insights/views.py:59 apps/transactions/filters.py:324
-#: templates/insights/fragments/month_by_month.html:123
-#: templates/insights/fragments/year_by_year.html:77
+#: templates/insights/fragments/month_by_month.html:128
+#: templates/insights/fragments/year_by_year.html:82
 msgid "No entity"
 msgstr ""
 
@@ -4329,67 +4329,75 @@ msgstr ""
 msgid "No recent transactions"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:91
-#: templates/insights/fragments/month_by_month.html:186
+#: templates/insights/fragments/month_by_month.html:92
+#: templates/insights/fragments/overview/index.html:63
+#: templates/insights/fragments/year_by_year.html:60
+msgid ""
+"Transaction amounts associated with multiple tags or entities will be "
+"counted once for each one of them"
+msgstr ""
+
+#: templates/insights/fragments/month_by_month.html:96
+#: templates/insights/fragments/month_by_month.html:191
 #: templates/insights/fragments/overview/_results.html:14
 #: templates/insights/fragments/overview/_results.html:173
-#: templates/insights/fragments/year_by_year.html:59
-#: templates/insights/fragments/year_by_year.html:140
+#: templates/insights/fragments/year_by_year.html:64
+#: templates/insights/fragments/year_by_year.html:145
 #: templates/investment_classes/fragments/list.html:65
 #: templates/monthly_overview/fragments/monthly_summary.html:168
 #: templates/transactions/widgets/sub_transactions.html:55
 msgid "Total"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:94
+#: templates/insights/fragments/month_by_month.html:99
 msgid "Jan"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:95
+#: templates/insights/fragments/month_by_month.html:100
 msgid "Feb"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:96
+#: templates/insights/fragments/month_by_month.html:101
 msgid "Mar"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:97
+#: templates/insights/fragments/month_by_month.html:102
 msgid "Apr"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:98
+#: templates/insights/fragments/month_by_month.html:103
 msgid "May"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:99
+#: templates/insights/fragments/month_by_month.html:104
 msgid "Jun"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:100
+#: templates/insights/fragments/month_by_month.html:105
 msgid "Jul"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:101
+#: templates/insights/fragments/month_by_month.html:106
 msgid "Aug"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:102
+#: templates/insights/fragments/month_by_month.html:107
 msgid "Sep"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:103
+#: templates/insights/fragments/month_by_month.html:108
 msgid "Oct"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:104
+#: templates/insights/fragments/month_by_month.html:109
 msgid "Nov"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:105
+#: templates/insights/fragments/month_by_month.html:110
 msgid "Dec"
 msgstr ""
 
-#: templates/insights/fragments/month_by_month.html:248
+#: templates/insights/fragments/month_by_month.html:253
 msgid "No transactions for this year"
 msgstr ""
 
@@ -4411,12 +4419,6 @@ msgstr ""
 msgid "Drag to reorder, or use the left and right arrow keys"
 msgstr ""
 
-#: templates/insights/fragments/overview/index.html:63
-msgid ""
-"Transaction amounts associated with multiple tags or entities will be "
-"counted once for each one of them"
-msgstr ""
-
 #: templates/insights/fragments/overview/index.html:72
 #: templates/net_worth/net_worth.html:29 templates/net_worth/net_worth.html:33
 msgid "Current"
@@ -4426,7 +4428,7 @@ msgstr ""
 msgid "Final total"
 msgstr ""
 
-#: templates/insights/fragments/year_by_year.html:202
+#: templates/insights/fragments/year_by_year.html:207
 msgid "No transactions"
 msgstr ""
 
