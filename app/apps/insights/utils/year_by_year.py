@@ -11,11 +11,12 @@ from apps.currencies.utils.display import shown_exchange_currency
 from apps.transactions.models import Transaction
 
 
-def get_year_by_year_data(group_by="categories"):
+def get_year_by_year_data(user, group_by="categories"):
     """
     Aggregate transaction totals by year for categories, tags, or entities.
 
     Args:
+        user: Accounts this user has untracked are left out
         group_by: One of "categories", "tags", or "entities"
 
     Returns:
@@ -40,10 +41,14 @@ def get_year_by_year_data(group_by="categories"):
         }
     """
     # Base queryset - all paid transactions, non-muted
-    transactions = Transaction.objects.filter(
-        is_paid=True,
-        account__is_archived=False,
-    ).exclude(account__currency__is_archived=True)
+    transactions = (
+        Transaction.objects.filter(
+            is_paid=True,
+            account__is_archived=False,
+        )
+        .exclude(account__currency__is_archived=True)
+        .exclude(account__in=user.untracked_accounts.all())
+    )
 
     # Define grouping fields based on group_by parameter
     if group_by == "tags":

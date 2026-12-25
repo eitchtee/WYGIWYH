@@ -413,7 +413,7 @@ def year_by_year(request):
     if group_by not in ("categories", "tags", "entities"):
         group_by = "categories"
 
-    data = get_year_by_year_data(group_by=group_by)
+    data = get_year_by_year_data(request.user, group_by=group_by)
 
     return render(
         request,
@@ -454,7 +454,7 @@ def month_by_month(request):
     if group_by not in ("categories", "tags", "entities"):
         group_by = "categories"
 
-    data = get_month_by_month_data(year=year, group_by=group_by)
+    data = get_month_by_month_data(request.user, year=year, group_by=group_by)
 
     return render(
         request,
