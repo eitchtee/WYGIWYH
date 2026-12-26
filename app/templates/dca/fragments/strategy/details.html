@@ -94,20 +94,28 @@
                           :decimal_places="entry.strategy.payment_currency.decimal_places"></c-amount.display>
                     </td>
                     <td>
+                      {% with current_value=entry.current_value %}
+                      {% if current_value is not None %}
                       <c-amount.display
-                          :amount="entry.current_value"
+                          :amount="current_value"
                           :prefix="entry.strategy.payment_currency.prefix"
                           :suffix="entry.strategy.payment_currency.suffix"
                           :decimal_places="entry.strategy.payment_currency.decimal_places"></c-amount.display>
+                      {% else %}-{% endif %}
+                      {% endwith %}
                     </td>
                     <td>
-                      {% if entry.profit_loss_percentage > 0 %}
+                      {% with percentage=entry.profit_loss_percentage %}
+                      {% if percentage is None %}
+                        -
+                      {% elif percentage > 0 %}
                         <span class="badge badge-success"><i
-                            class="fa-solid fa-up-long"></i>{{ entry.profit_loss_percentage|floatformat:"2g" }}%</span>
-                      {% elif entry.profit_loss_percentage < 0 %}
+                            class="fa-solid fa-up-long"></i>{{ percentage|floatformat:"2g" }}%</span>
+                      {% elif percentage < 0 %}
                         <span class="badge badge-error"><i
-                            class="fa-solid fa-down-long"></i>{{ entry.profit_loss_percentage|floatformat:"2g" }}%</span>
+                            class="fa-solid fa-down-long"></i>{{ percentage|floatformat:"2g" }}%</span>
                       {% endif %}
+                      {% endwith %}
                     </td>
                   </tr>
                 {% endfor %}
@@ -157,11 +165,15 @@
             <div class="card-body">
               <h5 class="card-title">{% trans "Current Total Value" %}</h5>
               <div class="text-base-content">
+                {% with current_total_value=strategy.current_total_value %}
+                {% if current_total_value is not None %}
                 <c-amount.display
-                    :amount="strategy.current_total_value"
+                    :amount="current_total_value"
                     :prefix="strategy.payment_currency.prefix"
                     :suffix="strategy.payment_currency.suffix"
                     :decimal_places="strategy.payment_currency.decimal_places"></c-amount.display>
+                {% else %}-{% endif %}
+                {% endwith %}
               </div>
             </div>
           </div>
@@ -184,15 +196,19 @@
           <div class="card bg-base-100 shadow h-full">
             <div class="card-body">
               <h5 class="card-title">{% trans "Total P/L" %}</h5>
+              {% with total_profit_loss=strategy.total_profit_loss %}
               <div
-                  class="text-base-content {% if strategy.total_profit_loss >= 0 %}text-success{% else %}text-error{% endif %}">
+                  class="text-base-content {% if total_profit_loss >= 0 %}text-success{% elif total_profit_loss is not None %}text-error{% endif %}">
+                {% if total_profit_loss is not None %}
                 <c-amount.display
-                    :amount="strategy.total_profit_loss"
+                    :amount="total_profit_loss"
                     :prefix="strategy.payment_currency.prefix"
                     :suffix="strategy.payment_currency.suffix"
                     :decimal_places="strategy.payment_currency.decimal_places">
                 </c-amount.display>
+                {% else %}-{% endif %}
               </div>
+              {% endwith %}
             </div>
           </div>
         </div>
@@ -200,10 +216,12 @@
           <div class="card bg-base-100 shadow h-full">
             <div class="card-body">
               <h5 class="card-title">{% trans "Total % P/L" %}</h5>
+              {% with percentage=strategy.total_profit_loss_percentage %}
               <div
-                  class="text-base-content {% if strategy.total_profit_loss >= 0 %}text-success{% else %}text-error{% endif %}">
-                {{ strategy.total_profit_loss_percentage|floatformat:2 }}%
+                  class="text-base-content {% if percentage >= 0 %}text-success{% elif percentage is not None %}text-error{% endif %}">
+                {% if percentage is not None %}{{ percentage|floatformat:2 }}%{% else %}-{% endif %}
               </div>
+              {% endwith %}
             </div>
           </div>
         </div>
@@ -220,7 +238,7 @@
                           label: '{% trans "P/L %" %}',
                           data: [
 
-              {% for entry in entries_data %}{{ entry.profit_loss_percentage|floatformat:"-40u" }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+              {% for entry in entries_data %}{% if entry.profit_loss_percentage is None %}null{% else %}{{ entry.profit_loss_percentage|floatformat:"-40u" }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}],
                           stepped: true,
                           segment: {
                               borderColor: ctx => {
@@ -285,10 +303,11 @@
           </div>
         </div>
       </div>
+      {{ price_comparison_data|json_script:"priceComparisonData" }}
       <div
           _="on htmx:afterSettle from #strategy-details
               set pricectx to #priceChart.getContext('2d')
-              set priceData to {{ price_comparison_data|safe }}
+              set priceData to JSON.parse(#priceComparisonData.textContent)
               js(pricectx, priceData)
                 new Chart(pricectx, {
                             type: 'bar',

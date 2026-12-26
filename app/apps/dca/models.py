@@ -55,18 +55,27 @@ class DCAStrategy(SharedObject):
         return self.entries.count()
 
     def current_total_value(self):
-        """Calculate current total value of all entries"""
-        return sum(entry.current_value() for entry in self.entries.all())
+        """Calculate current total value of all entries, None without an exchange rate"""
+        values = [entry.current_value() for entry in self.entries.all()]
+        if None in values:
+            return None
+        return sum(values)
 
     def total_profit_loss(self):
-        """Calculate total P/L in payment currency"""
-        return self.current_total_value() - self.total_invested()
+        """Calculate total P/L in payment currency, None without an exchange rate"""
+        current_total_value = self.current_total_value()
+        if current_total_value is None:
+            return None
+        return current_total_value - self.total_invested()
 
     def total_profit_loss_percentage(self):
-        """Calculate total P/L percentage"""
+        """Calculate total P/L percentage, None without an exchange rate"""
+        total_profit_loss = self.total_profit_loss()
+        if total_profit_loss is None:
+            return None
         total_invested = self.total_invested()
         if total_invested:
-            return (self.total_profit_loss() / total_invested) * 100
+            return (total_profit_loss / total_invested) * 100
         return Decimal("0")
 
     def investment_frequency_data(self):
@@ -119,13 +128,15 @@ class DCAStrategy(SharedObject):
             # Entry price calculation
             entry_price = entry.amount_paid or 0
 
-            # Current value calculation using exchange rate
-            current_price = entry.current_value() or 0
+            # Current value calculation using exchange rate, None without one
+            current_price = entry.current_value()
 
             labels.append(date(entry.date, "SHORT_DATE_FORMAT"))
             # We use floats here because it's easier to transpose to Django's template
             entry_prices.append(float(entry_price))
-            current_prices.append(float(current_price))
+            current_prices.append(
+                None if current_price is None else float(current_price)
+            )
             amounts_bought.append(float(entry.amount_received))
 
         return {
@@ -198,7 +209,7 @@ class DCAEntry(models.Model):
     def current_value(self):
         """
         Calculate current value of received amount in payment currency
-        using latest exchange rate
+        using latest exchange rate, None without one
         """
         if not self.amount_received:
             return Decimal("0")
@@ -209,14 +220,27 @@ class DCAEntry(models.Model):
             self.strategy.payment_currency,
         )
 
+        # convert() also returns None when both currencies are the same
+        if (
+            amount is None
+            and self.strategy.target_currency_id != self.strategy.payment_currency_id
+        ):
+            return None
+
         return amount or Decimal("0")
 
     def profit_loss(self):
-        """Calculate P/L in payment currency"""
-        return self.current_value() - self.amount_paid
+        """Calculate P/L in payment currency, None without an exchange rate"""
+        current_value = self.current_value()
+        if current_value is None:
+            return None
+        return current_value - self.amount_paid
 
     def profit_loss_percentage(self):
-        """Calculate P/L percentage"""
+        """Calculate P/L percentage, None without an exchange rate"""
+        profit_loss = self.profit_loss()
+        if profit_loss is None:
+            return None
         if self.amount_paid:
-            return (self.profit_loss() / self.amount_paid) * Decimal("100")
+            return (profit_loss / self.amount_paid) * Decimal("100")
         return Decimal("0")
