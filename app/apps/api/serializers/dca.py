@@ -7,13 +7,13 @@ from apps.dca.models import DCAEntry, DCAStrategy
 
 class DCAEntrySerializer(serializers.ModelSerializer):
     profit_loss = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     profit_loss_percentage = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     current_value = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     entry_price = serializers.DecimalField(
         max_digits=42, decimal_places=30, read_only=True
@@ -63,13 +63,13 @@ class DCAStrategySerializer(serializers.ModelSerializer):
     )
     total_entries = serializers.IntegerField(read_only=True)
     current_total_value = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     total_profit_loss = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     total_profit_loss_percentage = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
 
     permission_classes = [IsAuthenticated]
