@@ -11,6 +11,7 @@
 <p align="center">
   <a href="#why-wygiwyh">Why</a> •
   <a href="#key-features">Features</a> •
+  <a href="#screenshots">Screenshots</a> •
   <a href="#how-to-use">Usage</a> •
   <a href="#how-it-works">How</a> •
   <a href="#mcp-server">MCP Server</a> •
@@ -21,7 +22,7 @@
 
 **WYGIWYH** (_What You Get Is What You Have_) is a powerful, principles-first finance tracker designed for people who prefer a no-budget, straightforward approach to managing their money. With features like multi-currency support, customizable transactions, and a built-in dollar-cost averaging tracker, WYGIWYH helps you take control of your finances with simplicity and flexibility.
 
-<img src=".github/img/monthly_view.png" width="18%"></img> <img src=".github/img/yearly.png" width="18%"></img> <img src=".github/img/networth.png" width="18%"></img> <img src=".github/img/calendar.png" width="18%"></img> <img src=".github/img/all_transactions.png" width="18%"></img> 
+<img alt="December's transactions beside the daily spending allowance, income and expenses" src=".github/img/monthly_view.png" />
 
 <br><br>
 
@@ -59,6 +60,44 @@ Frustrated by the lack of comprehensive options, I set out to build **WYGIWYH**,
 * **Automated adjustments with rules**: Automatically modify transactions using customizable rules.
 * **Built-in Dollar-Cost Average (DCA) tracker**: Essential for tracking recurring investments, especially for crypto and stocks.
 * **API support for automation**: Seamlessly integrate with existing services to synchronize transactions.
+
+# Screenshots
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img alt="Income, expenses and totals for 2026, per currency" src=".github/img/yearly.png" /><br><sub>Yearly overview</sub></td>
+    <td width="33%" align="center"><img alt="December 2026 with a dot for each transaction" src=".github/img/calendar.png" /><br><sub>Calendar</sub></td>
+    <td width="33%" align="center"><img alt="Balances per currency and account, with a chart of the last year" src=".github/img/networth.png" /><br><sub>Net worth</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img alt="Late, recent and upcoming transactions beside totals per currency" src=".github/img/all_transactions.png" /><br><sub>All transactions</sub></td>
+    <td width="33%" align="center"><img alt="A grocery receipt split into produce, meat, supplies and snacks" src=".github/img/transaction_form.png" /><br><sub>Sub-transactions</sub></td>
+    <td width="33%" align="center"><img alt="Each monthly payment of a laptop bought in 12 installments" src=".github/img/installments.png" /><br><sub>Installment plans</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img alt="Sankey chart of money moving from income through accounts to expenses" src=".github/img/insights_flow.png" /><br><sub>Insights: account flow</sub></td>
+    <td width="33%" align="center"><img alt="Table of categories with a column for each month" src=".github/img/insights_months.png" /><br><sub>Insights: month by month</sub></td>
+    <td width="33%" align="center"><img alt="Income and expenses per category, broken down by tag" src=".github/img/insights_overview.png" /><br><sub>Insights: overview</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img alt="Portfolio value and yearly return of each holding" src=".github/img/investments.png" /><br><sub>Investments</sub></td>
+    <td width="33%" align="center"><img alt="Value of Apple shares against the amount invested, with every purchase and sale" src=".github/img/investment_detail.png" /><br><sub>Investment details</sub></td>
+    <td width="33%" align="center"><img alt="How much to buy or sell in each asset class to reach its target" src=".github/img/investments_rebalance.png" /><br><sub>Portfolio rebalance</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img alt="Monthly Bitcoin purchases with their profit and a performance chart" src=".github/img/dca.png" /><br><sub>Dollar-cost average tracker</sub></td>
+    <td width="33%" align="center"><img alt="A trip shared by four friends, showing who owes whom" src=".github/img/split_expenses.png" /><br><sub>Split expenses</sub></td>
+    <td width="33%" align="center"><img alt="Projected balance with and without a purchase in 10 installments" src=".github/img/simulator.png" /><br><sub>Simulator</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img alt="A rule that sets the category and entity of Uber and Lyft rides" src=".github/img/rules.png" /><br><sub>Transaction rules</sub></td>
+    <td width="33%" align="center"><img alt="One Bitcoin in US dollars, above the rates of every currency" src=".github/img/currency_converter.png" /><br><sub>Currency converter</sub></td>
+    <td width="33%" align="center"><img alt="The net worth page on a light background" src=".github/img/light_theme.png" /><br><sub>Light theme</sub></td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center"><img alt="Monthly overview, investments, split expenses and net worth on a phone screen" src=".github/img/mobile.png" /><br><sub>On your phone</sub></td>
+  </tr>
+</table>
 
 # Demo
 
