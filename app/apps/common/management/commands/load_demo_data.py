@@ -6,7 +6,8 @@ currencies with DCA strategies, transfers, a credit card using reference
 dates, installment plans, recurring transactions, quick transactions, rules,
 filter presets, muted/unpaid/archived/deactivated examples, and investments:
 unit-priced (ETF, crypto, a stock with dividends, a sale and gifted shares, gold)
-and value-tracked (savings, a retirement fund) holdings in asset classes.
+and value-tracked (savings, a retirement fund) holdings in asset classes. The
+Lisbon trip is also a split event.
 """
 
 import calendar
@@ -26,6 +27,15 @@ from apps.common.middleware.thread_local import delete_current_user, write_curre
 from apps.currencies.models import Currency, ExchangeRate
 from apps.dca.models import DCAEntry, DCAStrategy
 from apps.rules.models import TransactionRule, TransactionRuleAction
+from apps.splits.models import (
+    SplitEvent,
+    SplitExpense,
+    SplitParticipant,
+    SplitPayment,
+    SplitTransactionLink,
+)
+from apps.splits.services.splitting import compute_expense_shares, replace_expense_shares
+from apps.splits.services.wygiwyh_sync import link_existing_transaction
 from apps.transactions.models import (
     FilterPreset,
     InstallmentPlan,
@@ -481,10 +491,11 @@ class Command(BaseCommand):
         trip = -5
         self.tx(miles_acc, EX, Decimal("25000"), self.day(trip, 2), "Flight to Lisbon",
                 "Travel", ["travel"], ["Sky Airlines"], notes="Paid entirely with miles!")
-        self.tx(euro, EX, Decimal("420.00"), self.day(trip, 14), "Hotel in Lisbon", "Travel",
-                ["travel", "fun"])
+        hotel = self.tx(euro, EX, Decimal("420.00"), self.day(trip, 14), "Hotel in Lisbon",
+                        "Travel", ["travel", "fun"])
         self.tx(euro, EX, Decimal("96.40"), self.day(trip, 15), "Pastéis & dinners", "Dining",
                 ["travel", "fun"])
+        self._split_trip(user, eur, hotel)
         # Someone owes you: unpaid income in the past shows up as late
         self.tx(checking, IN, Decimal("85.00"), self.day(-1, 20),
                 "Alex owes me for concert tickets", "Gifts", entities=["Alex"], paid=False,
@@ -550,4 +561,43 @@ class Command(BaseCommand):
         FilterPreset.objects.create(owner=user, name="Unpaid", parameters={"is_paid": ["0"]})
         FilterPreset.objects.create(
             owner=user, name="Credit card", parameters={"account": [str(card.id)]}
+        )
+
+    def _split_trip(self, user, currency, hotel):
+        """The Lisbon trip shared with friends; the hotel is linked to its transaction."""
+        event = SplitEvent.objects.create(
+            name="Weekend in Lisbon", currency=currency, creator=user,
+            description="Four friends, three nights, too many pastéis.",
+        )
+        me = SplitParticipant.objects.create(event=event, user=user, name="Demo User")
+        alex, maria, sam = (
+            SplitParticipant.objects.create(event=event, name=name, is_external=True)
+            for name in ("Alex", "Maria", "Sam")
+        )
+        everyone = [me, alex, maria, sam]
+
+        def expense(payer, amount, when, description, people=everyone):
+            e = SplitExpense.objects.create(
+                event=event, paid_by=payer, created_by_participant=me,
+                description=description, amount=Decimal(amount), date=when,
+            )
+            replace_expense_shares(e, compute_expense_shares(
+                total_amount=e.amount, split_type=e.split_type, participants=people,
+                decimal_places=currency.decimal_places,
+            ))
+            return e
+
+        first, second = hotel.date, self.day(-5, 15)
+        stay = expense(me, hotel.amount, first, hotel.description)
+        link_existing_transaction(
+            user=user, event=event, kind=SplitTransactionLink.Kind.EXPENSE,
+            tx=hotel, expense=stay,
+        )
+        expense(maria, "72.60", first, "Dinner in Alfama")
+        expense(alex, "36.00", second, "Train to Sintra")
+        expense(alex, "60.00", second, "Palace tickets", [me, alex, sam])
+        expense(sam, "48.80", second, "Groceries")
+        SplitPayment.objects.create(
+            event=event, from_participant=sam, to_participant=me,
+            created_by_participant=me, amount=Decimal("50.00"), date=self.day(-5, 20),
         )
