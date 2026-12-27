@@ -9,7 +9,12 @@ from django.utils import timezone
 from apps.accounts.models import Account, InvestmentClass
 from apps.common.middleware.thread_local import delete_current_user, write_current_user
 from apps.currencies.models import Currency, ExchangeRate
-from apps.investments.services import get_holding_performance, summarize
+from apps.investments.services import (
+    get_holding_performance,
+    in_home_currency,
+    portfolio_charts,
+    summarize,
+)
 from apps.transactions.models import (
     Transaction,
     TransactionCategory,
@@ -421,6 +426,127 @@ class HoldingPerformanceTests(TestCase):
         self.assertEqual(summarize([get_holding_performance(self.etf)], convert=True)[0]["currency"], self.eur)
 
 
+class UnpricedHoldingInHomeCurrencyTests(TestCase):
+    """Holdings valued in dollars and converted to reais, 5 BRL a dollar unless a
+    test says otherwise. Without a price they count at cost in both currencies."""
+
+    def setUp(self):
+        self.brl = Currency.objects.create(code="BRL", name="Real", decimal_places=2)
+        self.usd = Currency.objects.create(
+            code="USD", name="Dollar", decimal_places=2, exchange_currency=self.brl
+        )
+        self.cash = Account.objects.create(name="Cash", currency=self.usd)
+        self.d1 = datetime.date(2026, 1, 10)
+        self.d2 = datetime.date(2026, 2, 10)
+        self.rate(self.usd, self.brl, "5", self.d1)
+
+    def rate(self, from_currency, to_currency, value, date):
+        ExchangeRate.objects.create(
+            from_currency=from_currency,
+            to_currency=to_currency,
+            rate=D(value),
+            date=timezone.make_aware(datetime.datetime.combine(date, datetime.time())),
+        )
+
+    def holding(self, name, paid, price=None, valued_in=None):
+        """10 units bought for ``paid``"""
+        valued_in = valued_in or self.usd
+        units = Currency.objects.create(code=name, name=name, decimal_places=4)
+        account = Account.objects.create(
+            name=name, currency=units, exchange_currency=valued_in, is_investment=True
+        )
+        transfer(self.cash, paid, account, "10", self.d1)
+        if price is not None:
+            self.rate(units, valued_in, price, self.d1)
+        return account
+
+    def figures(self, account):
+        """Return in dollars, return in reais and the currency effect"""
+        perf = get_holding_performance(account)
+        home = in_home_currency(perf)
+        return perf.total_return, home["total_return"], home["currency_effect"]
+
+    def test_never_sold_is_neither_gain_nor_loss(self):
+        self.assertEqual(self.figures(self.holding("Fund", "2000")), (D("0"), D("0"), D("0")))
+
+    def test_partly_sold_keeps_the_realized_gain(self):
+        fund = self.holding("Fund", "1000")
+        transfer(fund, "5", self.cash, "600", self.d2)  # half of it cost 500
+
+        self.assertEqual(self.figures(fund), (D("100"), D("500"), D("0")))
+
+    def test_income_still_counts(self):
+        fund = self.holding("Fund", "1000")
+        payer = TransactionEntity.objects.create(name="Payer")
+        fund.income_entities.set([payer])
+        tx(self.cash, IN, "50", self.d2).entities.add(payer)
+
+        self.assertEqual(self.figures(fund), (D("50"), D("250"), D("0")))
+
+    def test_rate_moved_since_the_purchase(self):
+        self.rate(self.usd, self.brl, "6", self.d2)
+        kept = self.holding("Kept", "1000")
+        sold = self.holding("Sold", "1000")
+        transfer(sold, "5", self.cash, "600", self.d2)
+
+        # What is still held counts at the reais it cost
+        self.assertEqual(self.figures(kept), (D("0"), D("0"), D("0")))
+        # 600 at 6 for what cost 500 at 5; 100 dollars at 6 is 600 of that
+        self.assertEqual(self.figures(sold), (D("100"), D("1100"), D("500")))
+
+    def test_totals_and_returns_chart_agree(self):
+        accounts = [
+            self.holding("VT", "1000", price="110"),
+            self.holding("Fund A", "2000"),
+            self.holding("Fund B", "300"),
+        ]
+        perfs = [get_holding_performance(account) for account in accounts]
+
+        [total] = summarize(perfs, convert=True)
+        self.assertEqual(total["total_return"], D("500"))  # VT: 100 dollars
+        self.assertEqual(total["currency_effect"], D("0"))
+        self.assertEqual(summarize(perfs)[0]["total_return"], D("100"))
+
+        [chart] = portfolio_charts(perfs)
+        self.assertEqual(
+            chart["returns"], [("VT", D("500")), ("Fund A", D("0")), ("Fund B", D("0"))]
+        )
+
+    def test_value_and_money_weighted_return_leave_it_out(self):
+        vt = get_holding_performance(self.holding("VT", "1000", price="110"))
+        fund = get_holding_performance(self.holding("Fund", "2000"))
+
+        [total] = summarize([vt, fund], convert=True)
+        self.assertEqual(total["market_value"], D("5500"))
+        self.assertEqual(total["cost_basis"], D("15000"))
+        self.assertIsNotNone(total["money_weighted"])
+        self.assertEqual(total["money_weighted"], in_home_currency(vt)["money_weighted"])
+        self.assertIsNone(in_home_currency(fund)["market_value"])
+        self.assertIsNone(in_home_currency(fund)["money_weighted"])
+
+    def test_price_of_zero_is_a_loss(self):
+        self.assertEqual(
+            self.figures(self.holding("Bust", "1000", price="0")),
+            (D("-1000"), D("-5000"), D("0")),
+        )
+
+    def test_all_sold_is_the_realized_gain(self):
+        fund = self.holding("Fund", "1000")
+        transfer(fund, "10", self.cash, "1200", self.d2)
+
+        self.assertEqual(self.figures(fund), (D("200"), D("1000"), D("0")))
+
+    def test_valued_in_the_home_currency(self):
+        # Paid in dollars, 5000 reais, and nothing left to convert
+        perf = get_holding_performance(self.holding("Fund", "1000", valued_in=self.brl))
+
+        self.assertIsNone(in_home_currency(perf))
+        [total] = summarize([perf], convert=True)
+        self.assertEqual(total["currency"], self.brl)
+        self.assertEqual(total["cost_basis"], D("5000"))
+        self.assertEqual(total["total_return"], D("0"))
+
+
 @override_settings(
     STORAGES={
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
@@ -537,6 +663,37 @@ class InvestmentViewTests(TestCase):
         response = self.client.get(url, **self.HTMX)
         self.assertNotContains(response, 'data-amount="50"')
         self.assertNotContains(response, "In Real")
+
+    def test_pages_agree_on_a_holding_without_a_price(self):
+        brl = self.account.currency
+        usd = Currency.objects.create(
+            code="USD", name="Dollar", decimal_places=2, exchange_currency=brl
+        )
+        units = Currency.objects.create(code="FUND", name="Fund", decimal_places=4)
+        bought, sold = datetime.date(2026, 1, 10), datetime.date(2026, 2, 10)
+        ExchangeRate.objects.create(
+            from_currency=usd, to_currency=brl, rate=D("5"),
+            date=timezone.make_aware(datetime.datetime(2026, 1, 10)),
+        )
+        cash = Account.all_objects.create(name="Cash", currency=usd, owner=self.owner)
+        fund = Account.all_objects.create(
+            name="Fund", currency=units, exchange_currency=usd,
+            is_investment=True, owner=self.owner,
+        )
+        transfer(cash, "1000", fund, "10", bought)
+        transfer(fund, "5", cash, "600", sold)  # 100 dollars gained, 500 reais
+        self.client.force_login(self.owner)
+
+        response = self.client.get(reverse("investments_list"), **self.HTMX)
+        self.assertEqual([t["total_return"] for t in response.context["totals"]], [D("500")])
+        response = self.client.get(reverse("investments_charts"), **self.HTMX)
+        [chart] = response.context["charts"]
+        self.assertIn(["Fund", 500.0], chart["data"]["returns"])
+        response = self.client.get(
+            reverse("investment_detail", args=[fund.id]), **self.HTMX
+        )
+        self.assertEqual(response.context["perf"].total_return, D("100"))
+        self.assertEqual(response.context["home"]["total_return"], D("500"))
 
     def test_stranger_cannot_see_detail(self):
         self.client.force_login(self.stranger)
