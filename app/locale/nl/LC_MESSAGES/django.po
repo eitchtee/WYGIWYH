@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:52+0000\n"
+"POT-Creation-Date: 2026-12-27 06:28+0000\n"
 "PO-Revision-Date: 2026-12-07 05:58+0000\n"
 "Last-Translator: Dimitri Decrock <dj.flashpower@gmail.com>\n"
 "Language-Team: Dutch <https://translations.herculino.com/projects/wygiwyh/"
@@ -125,7 +125,7 @@ msgid "Balance against"
 msgstr "Evenwicht tegen"
 
 #: apps/accounts/forms.py:266 apps/currencies/forms.py:72
-#: apps/dca/models.py:158 apps/rules/forms.py:180 apps/rules/forms.py:194
+#: apps/dca/models.py:169 apps/rules/forms.py:180 apps/rules/forms.py:194
 #: apps/rules/models.py:50 apps/rules/models.py:292 apps/splits/forms.py:383
 #: apps/splits/models.py:237 apps/splits/models.py:348
 #: apps/transactions/forms.py:169 apps/transactions/forms.py:568
@@ -1237,7 +1237,7 @@ msgstr "Naar Rekening"
 msgid "Entities"
 msgstr "Bedrijven"
 
-#: apps/dca/forms.py:132 apps/dca/models.py:171
+#: apps/dca/forms.py:132 apps/dca/models.py:182
 msgid "Expense Transaction"
 msgstr "Uitgave Transactie"
 
@@ -1246,7 +1246,7 @@ msgid "Type to search for a transaction to link to this entry"
 msgstr ""
 "Type om een transactie te zoeken die aan dit item moet worden gekoppeld"
 
-#: apps/dca/forms.py:142 apps/dca/models.py:179
+#: apps/dca/forms.py:142 apps/dca/models.py:190
 msgid "Income Transaction"
 msgstr "Ontvangsten Transactie"
 
@@ -1277,7 +1277,7 @@ msgstr "Doel Munteenheid"
 msgid "Payment Currency"
 msgstr "Betaal Munteenheid"
 
-#: apps/dca/models.py:26 apps/dca/models.py:181 apps/rules/forms.py:184
+#: apps/dca/models.py:26 apps/dca/models.py:192 apps/rules/forms.py:184
 #: apps/rules/forms.py:201 apps/rules/models.py:56 apps/rules/models.py:308
 #: apps/splits/forms.py:398 apps/splits/models.py:244 apps/splits/models.py:349
 #: apps/transactions/forms.py:590 apps/transactions/forms.py:754
@@ -1294,23 +1294,23 @@ msgstr "DCA Strategie"
 msgid "DCA Strategies"
 msgstr "DCA Strategieën"
 
-#: apps/dca/models.py:156
+#: apps/dca/models.py:167
 msgid "Strategy"
 msgstr "Strategie"
 
-#: apps/dca/models.py:160 templates/dca/fragments/strategy/details.html:51
+#: apps/dca/models.py:171 templates/dca/fragments/strategy/details.html:51
 msgid "Amount Paid"
 msgstr "Betaald bedrag"
 
-#: apps/dca/models.py:163 templates/dca/fragments/strategy/details.html:50
+#: apps/dca/models.py:174 templates/dca/fragments/strategy/details.html:50
 msgid "Amount Received"
 msgstr "Ontvangen bedrag"
 
-#: apps/dca/models.py:186
+#: apps/dca/models.py:197
 msgid "DCA Entry"
 msgstr "DCA Instap"
 
-#: apps/dca/models.py:187 apps/export_app/forms.py:151
+#: apps/dca/models.py:198 apps/export_app/forms.py:151
 msgid "DCA Entries"
 msgstr "DCA Idems"
 
@@ -4057,75 +4057,75 @@ msgstr "Actuele waarde"
 msgid "P/L"
 msgstr "W&V"
 
-#: templates/dca/fragments/strategy/details.html:119
+#: templates/dca/fragments/strategy/details.html:127
 msgid "No entries for this DCA"
 msgstr "Geen idems in deze DCA"
 
-#: templates/dca/fragments/strategy/details.html:120
+#: templates/dca/fragments/strategy/details.html:128
 #: templates/monthly_overview/fragments/list.html:17
 #: templates/transactions/fragments/list_all.html:17
 msgid "Try adding one"
 msgstr "Probeer er een toe te voegen"
 
-#: templates/dca/fragments/strategy/details.html:130
+#: templates/dca/fragments/strategy/details.html:138
 msgid "Total Invested"
 msgstr "Totaal Geïnvesteerd"
 
-#: templates/dca/fragments/strategy/details.html:144
+#: templates/dca/fragments/strategy/details.html:152
 msgid "Total Received"
 msgstr "Totaal Ontvangen"
 
-#: templates/dca/fragments/strategy/details.html:158
+#: templates/dca/fragments/strategy/details.html:166
 msgid "Current Total Value"
 msgstr "Huidige Totaalwaarde"
 
-#: templates/dca/fragments/strategy/details.html:172
+#: templates/dca/fragments/strategy/details.html:184
 msgid "Average Entry Price"
 msgstr "Gemiddelde Instapprijs"
 
-#: templates/dca/fragments/strategy/details.html:186
+#: templates/dca/fragments/strategy/details.html:198
 msgid "Total P/L"
 msgstr "Totaal W&V"
 
-#: templates/dca/fragments/strategy/details.html:202
+#: templates/dca/fragments/strategy/details.html:218
 #, python-format
 msgid "Total %% P/L"
 msgstr "Totaal %% W&V"
 
-#: templates/dca/fragments/strategy/details.html:220
+#: templates/dca/fragments/strategy/details.html:238
 #, python-format
 msgid "P/L %%"
 msgstr "W&V %%"
 
-#: templates/dca/fragments/strategy/details.html:283
+#: templates/dca/fragments/strategy/details.html:301
 msgid "Performance Over Time"
 msgstr "Prestaties Na Verloop Van Tijd"
 
-#: templates/dca/fragments/strategy/details.html:299
+#: templates/dca/fragments/strategy/details.html:318
 msgid "Entry Price"
 msgstr "Ingangsprijs"
 
-#: templates/dca/fragments/strategy/details.html:307
+#: templates/dca/fragments/strategy/details.html:326
 msgid "Current Price"
 msgstr "Actuele Prijs"
 
-#: templates/dca/fragments/strategy/details.html:315
+#: templates/dca/fragments/strategy/details.html:334
 msgid "Amount Bought"
 msgstr "Gekocht Bedrag"
 
-#: templates/dca/fragments/strategy/details.html:409
+#: templates/dca/fragments/strategy/details.html:432
 msgid "Entry Price vs Current Price"
 msgstr "Instapprijs vs Huidige Prijs"
 
-#: templates/dca/fragments/strategy/details.html:423
+#: templates/dca/fragments/strategy/details.html:446
 msgid "Days Between Investments"
 msgstr "Dagen Tussen Investeringen"
 
-#: templates/dca/fragments/strategy/details.html:469
+#: templates/dca/fragments/strategy/details.html:492
 msgid "Investment Frequency"
 msgstr "Investeringsfrequentie"
 
-#: templates/dca/fragments/strategy/details.html:471
+#: templates/dca/fragments/strategy/details.html:494
 msgid "The straighter the blue line, the more consistent your DCA strategy is."
 msgstr "Hoe rechter de blauwe lijn, hoe consistenter je DCA-strategie is."
 

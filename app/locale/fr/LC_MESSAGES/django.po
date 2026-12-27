@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:52+0000\n"
+"POT-Creation-Date: 2026-12-27 06:28+0000\n"
 "PO-Revision-Date: 2026-11-02 18:46+0000\n"
 "Last-Translator: sorcierwax <freakywax@gmail.com>\n"
 "Language-Team: French <https://translations.herculino.com/projects/wygiwyh/"
@@ -125,7 +125,7 @@ msgid "Balance against"
 msgstr "Comparer"
 
 #: apps/accounts/forms.py:266 apps/currencies/forms.py:72
-#: apps/dca/models.py:158 apps/rules/forms.py:180 apps/rules/forms.py:194
+#: apps/dca/models.py:169 apps/rules/forms.py:180 apps/rules/forms.py:194
 #: apps/rules/models.py:50 apps/rules/models.py:292 apps/splits/forms.py:383
 #: apps/splits/models.py:237 apps/splits/models.py:348
 #: apps/transactions/forms.py:169 apps/transactions/forms.py:568
@@ -1236,7 +1236,7 @@ msgstr "Compte bénéficiaire"
 msgid "Entities"
 msgstr "Entités"
 
-#: apps/dca/forms.py:132 apps/dca/models.py:171
+#: apps/dca/forms.py:132 apps/dca/models.py:182
 msgid "Expense Transaction"
 msgstr "Transaction de dépenses"
 
@@ -1244,7 +1244,7 @@ msgstr "Transaction de dépenses"
 msgid "Type to search for a transaction to link to this entry"
 msgstr "Ecrivez pour rechercher une transaction à lier avec cette entrée"
 
-#: apps/dca/forms.py:142 apps/dca/models.py:179
+#: apps/dca/forms.py:142 apps/dca/models.py:190
 msgid "Income Transaction"
 msgstr "Transaction entrante"
 
@@ -1276,7 +1276,7 @@ msgstr "Devise cible"
 msgid "Payment Currency"
 msgstr "Devise de paiement"
 
-#: apps/dca/models.py:26 apps/dca/models.py:181 apps/rules/forms.py:184
+#: apps/dca/models.py:26 apps/dca/models.py:192 apps/rules/forms.py:184
 #: apps/rules/forms.py:201 apps/rules/models.py:56 apps/rules/models.py:308
 #: apps/splits/forms.py:398 apps/splits/models.py:244 apps/splits/models.py:349
 #: apps/transactions/forms.py:590 apps/transactions/forms.py:754
@@ -1293,23 +1293,23 @@ msgstr "Stratégie DCA"
 msgid "DCA Strategies"
 msgstr "Stratégies DCA"
 
-#: apps/dca/models.py:156
+#: apps/dca/models.py:167
 msgid "Strategy"
 msgstr "Stratégie"
 
-#: apps/dca/models.py:160 templates/dca/fragments/strategy/details.html:51
+#: apps/dca/models.py:171 templates/dca/fragments/strategy/details.html:51
 msgid "Amount Paid"
 msgstr "Somme payée"
 
-#: apps/dca/models.py:163 templates/dca/fragments/strategy/details.html:50
+#: apps/dca/models.py:174 templates/dca/fragments/strategy/details.html:50
 msgid "Amount Received"
 msgstr "Somme reçue"
 
-#: apps/dca/models.py:186
+#: apps/dca/models.py:197
 msgid "DCA Entry"
 msgstr "Entrée DCA"
 
-#: apps/dca/models.py:187 apps/export_app/forms.py:151
+#: apps/dca/models.py:198 apps/export_app/forms.py:151
 msgid "DCA Entries"
 msgstr "Entrées DCA"
 
@@ -4107,75 +4107,75 @@ msgstr "Valeur à date"
 msgid "P/L"
 msgstr "P/L"
 
-#: templates/dca/fragments/strategy/details.html:119
+#: templates/dca/fragments/strategy/details.html:127
 msgid "No entries for this DCA"
 msgstr "Pas d'entrées pour ce DCA"
 
-#: templates/dca/fragments/strategy/details.html:120
+#: templates/dca/fragments/strategy/details.html:128
 #: templates/monthly_overview/fragments/list.html:17
 #: templates/transactions/fragments/list_all.html:17
 msgid "Try adding one"
 msgstr "Essayer d'en ajouter une"
 
-#: templates/dca/fragments/strategy/details.html:130
+#: templates/dca/fragments/strategy/details.html:138
 msgid "Total Invested"
 msgstr "Total Investissement"
 
-#: templates/dca/fragments/strategy/details.html:144
+#: templates/dca/fragments/strategy/details.html:152
 msgid "Total Received"
 msgstr "Total reçu"
 
-#: templates/dca/fragments/strategy/details.html:158
+#: templates/dca/fragments/strategy/details.html:166
 msgid "Current Total Value"
 msgstr "Valeur total à date"
 
-#: templates/dca/fragments/strategy/details.html:172
+#: templates/dca/fragments/strategy/details.html:184
 msgid "Average Entry Price"
 msgstr "Prix d'entrée moyen"
 
-#: templates/dca/fragments/strategy/details.html:186
+#: templates/dca/fragments/strategy/details.html:198
 msgid "Total P/L"
 msgstr "Total P/L"
 
-#: templates/dca/fragments/strategy/details.html:202
+#: templates/dca/fragments/strategy/details.html:218
 #, python-format
 msgid "Total %% P/L"
 msgstr "Total %% P/L"
 
-#: templates/dca/fragments/strategy/details.html:220
+#: templates/dca/fragments/strategy/details.html:238
 #, python-format
 msgid "P/L %%"
 msgstr "P/L %%"
 
-#: templates/dca/fragments/strategy/details.html:283
+#: templates/dca/fragments/strategy/details.html:301
 msgid "Performance Over Time"
 msgstr "Performance dans le temps"
 
-#: templates/dca/fragments/strategy/details.html:299
+#: templates/dca/fragments/strategy/details.html:318
 msgid "Entry Price"
 msgstr "Prix d'entrée"
 
-#: templates/dca/fragments/strategy/details.html:307
+#: templates/dca/fragments/strategy/details.html:326
 msgid "Current Price"
 msgstr "Prix actuel"
 
-#: templates/dca/fragments/strategy/details.html:315
+#: templates/dca/fragments/strategy/details.html:334
 msgid "Amount Bought"
 msgstr "Montant acheté"
 
-#: templates/dca/fragments/strategy/details.html:409
+#: templates/dca/fragments/strategy/details.html:432
 msgid "Entry Price vs Current Price"
 msgstr "Prix d'entrée Vs Prix actuel"
 
-#: templates/dca/fragments/strategy/details.html:423
+#: templates/dca/fragments/strategy/details.html:446
 msgid "Days Between Investments"
 msgstr "Jours entre les investissements"
 
-#: templates/dca/fragments/strategy/details.html:469
+#: templates/dca/fragments/strategy/details.html:492
 msgid "Investment Frequency"
 msgstr "Fréquence d'investissement"
 
-#: templates/dca/fragments/strategy/details.html:471
+#: templates/dca/fragments/strategy/details.html:494
 msgid "The straighter the blue line, the more consistent your DCA strategy is."
 msgstr ""
 "Plus la ligne bleue est droite, plus votre stratégie DCA est cohérente."
