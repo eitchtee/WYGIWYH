@@ -694,6 +694,7 @@ class InvestmentViewTests(TestCase):
         )
         self.assertEqual(response.context["perf"].total_return, D("100"))
         self.assertEqual(response.context["home"]["total_return"], D("500"))
+        self.assertNotContains(response, "ERR")
 
     def test_stranger_cannot_see_detail(self):
         self.client.force_login(self.stranger)
