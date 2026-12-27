@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 06:28+0000\n"
+"POT-Creation-Date: 2026-12-27 15:24+0000\n"
 "PO-Revision-Date: 2025-11-01 01:17+0000\n"
 "Last-Translator: mlystopad <mlystopadt@gmail.com>\n"
 "Language-Team: Ukrainian <https://translations.herculino.com/projects/"
@@ -27,7 +27,7 @@ msgstr "Назва групи"
 #: apps/accounts/forms.py:48 apps/accounts/forms.py:76
 #: apps/accounts/forms.py:186 apps/bank_sync/forms.py:78
 #: apps/currencies/forms.py:59 apps/currencies/forms.py:93
-#: apps/currencies/forms.py:170 apps/dca/forms.py:51 apps/dca/forms.py:216
+#: apps/currencies/forms.py:176 apps/dca/forms.py:51 apps/dca/forms.py:216
 #: apps/import_app/forms.py:34 apps/rules/forms.py:64 apps/rules/forms.py:104
 #: apps/rules/forms.py:391 apps/splits/forms.py:92
 #: apps/transactions/forms.py:304 apps/transactions/forms.py:538
@@ -46,7 +46,7 @@ msgstr "Оновлення"
 #: apps/accounts/forms.py:54 apps/accounts/forms.py:76
 #: apps/accounts/forms.py:192 apps/bank_sync/forms.py:78
 #: apps/common/widgets/tom_select.py:16 apps/currencies/forms.py:65
-#: apps/currencies/forms.py:99 apps/currencies/forms.py:176
+#: apps/currencies/forms.py:99 apps/currencies/forms.py:182
 #: apps/dca/forms.py:57 apps/dca/forms.py:222 apps/import_app/forms.py:40
 #: apps/rules/forms.py:70 apps/rules/forms.py:110 apps/rules/forms.py:397
 #: apps/splits/forms.py:99 apps/transactions/forms.py:291
@@ -444,7 +444,7 @@ msgstr "Об'єкт з таким ідентифікатором не існує
 msgid "Invalid entity data. Provide an ID or name."
 msgstr "Невірні дані про об'єкт. Вкажіть ідентифікатор або ім'я."
 
-#: apps/api/serializers/currencies.py:45
+#: apps/api/serializers/currencies.py:45 apps/currencies/forms.py:106
 msgid "The rate must be greater than zero."
 msgstr ""
 
@@ -981,12 +981,12 @@ msgstr "Чисто"
 msgid "No results..."
 msgstr "Жодних результатів..."
 
-#: apps/currencies/exchange_rates/providers.py:703
+#: apps/currencies/exchange_rates/providers.py:711
 msgid ""
 "Central bank code, e.g. 'bcb' or 'rbi'. Leave empty to use the ECB table."
 msgstr ""
 
-#: apps/currencies/exchange_rates/providers.py:735
+#: apps/currencies/exchange_rates/providers.py:743
 msgid "Invalid bank code, it should look like 'bcb'."
 msgstr ""
 
