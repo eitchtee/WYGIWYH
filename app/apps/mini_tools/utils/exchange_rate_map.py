@@ -46,6 +46,8 @@ def get_currency_exchange_map(date=None) -> Dict[str, dict]:
 
     # Initialize the result dictionary
     rate_map = {}
+    # How far from the date the closest rate of each direction is
+    distances = {}
 
     # Build the exchange rate mapping with currency info
     for rate in exchange_rates:
@@ -67,19 +69,28 @@ def get_currency_exchange_map(date=None) -> Dict[str, dict]:
                 "rates": {},
             }
 
+        # Rates of the same direction come farthest first, so only a rate entered the
+        # other way round can be closer. When both are as close, each direction keeps
+        # its own.
+        pair = (rate.from_currency.name, rate.to_currency.name)
+        opposite = distances.get(pair[::-1])
+        distances[pair] = rate.date_diff
+
         # Add direct rate
-        rate_map[rate.from_currency.name]["rates"][rate.to_currency.name] = {
-            "rate": rate.rate,
-            "decimal_places": rate.to_currency.decimal_places,
-            "prefix": rate.to_currency.prefix,
-            "suffix": rate.to_currency.suffix,
-        }
+        if opposite is None or rate.date_diff <= opposite:
+            rate_map[rate.from_currency.name]["rates"][rate.to_currency.name] = {
+                "rate": rate.rate,
+                "decimal_places": rate.to_currency.decimal_places,
+                "prefix": rate.to_currency.prefix,
+                "suffix": rate.to_currency.suffix,
+            }
         # Add inverse rate
-        rate_map[rate.to_currency.name]["rates"][rate.from_currency.name] = {
-            "rate": 1 / rate.rate,
-            "decimal_places": rate.from_currency.decimal_places,
-            "prefix": rate.from_currency.prefix,
-            "suffix": rate.from_currency.suffix,
-        }
+        if opposite is None or rate.date_diff < opposite:
+            rate_map[rate.to_currency.name]["rates"][rate.from_currency.name] = {
+                "rate": 1 / rate.rate,
+                "decimal_places": rate.from_currency.decimal_places,
+                "prefix": rate.from_currency.prefix,
+                "suffix": rate.from_currency.suffix,
+            }
 
     return rate_map
