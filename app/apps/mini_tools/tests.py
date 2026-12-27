@@ -1,4 +1,5 @@
-from datetime import date
+import re
+from datetime import date, timedelta
 from decimal import Decimal
 from unittest.mock import patch
 
@@ -10,6 +11,7 @@ from django.utils import timezone
 from apps.accounts.models import Account, AccountGroup
 from apps.common.middleware.thread_local import delete_current_user, write_current_user
 from apps.currencies.models import Currency, ExchangeRate
+from apps.mini_tools.utils.exchange_rate_map import get_currency_exchange_map
 from apps.mini_tools.utils.simulator import get_simulator_baseline
 from apps.transactions.models import Transaction
 
@@ -127,3 +129,171 @@ class SimulatorTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'id="simulator-baseline"')
         self.assertContains(response, "sim-start")
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+        },
+    },
+    WHITENOISE_AUTOREFRESH=True,
+)
+class CurrencyConverterRatesTests(TestCase):
+    """The rates listed under the currency converter."""
+
+    def setUp(self):
+        self.now = timezone.now()
+        self.eur = Currency.objects.create(
+            code="EUR", name="Euro", decimal_places=2, suffix=" EUR"
+        )
+        self.usd = Currency.objects.create(
+            code="USD", name="US Dollar", decimal_places=2, prefix="$ "
+        )
+
+    def _rate(self, from_currency, to_currency, rate, days_ago=0):
+        ExchangeRate.objects.create(
+            from_currency=from_currency,
+            to_currency=to_currency,
+            rate=Decimal(rate),
+            date=self.now - timedelta(days=days_ago),
+        )
+
+    def _rates(self, days_ago=0):
+        rate_map = get_currency_exchange_map(self.now - timedelta(days=days_ago))
+        return {
+            currency: {to: round(rate["rate"], 4) for to, rate in data["rates"].items()}
+            for currency, data in rate_map.items()
+        }
+
+    def _add_third_currency(self):
+        brl = Currency.objects.create(
+            code="BRL", name="Brazilian Real", decimal_places=2, prefix="R$ "
+        )
+        self._rate(self.usd, brl, "4", days_ago=365)
+        self._rate(self.usd, self.eur, "0.80", days_ago=10)
+        self._rate(self.eur, brl, "6.25", days_ago=5)
+        self._rate(brl, self.usd, "0.20", days_ago=1)
+
+    def test_newer_rate_entered_the_other_way_round(self):
+        self._rate(self.usd, self.eur, "0.80", days_ago=365)
+        self._rate(self.eur, self.usd, "1.17")
+
+        self.assertEqual(
+            self._rates(),
+            {
+                "Euro": {"US Dollar": Decimal("1.17")},
+                "US Dollar": {"Euro": Decimal("0.8547")},
+            },
+        )
+
+    def test_newer_rate_from_the_currency_listed_last(self):
+        self._rate(self.eur, self.usd, "1.25", days_ago=365)
+        self._rate(self.usd, self.eur, "0.80", days_ago=30)
+        self._rate(self.usd, self.eur, "0.50")
+
+        self.assertEqual(
+            self._rates(),
+            {
+                "Euro": {"US Dollar": Decimal("2")},
+                "US Dollar": {"Euro": Decimal("0.50")},
+            },
+        )
+
+    def test_closest_rate_is_used_even_if_it_is_not_the_newest(self):
+        self._rate(self.usd, self.eur, "0.80", days_ago=100)
+        self._rate(self.eur, self.usd, "1.17", days_ago=10)
+
+        self.assertEqual(self._rates(90)["Euro"]["US Dollar"], Decimal("1.25"))
+        self.assertEqual(self._rates(20)["Euro"]["US Dollar"], Decimal("1.17"))
+
+    def test_each_direction_keeps_its_own_rate_on_a_tie(self):
+        self._rate(self.usd, self.eur, "0.80")
+        self._rate(self.eur, self.usd, "1.17")
+
+        self.assertEqual(
+            self._rates(),
+            {
+                "Euro": {"US Dollar": Decimal("1.17")},
+                "US Dollar": {"Euro": Decimal("0.80")},
+            },
+        )
+
+    def test_rates_in_one_direction_only(self):
+        self._rate(self.eur, self.usd, "1.25")
+        self._rate(self.eur, self.usd, "2", days_ago=30)
+
+        self.assertEqual(
+            self._rates(),
+            {
+                "Euro": {"US Dollar": Decimal("1.25")},
+                "US Dollar": {"Euro": Decimal("0.80")},
+            },
+        )
+
+    def test_pairs_do_not_affect_each_other(self):
+        self._add_third_currency()
+
+        self.assertEqual(
+            self._rates(),
+            {
+                "Brazilian Real": {
+                    "US Dollar": Decimal("0.20"),
+                    "Euro": Decimal("0.16"),
+                },
+                "US Dollar": {
+                    "Brazilian Real": Decimal("5"),
+                    "Euro": Decimal("0.80"),
+                },
+                "Euro": {
+                    "Brazilian Real": Decimal("6.25"),
+                    "US Dollar": Decimal("1.25"),
+                },
+            },
+        )
+
+    def test_order_does_not_depend_on_the_dates(self):
+        self._add_third_currency()
+
+        with self.assertNumQueries(1):
+            rate_map = get_currency_exchange_map()
+
+        self.assertEqual(
+            [(currency, list(data["rates"])) for currency, data in rate_map.items()],
+            [
+                ("Brazilian Real", ["US Dollar", "Euro"]),
+                ("US Dollar", ["Brazilian Real", "Euro"]),
+                ("Euro", ["Brazilian Real", "US Dollar"]),
+            ],
+        )
+
+    def test_page_lists_the_rate_the_converter_uses(self):
+        self._rate(self.usd, self.eur, "0.80", days_ago=365)
+        self._rate(self.eur, self.usd, "1.17")
+        self.client.force_login(
+            get_user_model().objects.create_user(
+                email="testuser@test.com", password="testpass123"
+            )
+        )
+
+        page = self.client.get(reverse("currency_converter"))
+        converted = self.client.get(
+            reverse("currency_converter_convert"),
+            {
+                "from_value": "1000",
+                "from_currency": self.eur.id,
+                "to_currency": self.usd.id,
+            },
+        )
+
+        listed = re.findall(
+            r'card-data-label">([^<]+)<.*?data-amount="([^"]+)"',
+            page.content.decode(),
+            re.DOTALL,
+        )
+        self.assertEqual(
+            [(currency, round(Decimal(rate), 4)) for currency, rate in listed],
+            [("US Dollar", Decimal("1.17")), ("Euro", Decimal("0.8547"))],
+        )
+        self.assertEqual(converted.context["converted_amount"], Decimal("1170"))
