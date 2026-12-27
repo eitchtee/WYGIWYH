@@ -100,6 +100,12 @@ class ExchangeRateForm(forms.ModelForm):
                 ),
             )
 
+    def clean_rate(self):
+        rate = self.cleaned_data["rate"]
+        if rate <= 0:
+            raise forms.ValidationError(_("The rate must be greater than zero."))
+        return rate
+
 
 class ExchangeRateServiceForm(forms.ModelForm):
     class Meta:
