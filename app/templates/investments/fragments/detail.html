@@ -56,7 +56,7 @@
           {% include 'investments/fragments/_mwr.html' with mw=perf.money_weighted %}</span>
           <span class="text-base-content/50">{% translate 'all time' %}</span>
         </div>
-        {% if home %}{% with h=home.currency %}
+        {% if home.market_value is not None %}{% with h=home.currency %}
           <div class="text-sm tabular-nums mt-1 text-base-content/50">≈ <c-amount.display :amount="home.market_value" :prefix="h.prefix" :suffix="h.suffix" :decimal_places="h.decimal_places" divless></c-amount.display></div>
         {% endwith %}{% endif %}
       </div>
@@ -243,7 +243,7 @@
           <dl class="px-5 pb-3 flex flex-col divide-y divide-base-content/10 text-sm tabular-nums">
         <div class="flex justify-between items-baseline gap-4 py-2.5">
           <dt class="text-base-content/60 min-w-0">{% translate 'Value' %}</dt>
-          <dd class="text-end whitespace-nowrap"><c-amount.display :amount="home.market_value" :prefix="h.prefix" :suffix="h.suffix" :decimal_places="h.decimal_places" divless></c-amount.display></dd>
+          <dd class="text-end whitespace-nowrap">{% if home.market_value is not None %}<c-amount.display :amount="home.market_value" :prefix="h.prefix" :suffix="h.suffix" :decimal_places="h.decimal_places" divless></c-amount.display>{% else %}-{% endif %}</dd>
         </div>
         <div class="flex justify-between items-baseline gap-4 py-2.5">
           <dt class="text-base-content/60 min-w-0">{% translate 'Return' %}</dt>
