@@ -390,6 +390,10 @@
                                     }
                                 },
                                 plugins: {
+                                    tooltip: {
+                                        // Chart.js formats null as 0
+                                        filter: item => item.raw !== null
+                                    },
                                     zoom: {
                                         limits: {
                                             x: {
