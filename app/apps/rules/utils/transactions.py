@@ -8,6 +8,7 @@ from django.db.models.functions import Coalesce
 from apps.accounts.models import Account
 from apps.transactions.models import (
     Transaction,
+    TransactionCategory,
 )
 
 logger = logging.getLogger(__name__)
@@ -19,6 +20,7 @@ logger = logging.getLogger(__name__)
 ALLOWED_RELATIONS = {
     Transaction: {"account", "category", "tags", "entities"},
     Account: {"group", "currency", "exchange_currency"},
+    TransactionCategory: {"parent"},
 }
 
 
