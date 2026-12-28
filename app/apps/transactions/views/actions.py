@@ -37,10 +37,11 @@ def _copy(transaction):
 
 
 def clone_transaction(transaction):
-    """Duplicates a transaction, or both sides of a transfer."""
+    """Duplicates a transaction, or both sides of a transfer. When the user can't see
+    the other side, the copy is a plain income or expense."""
     new_transaction = _copy(transaction)
-    if transaction.linked_transaction_id:
-        new_partner = _copy(transaction.linked_transaction)
+    if partner := transaction.visible_partner:
+        new_partner = _copy(partner)
         new_partner.linked_transaction = new_transaction
         new_partner.save()
         new_transaction.linked_transaction = new_partner

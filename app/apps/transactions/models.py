@@ -571,8 +571,24 @@ class Transaction(OwnedObject):
             return True
 
     @property
+    def visible_partner(self):
+        """The other side of a transfer, or None when the current user can't see its
+        account. linked_transaction is unscoped: use this to show or act on it."""
+        partner = self.linked_transaction
+        user = get_current_user()
+        # Like the managers, no current user (e.g. a background task) sees everything
+        if (
+            partner
+            and user
+            and not user.is_anonymous
+            and not partner.account.is_visible_to(user)
+        ):
+            return None
+        return partner
+
+    @property
     def shown_as_transfer(self):
-        return bool(self.linked_transaction_id) and self.transfers_combined()
+        return bool(self.visible_partner) and self.transfers_combined()
 
     @property
     def display_transaction(self):
@@ -617,14 +633,14 @@ class Transaction(OwnedObject):
 
     @property
     def transfer_from(self):
-        if self.linked_transaction_id and self.type == self.Type.INCOME:
-            return self.linked_transaction
+        if self.type == self.Type.INCOME:
+            return self.visible_partner or self
         return self
 
     @property
     def transfer_to(self):
-        if self.linked_transaction_id and self.type == self.Type.EXPENSE:
-            return self.linked_transaction
+        if self.type == self.Type.EXPENSE:
+            return self.visible_partner or self
         return self
 
     def delete(self, *args, _with_partner=True, **kwargs):
