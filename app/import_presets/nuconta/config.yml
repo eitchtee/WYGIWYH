@@ -47,7 +47,7 @@ mapping:
     target: is_paid
     detection_method: always_paid
 
-deduplicate:
+deduplication:
   - type: compare
     fields:
       - internal_id

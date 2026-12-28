@@ -569,6 +569,10 @@ class ImportService:
                 match_type=match_type,
             )
 
+        # The file has their name, unless the mapping uses ids (integers)
+        if field in ("account", "category") and isinstance(value, str):
+            field = f"{field}__name"
+
         # Use __iexact only for string fields; non-string types
         # (date, Decimal, bool, int, etc.) don't support UPPER()
         if match_type == "strict" or not isinstance(value, str):

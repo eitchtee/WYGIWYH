@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+import yaml
 from django.conf import settings
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import SimpleTestCase, override_settings
@@ -16,6 +17,7 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 from apps.import_app.models import ImportRun
+from apps.import_app.schemas.v1 import ImportProfileSchema
 from apps.import_app.services import PresetService
 from apps.import_app.services.v1 import ImportService
 from apps.import_app.tests.test_view_permissions import (
@@ -159,3 +161,13 @@ class ImportTempRootTests(ImportObjectPermissionTestCase):
 
         with self.assertRaises(ValueError):
             self._service()._validate_file_path(str(link))
+
+
+class BundledPresetTests(SimpleTestCase):
+    def test_every_setting_is_one_the_import_reads(self):
+        # Unknown settings are ignored without an error
+        for path in settings.IMPORT_PRESETS_ROOT.glob("*/config.yml"):
+            with self.subTest(path.parent.name):
+                config = yaml.safe_load(path.read_text(encoding="utf-8"))
+                ImportProfileSchema(**config)
+                self.assertLessEqual(set(config), set(ImportProfileSchema.model_fields))

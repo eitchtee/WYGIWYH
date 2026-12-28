@@ -191,6 +191,38 @@ class ImportRunAccountServiceTests(TestCase):
             {"Groceries", "Bank fee", "Interest"},
         )
 
+    def test_deduplication_by_account_and_category_name(self):
+        content = """date,amount,description,category
+2026-01-05,-50.00,Groceries,Food
+"""
+        for match_type in ("lax", "strict"):
+            with self.subTest(match_type):
+                Transaction.objects.all().hard_delete()
+                yaml_config = (
+                    CSV_SETTINGS
+                    + CSV_MAPPING
+                    + CSV_ACCOUNT_MAPPING
+                    + f"""
+  category:
+    target: category
+    source: category
+deduplication:
+  - type: compare
+    fields: [account, category, date]
+    match_type: {match_type}
+"""
+                )
+                first = self._import(yaml_config, "a.csv", content)
+                again = self._import(yaml_config, "a.csv", content)
+                other = self._import(
+                    yaml_config, "a.csv", content.replace("Food", "Home")
+                )
+
+                self.assertEqual(
+                    [(r.successful_rows, r.skipped_rows) for r in (first, again, other)],
+                    [(1, 0), (0, 1), (1, 0)],
+                )
+
     def test_deduplication_by_account_uses_the_run_account(self):
         yaml_config = CSV_SETTINGS + CSV_MAPPING + CSV_ACCOUNT_DEDUPLICATION
 
