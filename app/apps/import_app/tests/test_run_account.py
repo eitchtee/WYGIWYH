@@ -70,6 +70,24 @@ CSV_CONTENT = """date,amount,description
 2026-01-06,1000.00,Salary
 """
 
+CSV_REFERENCE_DEDUPLICATION = """
+  reference:
+    target: internal_id
+    source: reference
+deduplication:
+  - type: compare
+    fields:
+      - internal_id
+    match_type: strict
+"""
+
+CSV_REFERENCE_CONTENT = """date,amount,description,reference
+2026-01-05,-50.00,Groceries,A1
+2026-01-06,-2.00,Bank fee,
+2026-01-07,3.00,Interest,
+2026-01-08,-50.00,Groceries again,A1
+"""
+
 TAGS_YAML_CONFIG = """
 settings:
   file_type: csv
@@ -157,6 +175,21 @@ class ImportRunAccountServiceTests(TestCase):
         self.assertEqual(expense.account, self.checking)
         self.assertEqual(expense.type, Transaction.Type.EXPENSE)
         self.assertEqual(expense.amount, Decimal("50.00"))
+
+    def test_rows_without_a_value_to_compare_are_not_duplicates(self):
+        run = self._import(
+            CSV_SETTINGS + CSV_MAPPING + CSV_REFERENCE_DEDUPLICATION,
+            "statement.csv",
+            CSV_REFERENCE_CONTENT,
+            account=self.checking,
+        )
+
+        self.assertEqual(run.successful_rows, 3)
+        self.assertEqual(run.skipped_rows, 1)
+        self.assertEqual(
+            set(Transaction.objects.values_list("description", flat=True)),
+            {"Groceries", "Bank fee", "Interest"},
+        )
 
     def test_deduplication_by_account_uses_the_run_account(self):
         yaml_config = CSV_SETTINGS + CSV_MAPPING + CSV_ACCOUNT_DEDUPLICATION

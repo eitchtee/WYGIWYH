@@ -274,6 +274,15 @@ deduplication:
         )
         self.assertTrue(is_duplicate)
 
+    def test_deduplication_without_any_field_in_data(self):
+        """Test that a rule with nothing to compare doesn't match every transaction."""
+        for data in ({"date": date(2024, 1, 15)}, {"tags": []}):
+            with self.subTest(data=data):
+                service = self._create_import_service_with_deduplication(
+                    fields=["internal_id", "tags"], match_type="strict"
+                )
+                self.assertFalse(service._check_duplicate_transaction(data))
+
     def test_deduplication_with_entities_list_value(self):
         """Test that list values for m2m entities deduplicate correctly."""
         entity = TransactionEntity.objects.create(name="DB Vertrieb GmbH")
