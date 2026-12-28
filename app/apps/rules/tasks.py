@@ -875,19 +875,19 @@ def check_for_transaction_rules(
                     .order_by("order", "id")
                 )
             elif signal == "transaction_created":
-                rules = automatic_rules.filter(active=True, on_create=True).order_by(
+                rules = automatic_rules.filter(on_create=True).order_by(
                     "order", "id"
                 )
             elif signal == "transaction_updated":
-                rules = automatic_rules.filter(active=True, on_update=True).order_by(
+                rules = automatic_rules.filter(on_update=True).order_by(
                     "order", "id"
                 )
             elif signal == "transaction_deleted":
-                rules = automatic_rules.filter(active=True, on_delete=True).order_by(
+                rules = automatic_rules.filter(on_delete=True).order_by(
                     "order", "id"
                 )
             else:
-                rules = automatic_rules.filter(active=True).order_by("order", "id")
+                rules = automatic_rules.order_by("order", "id")
 
             _log("Testing {} rule(s)...".format(len(rules)))
 

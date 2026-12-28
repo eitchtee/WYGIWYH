@@ -5,7 +5,7 @@
 {% block title %}{% translate 'Share settings' %}{% endblock %}
 
 {% block body %}
-<p class="mb-3 text-subtle">{% translate "Rules only run automatically on their owner's transactions. A rule given to another user is turned off until they turn it on." %}</p>
+<p class="mb-3 text-subtle">{% translate "Everyone turns a shared rule on for their own transactions. It turns off for them when someone else changes it. A rule given to another user is also off until they turn it on." %}</p>
 <form hx-post="{% url "transaction_rule_share_settings" pk=object.id %}" hx-target="#generic-offcanvas" novalidate>
     {% crispy form %}
 </form>

@@ -101,7 +101,7 @@ class TransactionRuleObjectPermissionTests(TestCase):
         self.public_rule.refresh_from_db()
         self.assertTrue(self.public_rule.active)
 
-    def test_shared_user_cannot_toggle_shared_rule(self):
+    def test_shared_user_toggle_leaves_the_owners_switch_alone(self):
         self.login(self.shared_user)
 
         response = self.client.get(
@@ -112,7 +112,7 @@ class TransactionRuleObjectPermissionTests(TestCase):
             **HTMX,
         )
 
-        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.status_code, 204)
         self.shared_rule.refresh_from_db()
         self.assertTrue(self.shared_rule.active)
 

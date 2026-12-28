@@ -1,9 +1,10 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.db import models
+from django.db import models, transaction
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.middleware.thread_local import get_current_user
 from apps.common.models import SharedObject, SharedObjectManager
 
 
@@ -20,6 +21,10 @@ class TransactionRule(SharedObject):
         default=False,
     )
     order = models.PositiveIntegerField(default=0, verbose_name=_("Order"))
+    # "active" is the owner's switch, this is everybody else's
+    turned_on_by = models.ManyToManyField(
+        settings.AUTH_USER_MODEL, related_name="+", blank=True, editable=False
+    )
 
     objects = SharedObjectManager()
     all_objects = models.Manager()  # Unfiltered manager
@@ -36,23 +41,57 @@ class TransactionRule(SharedObject):
         ).distinct()
 
     @classmethod
-    def automatic_for(cls, user):
-        """Rules that run by themselves when ``user``'s transactions change.
-
-        A rule runs with the rights of that user, who never agreed to a rule that
-        someone else shared with them or left without an owner.
-        """
+    def own_rules(cls, user):
+        """Rules that ``user`` switches on and off with "active"."""
         rules = Q(owner=user)
         # Rules from before 0.12.0 have no owner. With a single user, they're theirs
         if not get_user_model().objects.exclude(pk=user.pk).exists():
             rules |= Q(owner=None)
         return cls.all_objects.filter(rules)
 
+    @classmethod
+    def automatic_for(cls, user):
+        """Rules that run by themselves when ``user``'s transactions change.
+
+        A rule runs with the rights of that user, so one that someone else shared
+        with them or left without an owner needs them to turn it on.
+        """
+        own = cls.own_rules(user)
+        return cls.all_objects.filter(
+            Q(pk__in=own.filter(active=True).values("pk"))
+            | Q(
+                pk__in=cls.runnable_by(user)
+                .filter(turned_on_by=user)
+                .exclude(pk__in=own.values("pk"))
+                .values("pk")
+            )
+        )
+
+    def turn_off_for_others(self):
+        """After a change: they turned on what the rule did until now."""
+        user = get_current_user()
+        self.turned_on_by.set(self.turned_on_by.filter(pk=getattr(user, "pk", None)))
+
     def __str__(self):
         return self.name
 
 
-class TransactionRuleAction(models.Model):
+class RuleAction(models.Model):
+    class Meta:
+        abstract = True
+
+    @transaction.atomic
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        self.rule.turn_off_for_others()
+
+    @transaction.atomic
+    def delete(self, *args, **kwargs):
+        self.rule.turn_off_for_others()
+        return super().delete(*args, **kwargs)
+
+
+class TransactionRuleAction(RuleAction):
     class Field(models.TextChoices):
         account = "account", _("Account")
         type = "type", _("Type")
@@ -98,7 +137,7 @@ class TransactionRuleAction(models.Model):
         return "edit_transaction"
 
 
-class UpdateOrCreateTransactionRuleAction(models.Model):
+class UpdateOrCreateTransactionRuleAction(RuleAction):
     """
     Will attempt to find and update latest matching transaction, or create new if none found.
     """

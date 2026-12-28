@@ -1,4 +1,4 @@
-"""Someone else's rule never runs by itself on a user's transactions.
+"""Someone else's rule only runs by itself on a user's transactions if they turn it on.
 
 Regression coverage for GHSA-f62x-88w5-h95f: a rule runs with the rights of the user
 whose transaction triggers it, but its owner alone decides who it is shared with,
@@ -11,6 +11,7 @@ from decimal import Decimal
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.forms.models import model_to_dict
 from django.test import TransactionTestCase, override_settings
 from django.urls import reverse
 from rest_framework.test import APIClient
@@ -257,9 +258,91 @@ class RuleConsentTests(TransactionTestCase):
                 [(_, label)] = field.field.choices
                 self.assertIn(str(data["owner"] and self.mallory), label)
 
-    def test_rules_page_tells_which_rules_do_not_run_by_themselves(self):
+    def toggle(self, user):
+        self.client.force_login(user)
+        return self.client.get(
+            reverse("transaction_rule_toggle_activity", args=[self.rule.id]), **HTMX
+        ).status_code
+
+    def runs_for(self, user):
+        return self.rule in TransactionRule.automatic_for(user)
+
+    def test_everyone_turns_a_rule_of_others_on_for_themselves(self):
+        bruno = get_user_model().objects.create_user(email="b@example.com", password="x")
+        for data in (
+            {"owner": self.mallory.id, "shared_with_users": [self.anna.id, bruno.id]},
+            {"owner": ""},
+        ):
+            with self.subTest(data):
+                self.share(**data)
+                self.assertEqual(self.toggle(self.anna), 204)
+                self.assertTrue(self.runs_for(self.anna))
+                self.assertFalse(self.runs_for(bruno))
+                self.add_on_the_web()
+                self.assertIn("Rewritten", self.descriptions(self.account))
+
+                self.assertEqual(self.toggle(self.anna), 204)
+                self.assertFalse(self.runs_for(self.anna))
+        self.rule.refresh_from_db()
+        self.assertTrue(self.rule.active)
+
+    def test_owner_and_others_switch_independently(self):
         self.share(owner=self.mallory.id, shared_with_users=[self.anna.id])
-        note = "Only runs automatically"
+        self.toggle(self.anna)
+        self.toggle(self.mallory)
+        self.assertTrue(self.runs_for(self.anna))
+        self.assertFalse(self.runs_for(self.mallory))
+
+    def test_rule_turned_on_stops_when_no_longer_shared(self):
+        self.share(owner=self.mallory.id, shared_with_users=[self.anna.id])
+        self.toggle(self.anna)
+        self.share(owner=self.mallory.id, visibility="public")
+        self.assertFalse(self.runs_for(self.anna))
+        self.assertEqual(self.toggle(self.anna), 403)
+
+    def test_changing_a_rule_turns_it_off_for_others(self):
+        self.share(owner=self.mallory.id, shared_with_users=[self.anna.id])
+        edit = self.rule.transaction_actions.get()
+        linked = self.rule.update_or_create_transaction_actions.first()
+        action = {"field": "description", "value": "'Changed'", "order": 0}
+        linked_data = {k: v for k, v in model_to_dict(linked).items() if v is not None}
+        changes = {
+            "rule": ("post", "transaction_rule_edit", self.rule.id,
+                     {"name": "Helpful", "trigger": "1", "on_create": "on", "order": 0}),
+            "action edited": ("post", "transaction_rule_action_edit", edit.id, action),
+            "action added": ("post", "transaction_rule_action_add", self.rule.id,
+                             {**action, "field": "notes"}),
+            "action deleted": ("delete", "transaction_rule_action_delete", edit.id, None),
+            "linked action added": ("post", "update_or_create_transaction_rule_action_add",
+                                    self.rule.id, linked_data),
+            "linked action edited": ("post",
+                                     "update_or_create_transaction_rule_action_edit",
+                                     linked.id, linked_data),
+            "linked action deleted": ("delete",
+                                      "update_or_create_transaction_rule_action_delete",
+                                      linked.id, None),
+        }
+        for name, (method, url, pk, data) in changes.items():
+            with self.subTest(name):
+                self.rule.turned_on_by.set([self.anna, self.mallory])
+                self.client.force_login(self.mallory)
+                response = getattr(self.client, method)(
+                    reverse(url, args=[pk]), data, **HTMX
+                )
+                self.assertEqual(response.status_code, 204)
+                # Whoever changed it knows what it does
+                self.assertEqual(list(self.rule.turned_on_by.all()), [self.mallory])
+
+    def test_sharing_with_more_people_keeps_it_on(self):
+        self.share(owner=self.mallory.id, shared_with_users=[self.anna.id])
+        self.toggle(self.anna)
+        bruno = get_user_model().objects.create_user(email="b@example.com", password="x")
+        self.share(owner=self.mallory.id, shared_with_users=[self.anna.id, bruno.id])
+        self.assertTrue(self.runs_for(self.anna))
+
+    def test_rules_page_tells_which_rules_are_from_others(self):
+        self.share(owner=self.mallory.id, shared_with_users=[self.anna.id])
+        note = "Turns off for you when someone else changes it"
         for user, assertion in (
             (self.anna, self.assertContains),
             (self.mallory, self.assertNotContains),
