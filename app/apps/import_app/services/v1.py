@@ -516,18 +516,29 @@ class ImportService:
     def _check_duplicate_transaction(self, transaction_data: Dict[str, Any]) -> bool:
         for rule in self.deduplication:
             if rule.type == "compare":
+                # Only compare the fields this row has a value for
+                values = {}
+                for field in rule.fields:
+                    value = transaction_data.get(field)
+                    if isinstance(value, list):
+                        value = [v for v in value if v not in (None, "")] or None
+                    if value is not None:
+                        values[field] = value
+
+                # Without any, the query would match every transaction
+                if not values:
+                    continue
+
                 query = Transaction.all_objects.all().values("id")
 
                 # Build query conditions for each field in the rule
-                for field in rule.fields:
-                    if field in transaction_data:
-                        value = transaction_data[field]
-                        query = self._apply_deduplication_filter(
-                            query=query,
-                            field=field,
-                            value=value,
-                            match_type=rule.match_type,
-                        )
+                for field, value in values.items():
+                    query = self._apply_deduplication_filter(
+                        query=query,
+                        field=field,
+                        value=value,
+                        match_type=rule.match_type,
+                    )
 
                 # If we found any matching transaction, it's a duplicate
                 if query.exists():
