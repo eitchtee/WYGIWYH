@@ -56,6 +56,7 @@ class TransactionsGetterLookupScopeTests(TestCase):
             "account__owner__email",
             "owner__password__startswith",
             "category__owner__is_superuser",
+            "category__parent__owner__email",
         ):
             with self.subTest(lookup=lookup), self.assertRaises(ValueError):
                 TransactionsGetter(**{lookup: "x"})
@@ -69,6 +70,14 @@ class TransactionsGetterLookupScopeTests(TestCase):
         self.assertEqual(TransactionsGetter(account__currency__code="USD").sum, Decimal("1"))
         self.assertEqual(TransactionsGetter(owner=self.attacker.id, category__isnull=False).sum, Decimal("1"))
         self.assertEqual(TransactionsGetter().exclude(description="base").sum, Decimal("0"))
+
+    def test_matches_by_parent_category_name(self):
+        self.base.category = TransactionCategory.objects.create(
+            name="Dining", owner=self.attacker, parent=self.category
+        )
+        self.base.save()
+        self.assertEqual(TransactionsGetter(category__parent__name="Food").sum, Decimal("1"))
+        self.assertEqual(TransactionsGetter(category__parent__name="Dining").sum, Decimal("0"))
 
     @patch("apps.rules.signals.check_for_transaction_rules.defer")
     def test_rule_oracle_does_not_fire(self, _defer):
