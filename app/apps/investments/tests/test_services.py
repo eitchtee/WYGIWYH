@@ -252,6 +252,45 @@ class HoldingPerformanceTests(TestCase):
         self.assertEqual(chart["returns"][0], ("VWCE", D("100")))
         self.assertEqual(chart["history"][-1][1], [D("1600"), D("1500")])
 
+    def history_with_a_new_fund(self, price=None):
+        """Month ends of an ETF bought for 1000, now worth 1200, and of a fund
+        bought for 500, without a price unless given."""
+        fund = Currency.objects.create(
+            code="FUND", name="Fund", decimal_places=2, exchange_currency=self.eur
+        )
+        new = Account.objects.create(
+            name="New fund",
+            currency=fund,
+            exchange_currency=self.eur,
+            is_investment=True,
+            is_asset=True,
+        )
+        transfer(self.cash, "1000", self.etf, "10", self.d1)
+        transfer(self.cash, "500", new, "5", self.d1)
+        self.rate("120", self.d1)
+        if price is not None:
+            ExchangeRate.objects.create(
+                from_currency=fund, to_currency=self.eur, rate=D(price), date=timezone.now()
+            )
+        perfs = [get_holding_performance(a, with_history=True) for a in (new, self.etf)]
+        [chart] = portfolio_charts(perfs)
+        [alone] = portfolio_charts(perfs[:1])
+        return chart["history"], alone["history"]
+
+    def test_unpriced_holding_is_left_out_of_value_and_invested(self):
+        history, alone = self.history_with_a_new_fund()
+        self.assertGreater(len(history), 1)
+        for _date, totals in history:
+            self.assertEqual(totals, [D("1200"), D("1000")])
+        # On its own it keeps its months, with nothing in them
+        self.assertEqual(
+            alone, [(date, [D("0"), D("0")]) for date, _totals in history]
+        )
+
+    def test_price_of_zero_stays_a_loss_in_value_and_invested(self):
+        history, _alone = self.history_with_a_new_fund(price="0")
+        self.assertEqual(history[-1][1], [D("1200"), D("1500")])
+
     def test_rebalance_moves_to_targets(self):
         from apps.investments.services import rebalance
 

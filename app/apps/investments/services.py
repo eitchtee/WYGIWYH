@@ -447,7 +447,8 @@ def portfolio_charts(performances):
     """Chart data per total currency (as in summarize with ``convert``): value by
     asset class and by currency, return by investment, and value against invested
     at each month end. Classes are InvestmentClass objects, None for holdings
-    without one. Unpriced holdings are left out of the value figures."""
+    without one. Unpriced holdings are left out of the value figures and the
+    month ends."""
     charts = {}
     for perf in performances:
         figures = in_home_currency(perf) or _native(perf)
@@ -475,9 +476,11 @@ def portfolio_charts(performances):
         # date if portfolios with long histories make this tab slow.
         for point in perf.history:
             totals = chart["history"].setdefault(point["date"], [ZERO, ZERO])
+            # Without a price it is left out of both lines, or it looks like a loss
+            if point["value"] is None:
+                continue
             for i, amount in enumerate((point["value"], point["invested"])):
-                if amount is not None:
-                    totals[i] += _along(amount, path, point["date"]) or ZERO
+                totals[i] += _along(amount, path, point["date"]) or ZERO
     for chart in charts.values():
         for key in ("classes", "currencies"):
             chart[key] = sorted(chart[key].items(), key=lambda item: -item[1])
