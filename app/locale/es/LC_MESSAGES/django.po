@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:43+0000\n"
+"POT-Creation-Date: 2026-12-28 15:44+0000\n"
 "PO-Revision-Date: 2026-07-10 04:57+0000\n"
 "Last-Translator: Juan David Afanador <juanafanador07@gmail.com>\n"
 "Language-Team: Spanish <https://translations.herculino.com/projects/wygiwyh/"
@@ -82,8 +82,8 @@ msgstr "Nuevo balance"
 #: apps/transactions/forms.py:415 apps/transactions/forms.py:596
 #: apps/transactions/forms.py:693 apps/transactions/forms.py:700
 #: apps/transactions/forms.py:942 apps/transactions/forms.py:1219
-#: apps/transactions/models.py:438 apps/transactions/models.py:954
-#: apps/transactions/models.py:1229 apps/transactions/models.py:1660
+#: apps/transactions/models.py:438 apps/transactions/models.py:970
+#: apps/transactions/models.py:1245 apps/transactions/models.py:1676
 #: templates/insights/fragments/month_by_month.html:83
 #: templates/insights/fragments/year_by_year.html:52
 msgid "Category"
@@ -98,8 +98,8 @@ msgstr "Categoría"
 #: apps/transactions/forms.py:604 apps/transactions/forms.py:709
 #: apps/transactions/forms.py:717 apps/transactions/forms.py:935
 #: apps/transactions/forms.py:1212 apps/transactions/models.py:444
-#: apps/transactions/models.py:956 apps/transactions/models.py:1233
-#: apps/transactions/models.py:1666 templates/includes/sidebar.html:168
+#: apps/transactions/models.py:972 apps/transactions/models.py:1249
+#: apps/transactions/models.py:1682 templates/includes/sidebar.html:168
 #: templates/insights/fragments/month_by_month.html:29
 #: templates/insights/fragments/month_by_month.html:32
 #: templates/insights/fragments/year_by_year.html:24
@@ -158,7 +158,7 @@ msgstr "Fecha de Referencia"
 #: apps/splits/forms.py:133 apps/splits/models.py:24 apps/splits/models.py:100
 #: apps/transactions/forms.py:64 apps/transactions/models.py:272
 #: apps/transactions/models.py:341 apps/transactions/models.py:372
-#: apps/transactions/models.py:804 apps/transactions/models.py:1628
+#: apps/transactions/models.py:820 apps/transactions/models.py:1644
 #: apps/users/models.py:584 templates/account_groups/fragments/list.html:22
 #: templates/accounts/fragments/list.html:22
 #: templates/bank_sync/fragments/list.html:20
@@ -333,8 +333,8 @@ msgstr "Las cuentas archivadas no aparecen ni cuentan para su patrimonio neto"
 #: apps/transactions/forms.py:165 apps/transactions/forms.py:435
 #: apps/transactions/forms.py:563 apps/transactions/forms.py:927
 #: apps/transactions/forms.py:1204 apps/transactions/models.py:410
-#: apps/transactions/models.py:914 apps/transactions/models.py:1211
-#: apps/transactions/models.py:1634
+#: apps/transactions/models.py:930 apps/transactions/models.py:1227
+#: apps/transactions/models.py:1650
 #: templates/import_app/fragments/runs/list.html:95
 #: templates/installment_plans/fragments/table.html:17
 #: templates/quick_transactions/fragments/list.html:14
@@ -489,7 +489,7 @@ msgstr ""
 #: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:74
 #: apps/api/serializers/transactions.py:237
 #: apps/api/serializers/transactions.py:391 apps/dca/forms.py:298
-#: apps/transactions/models.py:1168
+#: apps/transactions/models.py:1184
 msgid "This field is required."
 msgstr ""
 
@@ -553,7 +553,7 @@ msgid "A quick transaction with this name already exists."
 msgstr "Ya existe un usuario con este correo."
 
 #: apps/api/serializers/transactions.py:395 apps/dca/forms.py:322
-#: apps/transactions/forms.py:866 apps/transactions/models.py:1171
+#: apps/transactions/forms.py:866 apps/transactions/models.py:1187
 msgid "From and To accounts must be different."
 msgstr "Las cuentas de origen y destino deben ser diferentes."
 
@@ -1237,8 +1237,8 @@ msgstr "Cuenta de Destino"
 #: apps/transactions/forms.py:612 apps/transactions/forms.py:726
 #: apps/transactions/forms.py:733 apps/transactions/forms.py:950
 #: apps/transactions/forms.py:1227 apps/transactions/models.py:393
-#: apps/transactions/models.py:449 apps/transactions/models.py:959
-#: apps/transactions/models.py:1236 apps/transactions/models.py:1671
+#: apps/transactions/models.py:449 apps/transactions/models.py:975
+#: apps/transactions/models.py:1252 apps/transactions/models.py:1687
 #: templates/entities/fragments/list.html:9
 #: templates/entities/pages/index.html:4 templates/includes/sidebar.html:174
 #: templates/insights/fragments/month_by_month.html:40
@@ -1292,8 +1292,8 @@ msgstr "Moneda de pago"
 #: apps/rules/forms.py:201 apps/rules/models.py:105 apps/rules/models.py:357
 #: apps/splits/forms.py:398 apps/splits/models.py:244 apps/splits/models.py:349
 #: apps/transactions/forms.py:590 apps/transactions/forms.py:754
-#: apps/transactions/models.py:434 apps/transactions/models.py:963
-#: apps/transactions/models.py:1239 apps/transactions/models.py:1656
+#: apps/transactions/models.py:434 apps/transactions/models.py:979
+#: apps/transactions/models.py:1255 apps/transactions/models.py:1672
 msgid "Notes"
 msgstr "Notas"
 
@@ -1376,21 +1376,21 @@ msgid "Categories"
 msgstr "Categorías"
 
 #: apps/export_app/forms.py:52 apps/export_app/forms.py:128
-#: apps/transactions/models.py:977 templates/includes/sidebar.html:104
+#: apps/transactions/models.py:993 templates/includes/sidebar.html:104
 #: templates/installment_plans/fragments/list.html:9
 #: templates/installment_plans/pages/index.html:4
 msgid "Installment Plans"
 msgstr "Planes de Cuotas"
 
 #: apps/export_app/forms.py:58 apps/export_app/forms.py:130
-#: apps/transactions/models.py:1276 templates/includes/sidebar.html:110
+#: apps/transactions/models.py:1292 templates/includes/sidebar.html:110
 #: templates/recurring_transactions/fragments/list.html:9
 #: templates/recurring_transactions/pages/index.html:4
 msgid "Recurring Transactions"
 msgstr "Transacciones Recurrentes"
 
 #: apps/export_app/forms.py:64 apps/export_app/forms.py:132
-#: apps/transactions/models.py:1689 templates/includes/sidebar.html:98
+#: apps/transactions/models.py:1705 templates/includes/sidebar.html:98
 #: templates/quick_transactions/pages/index.html:5
 #: templates/quick_transactions/pages/index.html:15
 msgid "Quick Transactions"
@@ -1456,7 +1456,7 @@ msgstr "Archivo ZIP"
 
 #: apps/export_app/forms.py:127 apps/rules/forms.py:197
 #: apps/rules/models.py:103 apps/rules/models.py:381
-#: apps/transactions/models.py:814
+#: apps/transactions/models.py:830
 #: templates/transactions/widgets/sub_transactions.html:39
 #, fuzzy
 #| msgid "transactions"
@@ -1706,7 +1706,7 @@ msgstr "Etiqueta"
 msgid "Untagged"
 msgstr "Sin etiqueta"
 
-#: apps/insights/views.py:60 apps/transactions/models.py:710
+#: apps/insights/views.py:60 apps/transactions/models.py:726
 #: templates/tags/fragments/table.html:69
 msgid "No tags"
 msgstr "Sin etiquetas"
@@ -1808,8 +1808,8 @@ msgstr "Operador"
 
 #: apps/rules/forms.py:178 apps/rules/forms.py:192 apps/rules/models.py:97
 #: apps/rules/models.py:333 apps/transactions/forms.py:554
-#: apps/transactions/models.py:417 apps/transactions/models.py:919
-#: apps/transactions/models.py:1217 apps/transactions/models.py:1641
+#: apps/transactions/models.py:417 apps/transactions/models.py:935
+#: apps/transactions/models.py:1233 apps/transactions/models.py:1657
 #: templates/mini_tools/simulator.html:63
 msgid "Type"
 msgstr "Tipo"
@@ -1817,7 +1817,7 @@ msgstr "Tipo"
 #: apps/rules/forms.py:179 apps/rules/forms.py:193 apps/rules/models.py:98
 #: apps/rules/models.py:337 apps/transactions/filters.py:30
 #: apps/transactions/forms.py:558 apps/transactions/forms.py:736
-#: apps/transactions/models.py:419 apps/transactions/models.py:1643
+#: apps/transactions/models.py:419 apps/transactions/models.py:1659
 #: templates/cotton/transaction/item.html:25
 #: templates/cotton/transaction/item.html:36
 #: templates/splits/pages/event_report.html:60
@@ -1830,7 +1830,7 @@ msgstr "Pagado"
 #: apps/rules/models.py:345 apps/transactions/forms.py:173
 #: apps/transactions/forms.py:574 apps/transactions/forms.py:741
 #: apps/transactions/forms.py:956 apps/transactions/models.py:421
-#: apps/transactions/models.py:937 apps/transactions/models.py:1241
+#: apps/transactions/models.py:953 apps/transactions/models.py:1257
 msgid "Reference Date"
 msgstr "Fecha de Referencia"
 
@@ -1838,8 +1838,8 @@ msgstr "Fecha de Referencia"
 #: apps/rules/models.py:349 apps/splits/forms.py:379 apps/splits/models.py:235
 #: apps/splits/models.py:282 apps/splits/models.py:346
 #: apps/transactions/forms.py:75 apps/transactions/forms.py:581
-#: apps/transactions/models.py:427 apps/transactions/models.py:808
-#: apps/transactions/models.py:1222 apps/transactions/models.py:1649
+#: apps/transactions/models.py:427 apps/transactions/models.py:824
+#: apps/transactions/models.py:1238 apps/transactions/models.py:1665
 #: templates/insights/fragments/sankey.html:103
 #: templates/installment_plans/fragments/table.html:18
 #: templates/mini_tools/simulator.html:70
@@ -1854,27 +1854,27 @@ msgstr "Monto"
 #: apps/rules/models.py:104 apps/rules/models.py:353 apps/splits/forms.py:389
 #: apps/splits/models.py:25 apps/splits/models.py:230
 #: apps/transactions/forms.py:585 apps/transactions/forms.py:745
-#: apps/transactions/models.py:432 apps/transactions/models.py:921
-#: apps/transactions/models.py:1225 apps/transactions/models.py:1654
+#: apps/transactions/models.py:432 apps/transactions/models.py:937
+#: apps/transactions/models.py:1241 apps/transactions/models.py:1670
 msgid "Description"
 msgstr "Descripción"
 
 #: apps/rules/forms.py:186 apps/rules/forms.py:203 apps/rules/models.py:109
 #: apps/rules/models.py:361 apps/transactions/models.py:479
-#: apps/transactions/models.py:1676
+#: apps/transactions/models.py:1692
 msgid "Internal Note"
 msgstr "Nota Interna"
 
 #: apps/rules/forms.py:187 apps/rules/forms.py:204 apps/rules/models.py:110
 #: apps/rules/models.py:365 apps/transactions/models.py:481
-#: apps/transactions/models.py:1678
+#: apps/transactions/models.py:1694
 msgid "Internal ID"
 msgstr "ID Interno"
 
 #: apps/rules/forms.py:190 apps/rules/forms.py:205 apps/rules/models.py:101
 #: apps/rules/models.py:385 apps/transactions/forms.py:758
 #: apps/transactions/models.py:281 apps/transactions/models.py:422
-#: apps/transactions/models.py:1644
+#: apps/transactions/models.py:1660
 msgid "Mute"
 msgstr "Silenciar"
 
@@ -1900,8 +1900,8 @@ msgstr "Ejecuciones"
 
 #: apps/rules/forms.py:445 apps/rules/forms.py:480 apps/rules/forms.py:515
 #: apps/splits/forms.py:407 apps/splits/models.py:485
-#: apps/transactions/models.py:502 apps/transactions/models.py:781
-#: apps/transactions/models.py:841
+#: apps/transactions/models.py:502 apps/transactions/models.py:797
+#: apps/transactions/models.py:857
 msgid "Transaction"
 msgstr "Transacción"
 
@@ -2285,7 +2285,7 @@ msgstr ""
 
 #: apps/splits/models.py:270 apps/splits/models.py:406
 #: apps/splits/models.py:498 apps/transactions/models.py:405
-#: apps/transactions/models.py:1201 apps/transactions/models.py:1622
+#: apps/transactions/models.py:1217 apps/transactions/models.py:1638
 #: templates/calendar_view/fragments/list.html:46
 #: templates/calendar_view/fragments/list.html:48
 #: templates/calendar_view/fragments/list.html:56
@@ -2336,23 +2336,23 @@ msgstr ""
 msgid "Payment"
 msgstr "Moneda de pago"
 
-#: apps/splits/models.py:419 apps/transactions/models.py:846
+#: apps/splits/models.py:419 apps/transactions/models.py:862
 msgid "File"
 msgstr "Archivo"
 
-#: apps/splits/models.py:421 apps/transactions/models.py:848
+#: apps/splits/models.py:421 apps/transactions/models.py:864
 msgid "Original Name"
 msgstr "Nombre Original"
 
-#: apps/splits/models.py:423 apps/transactions/models.py:850
+#: apps/splits/models.py:423 apps/transactions/models.py:866
 msgid "Content Type"
 msgstr "Tipo de Contenido"
 
-#: apps/splits/models.py:425 apps/transactions/models.py:852
+#: apps/splits/models.py:425 apps/transactions/models.py:868
 msgid "Size"
 msgstr "Tamaño"
 
-#: apps/splits/models.py:432 apps/transactions/models.py:857
+#: apps/splits/models.py:432 apps/transactions/models.py:873
 msgid "Uploaded By"
 msgstr "Subido por"
 
@@ -2703,7 +2703,7 @@ msgid "Upload"
 msgstr "Subir"
 
 #: apps/transactions/forms.py:440 apps/transactions/forms.py:1233
-#: apps/transactions/models.py:1140
+#: apps/transactions/models.py:1156
 #, fuzzy
 #| msgid "To Account"
 msgid "To account"
@@ -2722,11 +2722,11 @@ msgstr "Monto de Origen"
 msgid "To Amount"
 msgstr "Monto de Destino"
 
-#: apps/transactions/forms.py:827 apps/transactions/models.py:1200
-#: apps/transactions/models.py:1621 templates/cotton/transaction/item.html:54
+#: apps/transactions/forms.py:827 apps/transactions/models.py:1216
+#: apps/transactions/models.py:1637 templates/cotton/transaction/item.html:54
 #: templates/cotton/transaction/item.html:62
 #: templates/cotton/transaction/item.html:272
-#: templates/cotton/transaction/item.html:304
+#: templates/cotton/transaction/item.html:317
 #: templates/cotton/ui/quick_transactions_buttons.html:40
 #: templates/cotton/ui/transactions_fab.html:44
 msgid "Transfer"
@@ -2842,8 +2842,8 @@ msgid ""
 "transactions"
 msgstr ""
 
-#: apps/transactions/models.py:404 apps/transactions/models.py:1199
-#: apps/transactions/models.py:1620
+#: apps/transactions/models.py:404 apps/transactions/models.py:1215
+#: apps/transactions/models.py:1636
 #: templates/calendar_view/fragments/list.html:42
 #: templates/calendar_view/fragments/list.html:44
 #: templates/calendar_view/fragments/list.html:52
@@ -2861,16 +2861,17 @@ msgstr ""
 msgid "Income"
 msgstr "Ingreso"
 
-#: apps/transactions/models.py:460 apps/transactions/models.py:976
+#: apps/transactions/models.py:460 apps/transactions/models.py:992
 #: templates/cotton/transaction/item.html:262
-#: templates/cotton/transaction/item.html:289
-#: templates/cotton/transaction/item.html:299
+#: templates/cotton/transaction/item.html:302
+#: templates/cotton/transaction/item.html:312
 msgid "Installment Plan"
 msgstr "Plan de Cuotas"
 
-#: apps/transactions/models.py:469 apps/transactions/models.py:1275
+#: apps/transactions/models.py:469 apps/transactions/models.py:1291
 #: templates/cotton/transaction/item.html:252
-#: templates/cotton/transaction/item.html:282
+#: templates/cotton/transaction/item.html:284
+#: templates/cotton/transaction/item.html:294
 msgid "Recurring Transaction"
 msgstr "Transacción Recurrente"
 
@@ -2888,158 +2889,158 @@ msgstr "Eliminado"
 msgid "Deleted At"
 msgstr "Eliminado en"
 
-#: apps/transactions/models.py:599
+#: apps/transactions/models.py:615
 msgid "A transfer needs one expense and one income."
 msgstr ""
 
-#: apps/transactions/models.py:601
+#: apps/transactions/models.py:617
 msgid "A transfer needs two different accounts."
 msgstr ""
 
-#: apps/transactions/models.py:605
+#: apps/transactions/models.py:621
 msgid "This transaction is already part of another transfer."
 msgstr ""
 
-#: apps/transactions/models.py:712
+#: apps/transactions/models.py:728
 msgid "No category"
 msgstr "Sin categoría"
 
-#: apps/transactions/models.py:714
+#: apps/transactions/models.py:730
 msgid "No description"
 msgstr "Sin descripción"
 
-#: apps/transactions/models.py:813
+#: apps/transactions/models.py:829
 #, fuzzy
 #| msgid "transactions"
 msgid "Sub-transaction"
 msgstr "transacciones"
 
-#: apps/transactions/models.py:862
+#: apps/transactions/models.py:878
 msgid "Transaction Attachment"
 msgstr "Archivos Adjunto"
 
-#: apps/transactions/models.py:863
+#: apps/transactions/models.py:879
 msgid "Transaction Attachments"
 msgstr "Archivos Adjuntos"
 
-#: apps/transactions/models.py:908 templates/includes/sidebar.html:57
+#: apps/transactions/models.py:924 templates/includes/sidebar.html:57
 msgid "Yearly"
 msgstr "Anual"
 
-#: apps/transactions/models.py:909 apps/users/models.py:469
+#: apps/transactions/models.py:925 apps/users/models.py:469
 #: templates/includes/sidebar.html:51
 msgid "Monthly"
 msgstr "Mensual"
 
-#: apps/transactions/models.py:910
+#: apps/transactions/models.py:926
 msgid "Weekly"
 msgstr "Semanal"
 
-#: apps/transactions/models.py:911
+#: apps/transactions/models.py:927
 msgid "Daily"
 msgstr "Diario"
 
-#: apps/transactions/models.py:924
+#: apps/transactions/models.py:940
 msgid "Number of Installments"
 msgstr "Cantidad de cuotas"
 
-#: apps/transactions/models.py:929
+#: apps/transactions/models.py:945
 msgid "Installment Start"
 msgstr "Cuota de Inicio"
 
-#: apps/transactions/models.py:930
+#: apps/transactions/models.py:946
 msgid "The installment number to start counting from"
 msgstr "El número de la cuota desde la cual comenzar a contar"
 
-#: apps/transactions/models.py:935 apps/transactions/models.py:1245
+#: apps/transactions/models.py:951 apps/transactions/models.py:1261
 msgid "Start Date"
 msgstr "Fecha de Inicio"
 
-#: apps/transactions/models.py:939 apps/transactions/models.py:1246
+#: apps/transactions/models.py:955 apps/transactions/models.py:1262
 msgid "End Date"
 msgstr "Fecha de Fin"
 
-#: apps/transactions/models.py:944
+#: apps/transactions/models.py:960
 msgid "Recurrence"
 msgstr "Recurrencia"
 
-#: apps/transactions/models.py:947
+#: apps/transactions/models.py:963
 msgid "Installment Amount"
 msgstr "Monto de la Cuota"
 
-#: apps/transactions/models.py:966 apps/transactions/models.py:1265
+#: apps/transactions/models.py:982 apps/transactions/models.py:1281
 msgid "Add description to transactions"
 msgstr "Agregar descripción a las transacciones"
 
-#: apps/transactions/models.py:969 apps/transactions/models.py:1268
+#: apps/transactions/models.py:985 apps/transactions/models.py:1284
 msgid "Add notes to transactions"
 msgstr "Agregar notas a las transacciones"
 
-#: apps/transactions/models.py:1147
+#: apps/transactions/models.py:1163
 #, fuzzy
 #| msgid "To Amount"
 msgid "To amount"
 msgstr "Monto de Destino"
 
-#: apps/transactions/models.py:1148
+#: apps/transactions/models.py:1164
 msgid "Leave empty to use the same amount"
 msgstr ""
 
-#: apps/transactions/models.py:1186
+#: apps/transactions/models.py:1202
 msgid "You no longer have access to an account this item uses."
 msgstr ""
 
-#: apps/transactions/models.py:1204 templates/mini_tools/simulator.html:129
+#: apps/transactions/models.py:1220 templates/mini_tools/simulator.html:129
 msgid "day(s)"
 msgstr "día(s)"
 
-#: apps/transactions/models.py:1205 templates/mini_tools/simulator.html:130
+#: apps/transactions/models.py:1221 templates/mini_tools/simulator.html:130
 msgid "week(s)"
 msgstr "semana(s)"
 
-#: apps/transactions/models.py:1206 templates/mini_tools/simulator.html:131
+#: apps/transactions/models.py:1222 templates/mini_tools/simulator.html:131
 msgid "month(s)"
 msgstr "mes(es)"
 
-#: apps/transactions/models.py:1207 templates/mini_tools/simulator.html:132
+#: apps/transactions/models.py:1223 templates/mini_tools/simulator.html:132
 msgid "year(s)"
 msgstr "año(s)"
 
-#: apps/transactions/models.py:1209
+#: apps/transactions/models.py:1225
 #: templates/recurring_transactions/fragments/list.html:18
 msgid "Paused"
 msgstr "Pausado"
 
-#: apps/transactions/models.py:1248
+#: apps/transactions/models.py:1264
 msgid "Recurrence Type"
 msgstr "Tipo de Recurrencia"
 
-#: apps/transactions/models.py:1251
+#: apps/transactions/models.py:1267
 msgid "Recurrence Interval"
 msgstr "Intervalo de Recurrencia"
 
-#: apps/transactions/models.py:1254
+#: apps/transactions/models.py:1270
 msgid "Keep at most"
 msgstr "Mantener como máximo"
 
-#: apps/transactions/models.py:1258
+#: apps/transactions/models.py:1274
 msgid "Last Generated Date"
 msgstr "Última Fecha Generada"
 
-#: apps/transactions/models.py:1261
+#: apps/transactions/models.py:1277
 msgid "Last Generated Reference Date"
 msgstr "Última Fecha de Referencia Generada"
 
-#: apps/transactions/models.py:1688 templates/cotton/transaction/item.html:245
+#: apps/transactions/models.py:1704 templates/cotton/transaction/item.html:245
 #: templates/cotton/ui/transactions_fab.html:59
 msgid "Quick Transaction"
 msgstr "Transacción Rápida"
 
-#: apps/transactions/models.py:1744
+#: apps/transactions/models.py:1760
 msgid "Auto-Tagger Model"
 msgstr ""
 
-#: apps/transactions/models.py:1745
+#: apps/transactions/models.py:1761
 msgid "Auto-Tagger Models"
 msgstr ""
 
@@ -3053,35 +3054,35 @@ msgstr "%(value)s tiene demasiados decimales. El máximo permitido es 30."
 msgid "%(value)s is not a non-negative number"
 msgstr "%(value)s no es un número positivo"
 
-#: apps/transactions/views/actions.py:61
+#: apps/transactions/views/actions.py:62
 #, python-format
 msgid "%(count)s transaction marked as paid"
 msgid_plural "%(count)s transactions marked as paid"
 msgstr[0] "%(count)s transacción marcada como pagada"
 msgstr[1] "%(count)s transacciones marcadas como pagadas"
 
-#: apps/transactions/views/actions.py:84
+#: apps/transactions/views/actions.py:85
 #, python-format
 msgid "%(count)s transaction marked as not paid"
 msgid_plural "%(count)s transactions marked as not paid"
 msgstr[0] "%(count)s transacción marcada como no pagada"
 msgstr[1] "%(count)s transacciones marcadas como no pagadas"
 
-#: apps/transactions/views/actions.py:108
+#: apps/transactions/views/actions.py:109
 #, python-format
 msgid "%(count)s transaction deleted successfully"
 msgid_plural "%(count)s transactions deleted successfully"
 msgstr[0] "%(count)s transacción eliminada con éxito"
 msgstr[1] "%(count)s transacciones eliminadas con éxito"
 
-#: apps/transactions/views/actions.py:142
+#: apps/transactions/views/actions.py:143
 #, python-format
 msgid "%(count)s transaction restored successfully"
 msgid_plural "%(count)s transactions restored successfully"
 msgstr[0] "%(count)s transacción restaurada con éxito"
 msgstr[1] "%(count)s transacciones restauradas con éxito"
 
-#: apps/transactions/views/actions.py:174
+#: apps/transactions/views/actions.py:175
 #: apps/transactions/views/transactions.py:441
 #, python-format
 msgid "%(count)s transaction updated successfully"
@@ -3089,7 +3090,7 @@ msgid_plural "%(count)s transactions updated successfully"
 msgstr[0] "%(count)s transacción actualizada exitosamente"
 msgstr[1] "%(count)s transacciones actualizadas exitosamente"
 
-#: apps/transactions/views/actions.py:251
+#: apps/transactions/views/actions.py:252
 #, python-format
 msgid "%(count)s transaction duplicated successfully"
 msgid_plural "%(count)s transactions duplicated successfully"
@@ -3123,33 +3124,33 @@ msgstr "Ítem agregado con éxito"
 msgid "Convert into quick transaction"
 msgstr "Editar transacción rápida"
 
-#: apps/transactions/views/conversions.py:114
+#: apps/transactions/views/conversions.py:117
 #: apps/transactions/views/recurring_transactions.py:116
 msgid "Recurring Transaction added successfully"
 msgstr "Transacción Recurrente añadida exitosamente"
 
-#: apps/transactions/views/conversions.py:136
+#: apps/transactions/views/conversions.py:139
 #, fuzzy
 #| msgid "Edit recurring transaction"
 msgid "Convert into recurring transaction"
 msgstr "Editar transacción recurrente"
 
-#: apps/transactions/views/conversions.py:155
+#: apps/transactions/views/conversions.py:158
 #: apps/transactions/views/installment_plans.py:91
 msgid "Installment Plan added successfully"
 msgstr "Plan de cuotas agregado con éxito"
 
-#: apps/transactions/views/conversions.py:175
+#: apps/transactions/views/conversions.py:178
 #, fuzzy
 #| msgid "Edit installment plan"
 msgid "Convert into installment plan"
 msgstr "Editar plan de cuotas"
 
-#: apps/transactions/views/conversions.py:195
+#: apps/transactions/views/conversions.py:198
 msgid "Transaction converted into a transfer"
 msgstr ""
 
-#: apps/transactions/views/conversions.py:226
+#: apps/transactions/views/conversions.py:229
 #, fuzzy
 #| msgid "Edit quick transaction"
 msgid "Convert into transfer"
@@ -3253,7 +3254,7 @@ msgstr "Transacción restaurada exitosamente"
 msgid "Transfer added successfully"
 msgstr "Transferencia añadida exitosamente"
 
-#: apps/transactions/views/transactions.py:602
+#: apps/transactions/views/transactions.py:604
 #, fuzzy
 #| msgid "Transfer added successfully"
 msgid "Transfer updated successfully"
@@ -3660,7 +3661,7 @@ msgstr "Compartir"
 #: templates/bank_sync/fragments/list.html:50
 #: templates/categories/fragments/table.html:53
 #: templates/cotton/transaction/item.html:192
-#: templates/cotton/transaction/item.html:333
+#: templates/cotton/transaction/item.html:346
 #: templates/cotton/ui/deleted_transactions_action_bar.html:57
 #: templates/cotton/ui/transactions_action_bar.html:75
 #: templates/cotton/ui/transactions_action_bar.html:107
@@ -3697,7 +3698,7 @@ msgstr "Borrar"
 #: templates/bank_sync/fragments/list.html:54
 #: templates/categories/fragments/table.html:58
 #: templates/cotton/transaction/item.html:194
-#: templates/cotton/transaction/item.html:339
+#: templates/cotton/transaction/item.html:352
 #: templates/cotton/ui/deleted_transactions_action_bar.html:58
 #: templates/cotton/ui/transactions_action_bar.html:76
 #: templates/cotton/ui/transactions_action_bar.html:105
@@ -3732,7 +3733,7 @@ msgstr "¿Estás seguro?"
 #: templates/accounts/fragments/list.html:76
 #: templates/categories/fragments/table.html:59
 #: templates/cotton/transaction/item.html:195
-#: templates/cotton/transaction/item.html:340
+#: templates/cotton/transaction/item.html:353
 #: templates/cotton/ui/deleted_transactions_action_bar.html:58
 #: templates/cotton/ui/transactions_action_bar.html:76
 #: templates/cotton/ui/transactions_action_bar.html:105
@@ -3759,7 +3760,7 @@ msgstr "¡No podrás revertir esto!"
 #: templates/bank_sync/fragments/list.html:56
 #: templates/categories/fragments/table.html:60
 #: templates/cotton/transaction/item.html:196
-#: templates/cotton/transaction/item.html:341
+#: templates/cotton/transaction/item.html:354
 #: templates/currencies/fragments/list.html:46
 #: templates/dca/fragments/strategy/details.html:77
 #: templates/dca/fragments/strategy/list.html:44
@@ -3984,39 +3985,40 @@ msgstr "Intercambiar"
 msgid "Already part of a plan or recurrence"
 msgstr ""
 
-#: templates/cotton/transaction/item.html:291
+#: templates/cotton/transaction/item.html:286
+#: templates/cotton/transaction/item.html:304
 msgid "Not available for transfers"
 msgstr ""
 
-#: templates/cotton/transaction/item.html:313
+#: templates/cotton/transaction/item.html:326
 #: templates/includes/transactions_bulk_actions.html:22
 msgid "Move to previous month"
 msgstr "Mover al mes anterior"
 
-#: templates/cotton/transaction/item.html:317
+#: templates/cotton/transaction/item.html:330
 #: templates/includes/transactions_bulk_actions.html:28
 msgid "Move to next month"
 msgstr "Mover al mes siguiente"
 
-#: templates/cotton/transaction/item.html:320
+#: templates/cotton/transaction/item.html:333
 #: templates/includes/transactions_bulk_actions.html:33
 msgid "Move to today"
 msgstr "Mover a hoy"
 
-#: templates/cotton/transaction/item.html:324
+#: templates/cotton/transaction/item.html:337
 #: templates/cotton/ui/transactions_action_bar.html:71
 #: templates/cotton/ui/transactions_action_bar.html:98
 msgid "Duplicate"
 msgstr "Duplicado"
 
-#: templates/cotton/transaction/item.html:327
+#: templates/cotton/transaction/item.html:340
 #: templates/cotton/ui/deleted_transactions_action_bar.html:53
 #: templates/export_app/fragments/restore.html:39
 #: templates/export_app/pages/index.html:18
 msgid "Restore"
 msgstr "Restaurar"
 
-#: templates/cotton/transaction/item.html:373
+#: templates/cotton/transaction/item.html:386
 #, python-format
 msgid "%(counter)s item"
 msgid_plural "%(counter)s items"
