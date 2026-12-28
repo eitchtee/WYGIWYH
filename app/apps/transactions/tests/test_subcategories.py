@@ -126,7 +126,7 @@ class SubcategoryTests(TestCase):
         self.assertContains(response, "home")
 
     def test_other_insights_roll_up(self):
-        for data in (get_month_by_month_data(), get_year_by_year_data()):
+        for data in (get_month_by_month_data(self.user), get_year_by_year_data(self.user)):
             self.assertEqual(
                 {item["name"] for item in data["items"].values()},
                 {"Zoo car", "Rent", None},

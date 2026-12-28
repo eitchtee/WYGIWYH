@@ -22,6 +22,7 @@ from django.utils import timezone
 from openpyxl.utils.exceptions import InvalidFileException
 
 from apps.accounts.models import Account, AccountGroup
+from apps.common.middleware.thread_local import get_current_user
 from apps.currencies.models import Currency
 from apps.import_app.models import ImportRun, ImportProfile
 from apps.import_app.schemas import version_1
@@ -74,6 +75,8 @@ class ImportService:
             if transform.type == "line"
         }
         self._file_lines: Dict[int, tuple[str, list[str]]] = {}
+        # Parents created before their own row in a category import
+        self._new_parents: Dict[str, TransactionCategory] = {}
 
         # Ensure temp directory exists
         os.makedirs(settings.IMPORT_TEMP_ROOT, exist_ok=True)
@@ -283,6 +286,10 @@ class ImportService:
         tags = []
         entities = []
         # Handle related objects first
+        category_parent = data.pop("category_parent", None)
+        if category_parent:
+            data.setdefault("category", category_parent)
+
         if "category" in data:
             if "category" in data:
                 category_name = data.pop("category")
@@ -308,7 +315,7 @@ class ImportService:
                                     )
                                 except TransactionCategory.DoesNotExist:
                                     category = TransactionCategory(name=category_name)
-                                    category.save()
+                                    self._save_category(category, category_parent)
                             else:
                                 category = TransactionCategory.objects.filter(
                                     name=category_name
@@ -472,9 +479,29 @@ class ImportService:
         return currency
 
     def _create_category(self, data: Dict[str, Any]) -> TransactionCategory:
-        category = TransactionCategory.objects.create(**data)
+        parent_name = data.pop("parent", None)
+        category = self._new_parents.pop(data.get("name"), None)
+        if category is None:
+            category = TransactionCategory()
+        for field, value in data.items():
+            setattr(category, field, value)
+        self._save_category(category, parent_name)
         self.import_run.categories.add(category)
         return category
+
+    def _save_category(
+        self, category: TransactionCategory, parent_name: str | None
+    ) -> None:
+        # Some files repeat a top level category's name as its own parent
+        if parent_name and parent_name != category.name:
+            category.parent, created = TransactionCategory.objects.get_or_create(
+                name=parent_name, owner=get_current_user()
+            )
+            if created:
+                self._new_parents[parent_name] = category.parent
+                self.import_run.categories.add(category.parent)
+            category.clean()
+        category.save()
 
     def _create_tag(self, data: Dict[str, Any]) -> TransactionTag:
         tag = TransactionTag.objects.create(**data)

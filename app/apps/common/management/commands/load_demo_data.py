@@ -4,7 +4,7 @@ Run on an empty database (the demo reset flushes first). Covers every feature:
 multi-currency accounts, exchange rates, an ETF and Bitcoin tracked as
 currencies with DCA strategies, transfers, a credit card using reference
 dates, installment plans, recurring transactions, quick transactions, rules,
-filter presets, muted/unpaid/archived/deactivated examples, and investments:
+filter presets, subcategories, muted/unpaid/archived/deactivated examples, and investments:
 unit-priced (ETF, crypto, a stock with dividends, a sale and gifted shares, gold)
 and value-tracked (savings, a retirement fund) holdings in asset classes. The
 Lisbon trip is also a split event.
@@ -253,6 +253,18 @@ class Command(BaseCommand):
                 "Dividends", "Market result",
             ]
         }
+        for parent, names in {
+            "Food": ["Groceries", "Dining"],
+            "Home": ["Rent", "Utilities"],
+            "Transport": ["Ride-hailing", "Public transit", "Car"],
+        }.items():
+            if parent not in self.cats:
+                self.cats[parent] = TransactionCategory.objects.create(name=parent)
+            for name in names:
+                category = self.cats.get(name) or TransactionCategory(name=name)
+                category.parent = self.cats[parent]
+                category.save()
+                self.cats[name] = category
         self.cats["Cable TV"] = TransactionCategory.objects.create(
             name="Cable TV", active=False  # deactivated: hidden from new transactions
         )
@@ -370,7 +382,7 @@ class Command(BaseCommand):
                     self.tx(card, EX, q(rng.uniform(28, 95)), d, f"Dinner at {place}", "Dining",
                             ["fun"], [place], reference=ref)
                 elif kind == "uber":
-                    self.tx(card, EX, q(rng.uniform(9, 32)), d, "Uber ride", "Transport",
+                    self.tx(card, EX, q(rng.uniform(9, 32)), d, "Uber ride", "Ride-hailing",
                             entities=["Uber"], reference=ref)
                 else:
                     self.tx(card, EX, q(rng.uniform(25, 140)), d, "Household stuff", "Shopping",
@@ -502,7 +514,7 @@ class Command(BaseCommand):
                 notes="Unpaid income is a projection until you mark it as paid.")
         # Upcoming expense that isn't paid yet
         self.tx(checking, EX, Decimal("612.00"), self.day(1, 18), "Car insurance (yearly)",
-                "Transport", ["essentials"])
+                "Car", ["essentials"])
         # Cancelled service on a deactivated category
         self.tx(checking, EX, Decimal("49.90"), self.day(-HISTORY_MONTHS, 8), "Cable TV",
                 "Cable TV", ["home"])
@@ -531,7 +543,7 @@ class Command(BaseCommand):
         )
         QuickTransaction.objects.create(
             name="Bus ticket", account=cash, type=EX, amount=Decimal("2.75"),
-            description="Bus ticket", category=self.cats["Transport"],
+            description="Bus ticket", category=self.cats["Public transit"],
         )
         lunch = QuickTransaction.objects.create(
             name="Lunch near the office", account=card, type=EX, amount=Decimal("13.90"),
@@ -542,11 +554,11 @@ class Command(BaseCommand):
 
         # Rules run on transactions you create or edit
         ride = TransactionRule.objects.create(
-            name="Ride-hailing is Transport",
+            name="Categorize ride-hailing",
             description="Categorize Uber and Lyft rides automatically.",
             trigger="'uber' in description.lower() or 'lyft' in description.lower()",
         )
-        TransactionRuleAction.objects.create(rule=ride, field="category", value="'Transport'")
+        TransactionRuleAction.objects.create(rule=ride, field="category", value="'Ride-hailing'")
         TransactionRuleAction.objects.create(rule=ride, field="entities", value="['Uber']")
         big = TransactionRule.objects.create(
             name="Flag big expenses",
