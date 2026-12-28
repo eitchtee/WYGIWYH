@@ -226,6 +226,47 @@
   border-bottom-right-radius: var(--radius-box, 0.5rem);
 }
 
+/* Options and table rows listed under their parent, joined to it by tree lines */
+.ts-dropdown .option.tree-child,
+.tree-child > .tree-cell {
+  position: relative;
+  padding-inline-start: 2.25rem;
+}
+
+.ts-dropdown .tree-child .ts-tree-parent {
+  display: none;
+}
+
+.option.tree-child::before,
+.option.tree-child::after,
+.tree-child > .tree-cell::before,
+.tree-child > .tree-cell::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1.125rem;
+  top: 0;
+  border-color: color-mix(in oklab, var(--color-base-content) 30%, transparent);
+}
+
+.option.tree-child::before,
+.tree-child > .tree-cell::before {
+  height: 100%;
+  border-inline-start-width: 1px;
+}
+
+/* The line stops at the last child */
+.option.tree-child:not(:has(+ .tree-child))::before,
+.tree-child:not(:has(+ .tree-child)) > .tree-cell::before {
+  height: 50%;
+}
+
+.option.tree-child::after,
+.tree-child > .tree-cell::after {
+  width: 0.625rem;
+  height: 50%;
+  border-bottom-width: 1px;
+}
+
 /* Disabled options */
 .ts-dropdown .option,
 .ts-dropdown [data-disabled],

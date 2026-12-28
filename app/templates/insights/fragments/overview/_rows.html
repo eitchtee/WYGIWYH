@@ -1,0 +1,22 @@
+{% comment %}
+  The rows of one overview level, each followed by its children. Expects: nodes,
+  levels (this level first) and depth. A lone child without a value would only
+  repeat its parent, so its own children take its place.
+{% endcomment %}
+{% for node in nodes.values %}
+  {% if depth == 0 %}
+    {% include "insights/fragments/overview/_row.html" with is_root=True row_class="font-semibold" empty_label=levels.0.empty search_path=node.search_path %}
+    {% include "insights/fragments/overview/_rows.html" with nodes=node.children levels=levels|slice:"1:" depth=1 %}
+  {% elif node.name or nodes.values|length > 1 %}
+    {% if depth == 1 %}
+      {% include "insights/fragments/overview/_row.html" with is_root=False row_class="bg-base-200" indent="ps-6" icon=levels.0.icon empty_label=levels.0.empty search_path=node.search_path %}
+    {% elif depth == 2 %}
+      {% include "insights/fragments/overview/_row.html" with is_root=False row_class="bg-base-300" indent="ps-10" icon=levels.0.icon empty_label=levels.0.empty search_path=node.search_path %}
+    {% else %}
+      {% include "insights/fragments/overview/_row.html" with is_root=False row_class="bg-base-300" indent="ps-14" icon=levels.0.icon empty_label=levels.0.empty search_path=node.search_path %}
+    {% endif %}
+    {% include "insights/fragments/overview/_rows.html" with nodes=node.children levels=levels|slice:"1:" depth=depth|add:1 %}
+  {% else %}
+    {% include "insights/fragments/overview/_rows.html" with nodes=node.children levels=levels|slice:"1:" %}
+  {% endif %}
+{% endfor %}

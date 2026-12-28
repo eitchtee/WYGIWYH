@@ -213,7 +213,7 @@ def investment_detail(request, account_id):
         Transaction.objects.filter(account=account)
         .select_related(
             "linked_transaction__account__currency",
-            "category",
+            "category__parent",
             "account__currency__exchange_currency",
             "account__exchange_currency",
         )

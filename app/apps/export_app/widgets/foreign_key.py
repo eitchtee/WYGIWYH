@@ -74,6 +74,13 @@ class AllObjectsForeignKeyWidget(ForeignKeyWidget):
         return super().get_queryset(value, row, *args, **kwargs)
 
 
+class UnscopedForeignKeyWidget(ForeignKeyWidget):
+    """Looks up ids among every user's objects; restore runs as the admin."""
+
+    def get_queryset(self, value, row, *args, **kwargs):
+        return self.model.all_objects.all()
+
+
 class AutoCreateForeignKeyWidget(ForeignKeyWidget):
     def clean(self, value, row=None, *args, **kwargs):
         if value:

@@ -237,6 +237,14 @@ def check_for_transaction_rules(
                 f"{prefix}category_id": (
                     transaction.category.id if transaction.category else None
                 ),
+                f"{prefix}category_parent_name": (
+                    transaction.category.parent.name
+                    if transaction.category and transaction.category.parent
+                    else None
+                ),
+                f"{prefix}category_parent_id": (
+                    transaction.category.parent_id if transaction.category else None
+                ),
                 f"{prefix}tag_names": (
                     [x.name for x in transaction.tags.all()] if transaction.id else []
                 ),
@@ -300,6 +308,12 @@ def check_for_transaction_rules(
                 f"{prefix}is_archived_account": transaction.get("is_archived"),
                 f"{prefix}category_name": transaction.get("category", (None, None))[1],
                 f"{prefix}category_id": transaction.get("category", (None, None))[0],
+                f"{prefix}category_parent_name": transaction.get(
+                    "category_parent", (None, None)
+                )[1],
+                f"{prefix}category_parent_id": transaction.get(
+                    "category_parent", (None, None)
+                )[0],
                 f"{prefix}tag_names": [x[1] for x in transaction.get("tags", [])],
                 f"{prefix}tag_ids": [x[0] for x in transaction.get("tags", [])],
                 f"{prefix}entities_names": [

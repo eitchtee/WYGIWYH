@@ -30,7 +30,7 @@ def generate_sankey_data_by_account(transactions_queryset):
     total_expense_by_currency = {}  # {currency -> amount}
     total_volume_by_currency = {}  # {currency -> amount}
 
-    for transaction in transactions_queryset:
+    for transaction in transactions_queryset.select_related("category__parent"):
         currency = transaction.account.currency
         account = transaction.account
         category = transaction.category or _("Uncategorized")
@@ -162,7 +162,7 @@ def generate_sankey_data_by_currency(transactions_queryset):
     total_expense_by_currency = {}  # {currency -> amount}
     total_volume_by_currency = {}  # {currency -> amount}
 
-    for transaction in transactions_queryset:
+    for transaction in transactions_queryset.select_related("category__parent"):
         currency = transaction.account.currency
         category = transaction.category or _("Uncategorized")
         key = (category, currency)

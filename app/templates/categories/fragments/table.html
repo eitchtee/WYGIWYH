@@ -20,7 +20,9 @@
         </thead>
         <tbody>
         {% for category in categories %}
-          <tr class="category">
+          {# A subcategory whose parent isn't in this list keeps showing its parent's name #}
+          <tr class="category{% if category.parent and category.parent in categories %} tree-child{% endif %}"
+              data-search-path="{% if category.parent %}{{ category.parent_id }}/{% endif %}{{ category.id }}/">
             <td class="table-col-auto text-center">
               <div class="join" role="group" aria-label="{% translate 'Actions' %}">
                 <a class="btn btn-secondary btn-sm join-item"
@@ -59,7 +61,7 @@
                    _="install prompt_swal"><i class="fa-solid fa-trash fa-fw"></i></a>
               </div>
             </td>
-            <td>{{ category.name }}</td>
+            <td class="tree-cell">{% if category.parent and category.parent in categories %}{{ category.name }}{% else %}{{ category }}{% endif %}</td>
             <td>
               {% if category.mute %}<i class="fa-solid fa-check text-success"></i>{% endif %}
             </td>

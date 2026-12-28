@@ -158,7 +158,7 @@ class TransactionViewSet(viewsets.ModelViewSet):
 
 
 class TransactionCategoryViewSet(viewsets.ModelViewSet):
-    """Categories, one per transaction. Transactions in a muted category are left out of totals. Sending a category name that doesn't exist on a transaction creates it."""
+    """Categories, one per transaction. Transactions in a muted category are left out of totals. Sending a category name that doesn't exist on a transaction creates it. A category with a `parent` is a subcategory, one level deep; muting or filtering by the parent doesn't cover its subcategories."""
 
     permission_classes = SHARED_OBJECT_PERMISSIONS
     queryset = TransactionCategory.objects.all()
@@ -168,6 +168,7 @@ class TransactionCategoryViewSet(viewsets.ModelViewSet):
         "mute": ["exact"],
         "active": ["exact"],
         "owner": ["exact"],
+        "parent": ["exact", "isnull"],
     }
     search_fields = ["name"]
     ordering_fields = "__all__"

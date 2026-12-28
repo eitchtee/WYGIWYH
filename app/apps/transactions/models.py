@@ -25,7 +25,8 @@ from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models, transaction
-from django.db.models import Q
+from django.db.models import F, Q
+from django.db.models.functions import Coalesce
 from django.db.models.signals import post_delete
 from django.dispatch import Signal, receiver
 from django.template.defaultfilters import date
@@ -261,8 +262,22 @@ class GenericAccountOwnerManager(models.Manager):
         return queryset.none()
 
 
+class TransactionCategoryManager(SharedObjectManager):
+    def get_queryset(self):
+        # __str__ shows the parent's name
+        return super().get_queryset().select_related("parent")
+
+
 class TransactionCategory(SharedObject):
     name = models.CharField(max_length=255, verbose_name=_("Name"))
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="subcategories",
+        verbose_name=_("Parent category"),
+    )
     mute = models.BooleanField(default=False, verbose_name=_("Mute"))
     active = models.BooleanField(
         default=True,
@@ -279,7 +294,7 @@ class TransactionCategory(SharedObject):
         ),
     )
 
-    objects = SharedObjectManager()
+    objects = TransactionCategoryManager()
     all_objects = models.Manager()  # Unfiltered manager
 
     class Meta:
@@ -287,10 +302,39 @@ class TransactionCategory(SharedObject):
         verbose_name_plural = _("Transaction Categories")
         db_table = "t_categories"
         unique_together = (("owner", "name"),)
-        ordering = ["name", "id"]
+        # Each parent right before its subcategories; backups rely on parents coming first
+        ordering = [
+            Coalesce("parent__name", "name"),
+            F("parent").asc(nulls_first=True),
+            "name",
+            "id",
+        ]
 
     def __str__(self):
-        return self.name
+        return f"{self.parent.name} › {self.name}" if self.parent else self.name
+
+    def clean(self):
+        super().clean()
+        if not self.parent:
+            return
+
+        owner_id = self.owner_id
+        if not self.pk and not owner_id:  # save() will set the current user
+            owner_id = getattr(get_current_user(), "pk", None)
+
+        if self.parent_id == self.pk:
+            error = _("A category can't be its own parent.")
+        elif self.parent.owner_id != owner_id:
+            error = _("The parent category must have the same owner.")
+        elif self.parent.parent_id:
+            error = _("A subcategory can't have subcategories.")
+        elif (
+            self.pk and TransactionCategory.all_objects.filter(parent=self.pk).exists()
+        ):
+            error = _("This category has subcategories, so it can't have a parent.")
+        else:
+            return
+        raise ValidationError({"parent": error})
 
 
 class TransactionTag(SharedObject):

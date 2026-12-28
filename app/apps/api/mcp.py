@@ -326,6 +326,7 @@ def _lister(viewset):
                     "name": i["name"],
                     "inactive": not i["active"] or None,
                     "mute": i.get("mute") or None,  # categories only
+                    "parent_id": i.get("parent"),  # categories only
                 }
             )
             for i in data["results"]
@@ -529,7 +530,10 @@ TOOLS = [
     },
     {
         "name": "list_categories",
-        "description": "Transaction categories. Inactive ones are left out unless include_inactive is true.",
+        "description": (
+            "Transaction categories. Inactive ones are left out unless include_inactive is true. "
+            "One with a parent_id is a subcategory; filtering or grouping by the parent doesn't include it."
+        ),
         "inputSchema": LISTER_INPUT,
         "annotations": READ,
         "handler": _lister(views.TransactionCategoryViewSet),

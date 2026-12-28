@@ -55,6 +55,15 @@ class TomSelect(widgets.Select):
 
         return attrs
 
+    def create_option(self, name, value, *args, **kwargs):
+        option = super().create_option(name, value, *args, **kwargs)
+        instance = getattr(value, "instance", None)
+        if parent := getattr(instance, "parent", None):
+            # select.js draws these options as a tree
+            option["attrs"]["data-parent"] = parent.name
+            option["attrs"]["data-name"] = instance.name
+        return option
+
     def optgroups(self, name, value, attrs=None):
         if not self.group_by:
             # If no group_by is set, return all options as a single list without optgroups

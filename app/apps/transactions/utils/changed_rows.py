@@ -9,7 +9,7 @@ from apps.transactions.models import Transaction
 LIST_PREFETCH = (
     "account",
     "account__group",
-    "category",
+    "category__parent",
     "tags",
     "account__exchange_currency",
     "account__currency",
@@ -20,7 +20,7 @@ LIST_PREFETCH = (
     "dca_income_entries",
     "linked_transaction__account__currency",
     "linked_transaction__account__group",
-    "linked_transaction__category",
+    "linked_transaction__category__parent",
     "linked_transaction__tags",
 )
 

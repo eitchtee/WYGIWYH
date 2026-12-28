@@ -8,35 +8,14 @@
           <table class="table">
             <thead>
             <tr>
-              <th scope="col">{{ level_1.singular }}</th>
+              <th scope="col">{{ levels.0.singular }}</th>
               <th scope="col">{% trans 'Income' %}</th>
               <th scope="col">{% trans 'Expense' %}</th>
               <th scope="col">{% trans 'Total' %}</th>
             </tr>
             </thead>
             <tbody>
-            {% for item in total_table.values %}
-{#              Top level row #}
-              {% include "insights/fragments/overview/_row.html" with node=item is_root=True row_class="font-semibold" empty_label=level_1.empty search_path=item.search_path %}
-
-{#              Second level rows #}
-              {% if level_2 %}
-                {% for child in item.children.values %}
-                  {% if child.name or item.children.values|length > 1 %}
-                    {% include "insights/fragments/overview/_row.html" with node=child row_class="bg-base-200" indent="ps-6" icon=level_2.icon empty_label=level_2.empty search_path=child.search_path %}
-
-{#                    Third level rows #}
-                    {% if level_3 %}
-                      {% for grandchild in child.children.values %}
-                        {% if grandchild.name or child.children.values|length > 1 %}
-                          {% include "insights/fragments/overview/_row.html" with node=grandchild row_class="bg-base-300" indent="ps-10" icon=level_3.icon empty_label=level_3.empty search_path=grandchild.search_path %}
-                        {% endif %}
-                      {% endfor %}
-                    {% endif %}
-                  {% endif %}
-                {% endfor %}
-              {% endif %}
-            {% endfor %}
+            {% include "insights/fragments/overview/_rows.html" with nodes=total_table depth=0 %}
             </tbody>
           </table>
         </div>
@@ -57,7 +36,7 @@
     <script>
         function setupChart() {
             var rawData = JSON.parse(document.getElementById('overviewData').textContent);
-            var emptyLabel = "{{ level_1.empty|escapejs }}";
+            var emptyLabel = "{{ levels.0.empty|escapejs }}";
 
             var items = [];
             var currencyDetails = {};
@@ -191,5 +170,5 @@
     </script>
   {% endif %}
 {% else %}
-  <c-msg.empty title="{{ empty_message }}"></c-msg.empty>
+  <c-msg.empty title="{{ levels.0.empty_message }}"></c-msg.empty>
 {% endif %}
