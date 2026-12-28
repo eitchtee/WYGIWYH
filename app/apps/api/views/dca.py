@@ -44,8 +44,9 @@ class DCAStrategyViewSet(viewsets.ModelViewSet):
         description=(
             "Chart data, one item per entry. Despite their names, `entry_prices` holds "
             "the amount paid and `current_prices` the entry's current value, both in the "
-            "payment currency; `amounts_bought` is the amount received. `labels` are entry "
-            "dates in the server's display format."
+            "payment currency; `amounts_bought` is the amount received. A current value is "
+            "null when there is no exchange rate. `labels` are entry dates in the server's "
+            "display format."
         ),
         responses=OpenApiTypes.OBJECT,
     )

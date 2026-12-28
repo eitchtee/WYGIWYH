@@ -108,11 +108,8 @@ class TransitiveRateProvider(ExchangeRateProvider):
     ) -> List[Tuple[Currency, Currency, Decimal]]:
         results = []
 
-        # Get recent rates for building the graph
-        recent_rates = ExchangeRate.objects.all()
-
-        # Build currency graph
-        currency_graph = self._build_currency_graph(recent_rates)
+        # Oldest first, so the newest rate of each pair is the one kept in the graph
+        rates = list(ExchangeRate.objects.order_by("date"))
 
         for target in target_currencies:
             if (
@@ -122,8 +119,19 @@ class TransitiveRateProvider(ExchangeRateProvider):
                 continue
 
             # Find path and calculate rate
-            from_id = target.exchange_currency.id
-            to_id = target.id
+            from_id = target.id
+            to_id = target.exchange_currency.id
+
+            # Skip the pair's own automatic rates, or the last result would be the
+            # shortest path and never change
+            currency_graph = self._build_currency_graph(
+                rate
+                for rate in rates
+                if not (
+                    rate.automatic
+                    and {rate.from_currency_id, rate.to_currency_id} == {from_id, to_id}
+                )
+            )
 
             path, rate = self._find_conversion_path(currency_graph, from_id, to_id)
 
@@ -135,7 +143,7 @@ class TransitiveRateProvider(ExchangeRateProvider):
                 results.append((target.exchange_currency, target, rate))
             else:
                 logger.debug(
-                    f"No conversion path found for {target.exchange_currency.code}->{target.code}"
+                    f"No conversion path found for {target.code}->{target.exchange_currency.code}"
                 )
 
         return results

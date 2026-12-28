@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 07:08+0000\n"
-"PO-Revision-Date: 2026-11-21 21:58+0000\n"
+"POT-Creation-Date: 2026-12-27 15:24+0000\n"
+"PO-Revision-Date: 2026-12-24 14:35+0000\n"
 "Last-Translator: Herculino Trotta <netotrotta@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translations.herculino.com/"
 "projects/wygiwyh/app/pt_BR/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: apps/accounts/forms.py:33
 msgid "Group name"
@@ -26,7 +26,7 @@ msgstr "Nome do grupo"
 #: apps/accounts/forms.py:48 apps/accounts/forms.py:76
 #: apps/accounts/forms.py:186 apps/bank_sync/forms.py:78
 #: apps/currencies/forms.py:59 apps/currencies/forms.py:93
-#: apps/currencies/forms.py:170 apps/dca/forms.py:51 apps/dca/forms.py:216
+#: apps/currencies/forms.py:176 apps/dca/forms.py:51 apps/dca/forms.py:216
 #: apps/import_app/forms.py:34 apps/rules/forms.py:64 apps/rules/forms.py:104
 #: apps/rules/forms.py:391 apps/splits/forms.py:92
 #: apps/transactions/forms.py:304 apps/transactions/forms.py:538
@@ -45,7 +45,7 @@ msgstr "Atualizar"
 #: apps/accounts/forms.py:54 apps/accounts/forms.py:76
 #: apps/accounts/forms.py:192 apps/bank_sync/forms.py:78
 #: apps/common/widgets/tom_select.py:16 apps/currencies/forms.py:65
-#: apps/currencies/forms.py:99 apps/currencies/forms.py:176
+#: apps/currencies/forms.py:99 apps/currencies/forms.py:182
 #: apps/dca/forms.py:57 apps/dca/forms.py:222 apps/import_app/forms.py:40
 #: apps/rules/forms.py:70 apps/rules/forms.py:110 apps/rules/forms.py:397
 #: apps/splits/forms.py:99 apps/transactions/forms.py:291
@@ -84,7 +84,7 @@ msgstr "Novo saldo"
 #: apps/transactions/forms.py:942 apps/transactions/forms.py:1209
 #: apps/transactions/models.py:394 apps/transactions/models.py:895
 #: apps/transactions/models.py:1154 apps/transactions/models.py:1557
-#: templates/insights/fragments/month_by_month.html:84
+#: templates/insights/fragments/month_by_month.html:83
 #: templates/insights/fragments/year_by_year.html:52
 msgid "Category"
 msgstr "Categoria"
@@ -125,7 +125,7 @@ msgid "Balance against"
 msgstr "Balancear contra"
 
 #: apps/accounts/forms.py:266 apps/currencies/forms.py:72
-#: apps/dca/models.py:158 apps/rules/forms.py:180 apps/rules/forms.py:194
+#: apps/dca/models.py:169 apps/rules/forms.py:180 apps/rules/forms.py:194
 #: apps/rules/models.py:50 apps/rules/models.py:292 apps/splits/forms.py:383
 #: apps/splits/models.py:237 apps/splits/models.py:348
 #: apps/transactions/forms.py:169 apps/transactions/forms.py:568
@@ -448,7 +448,7 @@ msgstr "Entidade com esse ID não existe."
 msgid "Invalid entity data. Provide an ID or name."
 msgstr "Dados da entidade inválidos. Forneça um ID ou nome."
 
-#: apps/api/serializers/currencies.py:45
+#: apps/api/serializers/currencies.py:45 apps/currencies/forms.py:106
 msgid "The rate must be greater than zero."
 msgstr "A taxa deve ser maior que zero."
 
@@ -479,8 +479,9 @@ msgstr "O criador do evento não pode ser desativado."
 msgid "Already in this event."
 msgstr "Já está neste evento."
 
-#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:72
-#: apps/api/serializers/transactions.py:222 apps/dca/forms.py:298
+#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:73
+#: apps/api/serializers/transactions.py:223
+#: apps/api/serializers/transactions.py:372 apps/dca/forms.py:298
 #: apps/transactions/models.py:1108
 msgid "This field is required."
 msgstr "Este campo é obrigatório."
@@ -518,19 +519,28 @@ msgstr "Remetente e destinatário devem ser participantes diferentes."
 msgid "You can only record payments you sent or received."
 msgstr "Você só pode registrar pagamentos que enviou ou recebeu."
 
-#: apps/api/serializers/transactions.py:56
+#: apps/api/serializers/transactions.py:57
 msgid "Transfers can't have sub-transactions."
 msgstr "Transferências não podem ter subtransações."
 
-#: apps/api/serializers/transactions.py:66
+#: apps/api/serializers/transactions.py:67
 msgid ""
 "The amount is the sum of the sub-transactions; send sub_transactions instead."
 msgstr ""
 "O valor é a soma das subtransações; envie sub_transactions em vez disso."
 
-#: apps/api/serializers/transactions.py:290
+#: apps/api/serializers/transactions.py:291
 msgid "Either 'date' or 'reference_date' must be provided."
 msgstr "É necessário fornecer “date” ou “reference_date”."
+
+#: apps/api/serializers/transactions.py:365
+msgid "A quick transaction with this name already exists."
+msgstr "Já existe uma transação rápida com esse nome."
+
+#: apps/api/serializers/transactions.py:376 apps/dca/forms.py:322
+#: apps/transactions/forms.py:866 apps/transactions/models.py:1111
+msgid "From and To accounts must be different."
+msgstr "As contas De e Para devem ser diferentes."
 
 #: apps/api/views/splits.py:33
 msgid "Only the event organizer can do this."
@@ -958,14 +968,14 @@ msgstr "Limpar"
 msgid "No results..."
 msgstr "Sem resultados..."
 
-#: apps/currencies/exchange_rates/providers.py:703
+#: apps/currencies/exchange_rates/providers.py:711
 msgid ""
 "Central bank code, e.g. 'bcb' or 'rbi'. Leave empty to use the ECB table."
 msgstr ""
 "Código do banco central, ex.: 'bcb' ou 'rbi'. Deixe vazio para usar a tabela "
 "do BCE."
 
-#: apps/currencies/exchange_rates/providers.py:735
+#: apps/currencies/exchange_rates/providers.py:743
 msgid "Invalid bank code, it should look like 'bcb'."
 msgstr "Código de banco inválido, deve ser algo como 'bcb'."
 
@@ -1216,7 +1226,7 @@ msgstr "Conta de destino"
 msgid "Entities"
 msgstr "Entidades"
 
-#: apps/dca/forms.py:132 apps/dca/models.py:171
+#: apps/dca/forms.py:132 apps/dca/models.py:182
 msgid "Expense Transaction"
 msgstr "Transação de saída"
 
@@ -1224,7 +1234,7 @@ msgstr "Transação de saída"
 msgid "Type to search for a transaction to link to this entry"
 msgstr "Digite para buscar uma transação para conectar à esta entrada"
 
-#: apps/dca/forms.py:142 apps/dca/models.py:179
+#: apps/dca/forms.py:142 apps/dca/models.py:190
 msgid "Income Transaction"
 msgstr "Transação de entrada"
 
@@ -1242,11 +1252,6 @@ msgstr "A transação deve estar em %(currency)s."
 msgid "You must provide an account."
 msgstr "Você deve informar uma conta."
 
-#: apps/dca/forms.py:322 apps/transactions/forms.py:866
-#: apps/transactions/models.py:1111
-msgid "From and To accounts must be different."
-msgstr "As contas De e Para devem ser diferentes."
-
 #: apps/dca/forms.py:344
 #, python-format
 msgid "DCA for %(strategy_name)s"
@@ -1260,7 +1265,7 @@ msgstr "Moeda de destino"
 msgid "Payment Currency"
 msgstr "Moeda de pagamento"
 
-#: apps/dca/models.py:26 apps/dca/models.py:181 apps/rules/forms.py:184
+#: apps/dca/models.py:26 apps/dca/models.py:192 apps/rules/forms.py:184
 #: apps/rules/forms.py:201 apps/rules/models.py:56 apps/rules/models.py:308
 #: apps/splits/forms.py:398 apps/splits/models.py:244 apps/splits/models.py:349
 #: apps/transactions/forms.py:590 apps/transactions/forms.py:754
@@ -1277,23 +1282,23 @@ msgstr "Estratégia CMP"
 msgid "DCA Strategies"
 msgstr "Estratégias CMP"
 
-#: apps/dca/models.py:156
+#: apps/dca/models.py:167
 msgid "Strategy"
 msgstr "Estratégia"
 
-#: apps/dca/models.py:160 templates/dca/fragments/strategy/details.html:51
+#: apps/dca/models.py:171 templates/dca/fragments/strategy/details.html:51
 msgid "Amount Paid"
 msgstr "Quantia paga"
 
-#: apps/dca/models.py:163 templates/dca/fragments/strategy/details.html:50
+#: apps/dca/models.py:174 templates/dca/fragments/strategy/details.html:50
 msgid "Amount Received"
 msgstr "Quantia recebida"
 
-#: apps/dca/models.py:186
+#: apps/dca/models.py:197
 msgid "DCA Entry"
 msgstr "Entrada CMP"
 
-#: apps/dca/models.py:187 apps/export_app/forms.py:151
+#: apps/dca/models.py:198 apps/export_app/forms.py:151
 msgid "DCA Entries"
 msgstr "Entradas CMP"
 
@@ -1407,10 +1412,8 @@ msgid "Split Expenses"
 msgstr "Divisão de despesas"
 
 #: apps/export_app/forms.py:102
-#, fuzzy
-#| msgid "Includes the providers' API keys"
 msgid "Includes the events' share links"
-msgstr "Inclui as chaves de API dos provedores"
+msgstr "Inclui os links de compartilhamento dos eventos"
 
 #: apps/export_app/forms.py:108 apps/export_app/forms.py:164
 #: templates/import_app/fragments/profiles/list.html:21
@@ -1586,8 +1589,8 @@ msgstr "Importação apagada com sucesso"
 #: apps/insights/forms.py:118 apps/insights/utils/sankey.py:36
 #: apps/insights/utils/sankey.py:167 apps/insights/views.py:45
 #: apps/transactions/filters.py:307
-#: templates/insights/fragments/month_by_month.html:119
-#: templates/insights/fragments/year_by_year.html:73
+#: templates/insights/fragments/month_by_month.html:123
+#: templates/insights/fragments/year_by_year.html:78
 msgid "Uncategorized"
 msgstr "Sem categoria"
 
@@ -1637,14 +1640,14 @@ msgid "No categories"
 msgstr "Nenhum categoria"
 
 #: apps/insights/views.py:51
-#: templates/insights/fragments/month_by_month.html:86
+#: templates/insights/fragments/month_by_month.html:85
 #: templates/insights/fragments/year_by_year.html:54
 msgid "Tag"
 msgstr "Tag"
 
 #: apps/insights/views.py:52 apps/transactions/filters.py:316
-#: templates/insights/fragments/month_by_month.html:121
-#: templates/insights/fragments/year_by_year.html:75
+#: templates/insights/fragments/month_by_month.html:125
+#: templates/insights/fragments/year_by_year.html:80
 msgid "Untagged"
 msgstr "Sem tag"
 
@@ -1654,14 +1657,14 @@ msgid "No tags"
 msgstr "Nenhuma tag"
 
 #: apps/insights/views.py:58 apps/transactions/models.py:348
-#: templates/insights/fragments/month_by_month.html:88
+#: templates/insights/fragments/month_by_month.html:87
 #: templates/insights/fragments/year_by_year.html:56
 msgid "Entity"
 msgstr "Entidade"
 
 #: apps/insights/views.py:59 apps/transactions/filters.py:324
-#: templates/insights/fragments/month_by_month.html:123
-#: templates/insights/fragments/year_by_year.html:77
+#: templates/insights/fragments/month_by_month.html:127
+#: templates/insights/fragments/year_by_year.html:82
 msgid "No entity"
 msgstr "Sem entidade"
 
@@ -1823,10 +1826,8 @@ msgid "Set Values"
 msgstr "Definir valores"
 
 #: apps/rules/forms.py:428
-#, fuzzy
-#| msgid "Runs"
 msgid "Run"
-msgstr "Importações"
+msgstr "Executar"
 
 #: apps/rules/forms.py:437 apps/rules/forms.py:472 apps/rules/forms.py:507
 #: apps/splits/forms.py:407 apps/splits/models.py:485
@@ -1934,7 +1935,7 @@ msgstr "Ação de atualizar ou criar transação"
 
 #: apps/rules/views.py:110
 msgid "A run is already waiting to start, try again later"
-msgstr ""
+msgstr "Já há uma execução aguardando para iniciar, tente novamente mais tarde"
 
 #: apps/rules/views.py:182
 msgid "Rule deactivated successfully"
@@ -2849,11 +2850,11 @@ msgstr "Última data de referência gerada"
 msgid "Quick Transaction"
 msgstr "Transação Rápida"
 
-#: apps/transactions/models.py:1615
+#: apps/transactions/models.py:1640
 msgid "Auto-Tagger Model"
 msgstr "Modelo de classificação automática"
 
-#: apps/transactions/models.py:1616
+#: apps/transactions/models.py:1641
 msgid "Auto-Tagger Models"
 msgstr "Modelos de classificação automática"
 
@@ -2923,7 +2924,7 @@ msgid "Category deleted successfully"
 msgstr "Categoria apagada com sucesso"
 
 #: apps/transactions/views/conversions.py:77
-#: apps/transactions/views/quick_transactions.py:46 apps/users/views.py:252
+#: apps/transactions/views/quick_transactions.py:42 apps/users/views.py:252
 msgid "Item added successfully"
 msgstr "Item adicionado com sucesso"
 
@@ -2981,15 +2982,15 @@ msgstr "Parcelamento atualizado com sucesso"
 msgid "Installment Plan deleted successfully"
 msgstr "Parcelamento apagado com sucesso"
 
-#: apps/transactions/views/quick_transactions.py:74 apps/users/views.py:284
+#: apps/transactions/views/quick_transactions.py:70 apps/users/views.py:284
 msgid "Item updated successfully"
 msgstr "Item atualizado com sucesso"
 
-#: apps/transactions/views/quick_transactions.py:100
+#: apps/transactions/views/quick_transactions.py:96
 msgid "Item deleted successfully"
 msgstr "Item apagado com sucesso"
 
-#: apps/transactions/views/quick_transactions.py:165
+#: apps/transactions/views/quick_transactions.py:131
 #: apps/transactions/views/transactions.py:172
 #: apps/transactions/views/transactions.py:361
 msgid "Transaction added successfully"
@@ -3974,75 +3975,75 @@ msgstr "Valor atual"
 msgid "P/L"
 msgstr "P/L"
 
-#: templates/dca/fragments/strategy/details.html:119
+#: templates/dca/fragments/strategy/details.html:127
 msgid "No entries for this DCA"
 msgstr "Nenhuma entrada neste CMP"
 
-#: templates/dca/fragments/strategy/details.html:120
+#: templates/dca/fragments/strategy/details.html:128
 #: templates/monthly_overview/fragments/list.html:17
 #: templates/transactions/fragments/list_all.html:17
 msgid "Try adding one"
 msgstr "Tente adicionar uma"
 
-#: templates/dca/fragments/strategy/details.html:130
+#: templates/dca/fragments/strategy/details.html:138
 msgid "Total Invested"
 msgstr "Total investido"
 
-#: templates/dca/fragments/strategy/details.html:144
+#: templates/dca/fragments/strategy/details.html:152
 msgid "Total Received"
 msgstr "Total recebido"
 
-#: templates/dca/fragments/strategy/details.html:158
+#: templates/dca/fragments/strategy/details.html:166
 msgid "Current Total Value"
 msgstr "Valor total atual"
 
-#: templates/dca/fragments/strategy/details.html:172
+#: templates/dca/fragments/strategy/details.html:184
 msgid "Average Entry Price"
 msgstr "Preço médio de entrada"
 
-#: templates/dca/fragments/strategy/details.html:186
+#: templates/dca/fragments/strategy/details.html:198
 msgid "Total P/L"
 msgstr "P/L total"
 
-#: templates/dca/fragments/strategy/details.html:202
+#: templates/dca/fragments/strategy/details.html:218
 #, python-format
 msgid "Total %% P/L"
 msgstr "P/L%% Total"
 
-#: templates/dca/fragments/strategy/details.html:220
+#: templates/dca/fragments/strategy/details.html:238
 #, python-format
 msgid "P/L %%"
 msgstr "P/L %%"
 
-#: templates/dca/fragments/strategy/details.html:283
+#: templates/dca/fragments/strategy/details.html:301
 msgid "Performance Over Time"
 msgstr "Desempenho ao longo do tempo"
 
-#: templates/dca/fragments/strategy/details.html:299
+#: templates/dca/fragments/strategy/details.html:318
 msgid "Entry Price"
 msgstr "Preço de Entrada"
 
-#: templates/dca/fragments/strategy/details.html:307
+#: templates/dca/fragments/strategy/details.html:326
 msgid "Current Price"
 msgstr "Preço atual"
 
-#: templates/dca/fragments/strategy/details.html:315
+#: templates/dca/fragments/strategy/details.html:334
 msgid "Amount Bought"
 msgstr "Quantia comprada"
 
-#: templates/dca/fragments/strategy/details.html:409
+#: templates/dca/fragments/strategy/details.html:432
 msgid "Entry Price vs Current Price"
 msgstr "Preço de Entrada vs Preço Atual"
 
-#: templates/dca/fragments/strategy/details.html:423
+#: templates/dca/fragments/strategy/details.html:446
 msgid "Days Between Investments"
 msgstr "Dias entre investimentos"
 
-#: templates/dca/fragments/strategy/details.html:469
+#: templates/dca/fragments/strategy/details.html:492
 msgid "Investment Frequency"
 msgstr "Frequência de Investimento"
 
-#: templates/dca/fragments/strategy/details.html:471
+#: templates/dca/fragments/strategy/details.html:494
 msgid "The straighter the blue line, the more consistent your DCA strategy is."
 msgstr ""
 "Quanto mais reta for a linha azul, mais consistente é sua estratégia de CMP."
@@ -4242,7 +4243,7 @@ msgstr ""
 #: templates/import_app/fragments/runs/list.html:129
 #: templates/rules/fragments/runs/list.html:25
 msgid "No runs yet"
-msgstr "Nenhuma importação ainda"
+msgstr "Nenhuma execução ainda"
 
 #: templates/import_app/fragments/runs/log.html:5
 msgid "Logs for"
@@ -4449,66 +4450,77 @@ msgid "No recent transactions"
 msgstr "Nenhuma transação recente"
 
 #: templates/insights/fragments/month_by_month.html:91
-#: templates/insights/fragments/month_by_month.html:186
+#: templates/insights/fragments/overview/index.html:63
+#: templates/insights/fragments/year_by_year.html:60
+msgid ""
+"Transaction amounts associated with multiple tags or entities will be "
+"counted once for each one of them"
+msgstr ""
+"Os valores das transações associadas a várias tags ou entidades serão "
+"contados uma vez para cada um"
+
+#: templates/insights/fragments/month_by_month.html:95
+#: templates/insights/fragments/month_by_month.html:190
 #: templates/insights/fragments/overview/_results.html:14
 #: templates/insights/fragments/overview/_results.html:173
-#: templates/insights/fragments/year_by_year.html:59
-#: templates/insights/fragments/year_by_year.html:140
+#: templates/insights/fragments/year_by_year.html:64
+#: templates/insights/fragments/year_by_year.html:145
 #: templates/investment_classes/fragments/list.html:65
 #: templates/monthly_overview/fragments/monthly_summary.html:168
 #: templates/transactions/widgets/sub_transactions.html:55
 msgid "Total"
 msgstr "Total"
 
-#: templates/insights/fragments/month_by_month.html:94
+#: templates/insights/fragments/month_by_month.html:98
 msgid "Jan"
 msgstr "Jan"
 
-#: templates/insights/fragments/month_by_month.html:95
+#: templates/insights/fragments/month_by_month.html:99
 msgid "Feb"
 msgstr "Fev"
 
-#: templates/insights/fragments/month_by_month.html:96
+#: templates/insights/fragments/month_by_month.html:100
 msgid "Mar"
 msgstr "Mar"
 
-#: templates/insights/fragments/month_by_month.html:97
+#: templates/insights/fragments/month_by_month.html:101
 msgid "Apr"
 msgstr "Abr"
 
-#: templates/insights/fragments/month_by_month.html:98
+#: templates/insights/fragments/month_by_month.html:102
 msgid "May"
 msgstr "Maio"
 
-#: templates/insights/fragments/month_by_month.html:99
+#: templates/insights/fragments/month_by_month.html:103
 msgid "Jun"
 msgstr "Jun"
 
-#: templates/insights/fragments/month_by_month.html:100
+#: templates/insights/fragments/month_by_month.html:104
 msgid "Jul"
 msgstr "Jul"
 
-#: templates/insights/fragments/month_by_month.html:101
+#: templates/insights/fragments/month_by_month.html:105
 msgid "Aug"
 msgstr "Ago"
 
-#: templates/insights/fragments/month_by_month.html:102
+#: templates/insights/fragments/month_by_month.html:106
 msgid "Sep"
 msgstr "Set"
 
-#: templates/insights/fragments/month_by_month.html:103
+#: templates/insights/fragments/month_by_month.html:107
 msgid "Oct"
 msgstr "Out"
 
-#: templates/insights/fragments/month_by_month.html:104
+#: templates/insights/fragments/month_by_month.html:108
 msgid "Nov"
 msgstr "Nov"
 
-#: templates/insights/fragments/month_by_month.html:105
+#: templates/insights/fragments/month_by_month.html:109
 msgid "Dec"
 msgstr "Dez"
 
-#: templates/insights/fragments/month_by_month.html:248
+#: templates/insights/fragments/month_by_month.html:250
+#: templates/insights/fragments/month_by_month.html:255
 msgid "No transactions for this year"
 msgstr "Nenhuma transação neste ano"
 
@@ -4531,14 +4543,6 @@ msgid "Drag to reorder, or use the left and right arrow keys"
 msgstr ""
 "Arraste para reorganizar ou use as setas para a esquerda e para a direita"
 
-#: templates/insights/fragments/overview/index.html:63
-msgid ""
-"Transaction amounts associated with multiple tags or entities will be "
-"counted once for each one of them"
-msgstr ""
-"Os valores das transações associadas a várias tags ou entidades serão "
-"contados uma vez para cada um"
-
 #: templates/insights/fragments/overview/index.html:72
 #: templates/net_worth/net_worth.html:29 templates/net_worth/net_worth.html:33
 msgid "Current"
@@ -4548,7 +4552,7 @@ msgstr "Atual"
 msgid "Final total"
 msgstr "Total final"
 
-#: templates/insights/fragments/year_by_year.html:202
+#: templates/insights/fragments/year_by_year.html:207
 msgid "No transactions"
 msgstr "Sem transações"
 
@@ -5244,15 +5248,13 @@ msgstr "Nenhuma transação recorrente"
 #: templates/rules/fragments/runs/detail.html:19
 #: templates/rules/fragments/runs/list.html:4
 msgid "Run history"
-msgstr ""
+msgstr "Histórico de execuções"
 
 #: templates/rules/fragments/list.html:27
 #: templates/rules/fragments/list.html:57 templates/rules/fragments/run.html:5
 #: templates/rules/fragments/transaction_rule/view.html:118
-#, fuzzy
-#| msgid "No late transactions"
 msgid "Run on all transactions"
-msgstr "Nenhuma transação atrasada"
+msgstr "Executar em todas as transações"
 
 #: templates/rules/fragments/list.html:50
 msgid "View"
@@ -5284,99 +5286,97 @@ msgid_plural ""
 "The selected rules will be applied to all %(count)s transactions, old and "
 "new."
 msgstr[0] ""
+"As regras selecionadas serão aplicadas a %(count)s transação, antiga ou nova."
 msgstr[1] ""
+"As regras selecionadas serão aplicadas a todas as %(count)s transações, "
+"antigas e novas."
 
 #: templates/rules/fragments/run.html:13
 msgid "This changes your data and can't be undone."
-msgstr ""
+msgstr "Isso altera seus dados e não pode ser desfeito."
 
 #: templates/rules/fragments/run.html:17
 msgid ""
 "This includes transactions in shared and public accounts you have access to."
 msgstr ""
+"Isso inclui transações em contas compartilhadas e públicas às quais você tem "
+"acesso."
 
 #: templates/rules/fragments/run.html:18
 msgid "Inactive rules also run if you select them."
-msgstr ""
+msgstr "Regras inativas também são executadas se você as selecionar."
 
 #: templates/rules/fragments/run.html:19
 msgid ""
 "is_on_create, is_on_update and is_on_delete are all False, and old_ values "
 "are not available."
 msgstr ""
+"is_on_create, is_on_update e is_on_delete são todos False, e os valores old_ "
+"não estão disponíveis."
 
 #: templates/rules/fragments/run.html:20
 msgid "Update or create actions can create duplicates if run more than once."
 msgstr ""
+"Ações de atualizar ou criar podem gerar duplicatas se executadas mais de uma "
+"vez."
 
 #: templates/rules/fragments/runs/detail.html:4
-#, fuzzy
-#| msgid "Rule"
 msgid "Rule run"
-msgstr "Regra"
+msgstr "Execução de regras"
 
 #: templates/rules/fragments/runs/list.html:20
 #: templates/rules/fragments/runs/progress.html:26
 #: templates/rules/fragments/runs/progress.html:51
 msgid "Applied"
-msgstr ""
+msgstr "Aplicadas"
 
 #: templates/rules/fragments/runs/progress.html:5
 #, python-format
 msgid "%(processed)s of %(total)s transactions"
-msgstr ""
+msgstr "%(processed)s de %(total)s transações"
 
 #: templates/rules/fragments/runs/progress.html:9
 msgid "Progress"
-msgstr ""
+msgstr "Progresso"
 
 #: templates/rules/fragments/runs/progress.html:14
 msgid "Waiting for the background worker to start this run."
-msgstr ""
+msgstr "Aguardando o processo em segundo plano iniciar esta execução."
 
 #: templates/rules/fragments/runs/progress.html:17
-#, fuzzy
-#| msgid ""
-#| "There was an error restoring your data. Check the logs for more details."
 msgid "The run stopped before finishing. Check the server logs for details."
 msgstr ""
-"Ocorreu um erro ao restaurar seus dados. Verifique o log para obter mais "
-"detalhes."
+"A execução parou antes de terminar. Verifique os logs do servidor para obter "
+"mais detalhes."
 
 #: templates/rules/fragments/runs/progress.html:21
 msgid "You can close this panel, the run continues in the background."
-msgstr ""
+msgstr "Você pode fechar este painel, a execução continua em segundo plano."
 
 #: templates/rules/fragments/runs/progress.html:34
-#, fuzzy
-#| msgid "Auto-match"
 msgid "No match"
-msgstr "Correspondência automática"
+msgstr "Sem correspondência"
 
 #: templates/rules/fragments/runs/progress.html:39
-#, fuzzy
-#| msgid "Skipped Items"
 msgid "Skipped"
-msgstr "Itens Pulados"
+msgstr "Puladas"
 
 #: templates/rules/fragments/runs/progress.html:45
 msgid "Results by rule"
-msgstr ""
+msgstr "Resultados por regra"
 
 #: templates/rules/fragments/runs/progress.html:68
-#, fuzzy
-#| msgid "Error"
 msgid "Errors"
-msgstr "Erro"
+msgstr "Erros"
 
 #: templates/rules/fragments/runs/progress.html:70
 msgid "A rule that failed made no changes to that transaction."
-msgstr ""
+msgstr "Uma regra que falhou não fez nenhuma alteração naquela transação."
 
 #: templates/rules/fragments/runs/progress.html:72
 #, python-format
 msgid "Only the first %(limit)s errors are listed."
-msgstr ""
+msgstr "Somente os primeiros %(limit)s erros são listados."
 
 #: templates/rules/fragments/transaction_rule/add.html:5
 msgid "Add transaction rule"

@@ -7,6 +7,8 @@ from django.utils import timezone
 
 from apps.currencies.models import Currency, ExchangeRate, ExchangeRateService
 from apps.currencies.exchange_rates.fetcher import ExchangeRateFetcher
+from apps.currencies.forms import ExchangeRateForm
+from apps.currencies.utils.convert import convert
 
 
 class ExchangeRateServiceFailureTrackingTests(TestCase):
@@ -147,3 +149,57 @@ class ExchangeRateRetentionTests(TestCase):
         self.fetch(2, day.replace(hour=11))
         self.fetch(3, day + datetime.timedelta(days=1))
         self.assertEqual(self.rates(), [Decimal(2), Decimal(3)])
+
+
+class TransitiveServiceTests(TestCase):
+    def setUp(self):
+        self.usd = Currency.objects.create(code="USD", name="Dollar", decimal_places=2)
+        self.brl = Currency.objects.create(code="BRL", name="Real", decimal_places=2)
+        self.eur = Currency.objects.create(
+            code="EUR", name="Euro", decimal_places=2, exchange_currency=self.usd
+        )
+        self.service = ExchangeRateService.objects.create(
+            name="S", service_type=ExchangeRateService.ServiceType.TRANSITIVE
+        )
+        self.service.target_currencies.add(self.eur)
+        self.add_rate(self.eur, self.brl, 6, days_ago=3)
+        self.add_rate(self.usd, self.brl, 5, days_ago=3)
+
+    def add_rate(self, from_currency, to_currency, rate, days_ago, automatic=False):
+        ExchangeRate.objects.create(
+            from_currency=from_currency,
+            to_currency=to_currency,
+            rate=Decimal(rate),
+            date=timezone.now() - datetime.timedelta(days=days_ago),
+            automatic=automatic,
+        )
+
+    def fetched_rate(self):
+        ExchangeRateFetcher._fetch_service_rates(self.service)
+        return convert(Decimal(1), self.eur, self.usd)[0]
+
+    def test_rate_follows_the_rates_it_is_calculated_from(self):
+        self.assertEqual(self.fetched_rate(), Decimal("1.2"))
+        self.add_rate(self.usd, self.brl, 4, days_ago=1)
+        self.assertEqual(self.fetched_rate(), Decimal("1.5"))
+
+    def test_replaces_a_wrong_rate_stored_earlier(self):
+        self.add_rate(self.eur, self.usd, "0.83", days_ago=2, automatic=True)
+        self.assertEqual(self.fetched_rate(), Decimal("1.2"))
+
+
+class ExchangeRateFormTests(TestCase):
+    def test_rate_must_be_greater_than_zero(self):
+        usd = Currency.objects.create(code="USD", name="Dollar", decimal_places=2)
+        eur = Currency.objects.create(code="EUR", name="Euro", decimal_places=2)
+        for rate, valid in (("0", False), ("-1", False), ("0.5", True)):
+            with self.subTest(rate=rate):
+                form = ExchangeRateForm(
+                    {
+                        "date": "2026-01-01 10:00",
+                        "from_currency": eur.id,
+                        "to_currency": usd.id,
+                        "rate": rate,
+                    }
+                )
+                self.assertEqual(form.is_valid(), valid, form.errors)

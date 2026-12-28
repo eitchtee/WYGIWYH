@@ -2,7 +2,7 @@ from collections import defaultdict
 
 from dateutil.relativedelta import relativedelta
 from django.contrib.auth.decorators import login_required
-from django.db.models import Sum
+from django.db.models import Q, Sum
 from django.shortcuts import render
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -367,9 +367,10 @@ def emergency_fund(request):
             account__is_asset=False,
             reference_date__gte=start_date,
             reference_date__lte=end_date,
-            category__mute=False,
-            mute=False,
         )
+        .exclude(Q(Q(category__mute=True) & ~Q(category=None)) | Q(mute=True))
+        # An uncategorized transfer only moves money between accounts
+        .exclude(category=None, linked_transaction__isnull=False)
         .exclude(account__in=request.user.untracked_accounts.all())
         .values("reference_date", "account__currency")
         .annotate(monthly_total=Sum("amount"))
@@ -382,6 +383,11 @@ def emergency_fund(request):
         currency_totals[currency_id].append(expense["monthly_total"])
 
     for currency_id, totals in currency_totals.items():
+        # No balance when every account in the currency is archived, and nothing
+        # to divide by when all the expenses are zero
+        if currency_id not in currency_net_worth or not any(totals):
+            continue
+
         avg = currency_net_worth[currency_id]["average"] = sum(totals) / len(totals)
         if currency_net_worth[currency_id]["total_current"] < 0:
             currency_net_worth[currency_id]["months"] = 0
@@ -411,7 +417,7 @@ def year_by_year(request):
     if group_by not in ("categories", "tags", "entities"):
         group_by = "categories"
 
-    data = get_year_by_year_data(group_by=group_by)
+    data = get_year_by_year_data(request.user, group_by=group_by)
 
     return render(
         request,
@@ -452,7 +458,7 @@ def month_by_month(request):
     if group_by not in ("categories", "tags", "entities"):
         group_by = "categories"
 
-    data = get_month_by_month_data(year=year, group_by=group_by)
+    data = get_month_by_month_data(request.user, year=year, group_by=group_by)
 
     return render(
         request,

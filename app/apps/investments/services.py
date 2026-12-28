@@ -358,7 +358,6 @@ def in_home_currency(perf):
     value = None
     if perf.market_value is not None:
         value = _along(perf.market_value, path, perf.as_of)
-    total_return = (value or ZERO) + sum((a for _, a, _ in flows), ZERO)
 
     put_in = -sum((a for _, a, k in flows if k == "in"), ZERO)
     put_in_native = -sum((a for _, a, k in perf.flows if k == "in"), ZERO)
@@ -369,6 +368,9 @@ def in_home_currency(perf):
         if put_in_native
         else _along(perf.cost_basis, path, perf.as_of)
     )
+    # Without a price it counts at cost, as in HoldingPerformance.total_return
+    held = cost_basis if value is None else value
+    total_return = held + sum((a for _, a, _ in flows), ZERO)
     return {
         "currency": path[-1],
         "path": path,

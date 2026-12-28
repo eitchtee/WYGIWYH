@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 
 from apps.dca.models import DCAEntry, DCAStrategy
@@ -6,13 +7,13 @@ from apps.dca.models import DCAEntry, DCAStrategy
 
 class DCAEntrySerializer(serializers.ModelSerializer):
     profit_loss = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     profit_loss_percentage = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     current_value = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     entry_price = serializers.DecimalField(
         max_digits=42, decimal_places=30, read_only=True
@@ -42,6 +43,12 @@ class DCAEntrySerializer(serializers.ModelSerializer):
             "amount_received": {"min_value": 0},
         }
 
+    def validate_strategy(self, strategy):
+        # SharedObjectPermission can't see the target strategy on create or move
+        if not strategy.is_editable_by(self.context["request"].user):
+            raise PermissionDenied
+        return strategy
+
 
 class DCAStrategySerializer(serializers.ModelSerializer):
     entries = DCAEntrySerializer(many=True, read_only=True)
@@ -56,13 +63,13 @@ class DCAStrategySerializer(serializers.ModelSerializer):
     )
     total_entries = serializers.IntegerField(read_only=True)
     current_total_value = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     total_profit_loss = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
     total_profit_loss_percentage = serializers.DecimalField(
-        max_digits=42, decimal_places=30, read_only=True
+        max_digits=42, decimal_places=30, read_only=True, allow_null=True
     )
 
     permission_classes = [IsAuthenticated]

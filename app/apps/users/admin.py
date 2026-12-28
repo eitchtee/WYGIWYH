@@ -76,6 +76,13 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
         ),
     )
 
+    def lookup_allowed(self, lookup, value, request=None):
+        # Filtering through reverse relations can expose secrets such as API tokens.
+        relation = lookup.split("__")[0]
+        if any(rel.name == relation for rel in self.opts.related_objects):
+            return False
+        return super().lookup_allowed(lookup, value, request)
+
 
 @admin.register(Group)
 class GroupAdmin(BaseGroupAdmin, ModelAdmin):

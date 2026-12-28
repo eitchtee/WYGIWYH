@@ -1,4 +1,5 @@
 from datetime import date
+from decimal import Decimal
 from unittest import mock
 
 from django.contrib.auth import get_user_model
@@ -10,6 +11,8 @@ from apps.accounts.models import Account
 from apps.common.middleware.thread_local import delete_current_user, write_current_user
 from apps.dca.models import DCAStrategy
 from apps.investments.services import get_holding_performance
+from apps.splits.models import SplitEvent
+from apps.splits.services.settlement import calculate_event_balances
 from apps.transactions.models import (
     InstallmentPlan,
     QuickTransaction,
@@ -93,6 +96,25 @@ class LoadDemoDataTests(TestCase):
                 amount = getattr(owner, "installment_amount", None) or owner.amount
                 self.assertEqual(sum(s.amount for s in owner.sub_transactions.all()), amount)
 
+    def test_split_trip_balances(self):
+        self.load(date(2031, 7, 14))
+        event = SplitEvent.objects.get()
+        balances = {
+            b.participant.name: b.net_balance for b in calculate_event_balances(event)
+        }
+        self.assertEqual(
+            balances,
+            {
+                "Demo User": Decimal("205.65"),  # 420 - 164.35 of shares - 50 received
+                "Alex": Decimal("-68.35"),  # 96 - 164.35
+                "Maria": Decimal("-71.75"),  # 72.60 - 144.35, no palace ticket
+                "Sam": Decimal("-65.55"),  # 48.80 - 164.35 + 50 sent
+            },
+        )
+        link = event.transaction_links.get()
+        self.assertEqual(link.transaction.description, "Hotel in Lisbon")
+        self.assertEqual(link.transaction.amount, link.expense.amount)
+
     def test_running_twice_is_a_no_op(self):
         self.load(date(2031, 7, 14))
         count = Transaction.all_objects.count()
@@ -126,6 +148,9 @@ class LoadDemoDataTests(TestCase):
         ] + [
             reverse("dca_strategy_detail", kwargs={"strategy_id": s.id})
             for s in DCAStrategy.objects.all()
+        ] + [
+            reverse("split_event_content", kwargs={"event_id": e.id})
+            for e in SplitEvent.objects.all()
         ] + [
             reverse("investment_detail", kwargs={"account_id": a.id})
             for a in Account.objects.filter(is_investment=True)
