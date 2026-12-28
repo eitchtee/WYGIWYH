@@ -378,7 +378,7 @@ def transaction_simple_add(request):
 def transaction_edit(request, transaction_id, **kwargs):
     transaction = get_object_or_404(Transaction, id=transaction_id)
 
-    if transaction.linked_transaction_id:
+    if transaction.visible_partner:
         return transaction_transfer_edit(request, transaction_id)
 
     if request.method == "POST":
@@ -594,6 +594,8 @@ def transaction_transfer_edit(request, transaction_id):
     transaction = get_object_or_404(
         Transaction, id=transaction_id, linked_transaction__isnull=False
     )
+    if not transaction.visible_partner:
+        raise Http404()
 
     if request.method == "POST":
         form = TransferForm(request.POST, instance=transaction)

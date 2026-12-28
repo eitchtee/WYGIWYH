@@ -266,15 +266,15 @@
             <table class="table text-sm">
               <tbody>
             {% for tx in transactions %}
-              {% with p=tx.linked_transaction %}
+              {% with p=tx.visible_partner %}
               <tr class="{% if not tx.is_paid %}opacity-50{% endif %}">
                 <td>
                   <div>{{ tx.description }}</div>
                   <div class="text-xs text-base-content/50">
                     <span class="tabular-nums">{{ tx.date|date:"SHORT_DATE_FORMAT" }}</span> ·
-                    {% if p %}
+                    {% if tx.linked_transaction_id %}
                       {% if tx.type == 'IN' %}{% translate 'Bought / contributed' %}{% else %}{% translate 'Sold / withdrew' %}{% endif %}
-                      · {{ p.account.name }}
+                      {% if p %}· {{ p.account.name }}{% endif %}
                     {% else %}
                       {% if tx.id not in perf.result_ids %}
                         {% if tx.type == 'IN' %}{% translate 'Money in' %}{% else %}{% translate 'Money out' %}{% endif %}

@@ -61,8 +61,14 @@ def changed_rows(
             groups.append([slug, label, [row]])
 
     def row_id(pk, _date, type_, linked_id):
-        # A combined transfer is shown, and identified, by its "from" side
-        if combined and linked_id and type_ == Transaction.Type.INCOME:
+        # A combined transfer is shown, and identified, by its "from" side, unless
+        # the user can't see that one
+        if (
+            combined
+            and linked_id
+            and type_ == Transaction.Type.INCOME
+            and Transaction.all_objects.filter(pk=linked_id).exists()
+        ):
             return linked_id
         return pk
 

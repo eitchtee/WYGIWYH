@@ -27,7 +27,7 @@ def _initial_from_transaction(transaction: Transaction):
         "tags": list(transaction.tags.values_list("name", flat=True)),
         "entities": list(transaction.entities.values_list("name", flat=True)),
     }
-    if transaction.linked_transaction_id:
+    if transaction.visible_partner:
         to_transaction = transaction.transfer_to
         initial.update(
             type="TR",
@@ -104,7 +104,10 @@ def transaction_convert_to_quick_transaction(request, transaction_id):
 @login_required
 @require_http_methods(["GET", "POST"])
 def transaction_convert_to_recurring_transaction(request, transaction_id):
-    transaction = _get_unlinked_transaction(transaction_id).transfer_from
+    transaction = _get_unlinked_transaction(transaction_id)
+    if transaction.linked_transaction_id and not transaction.visible_partner:
+        raise Http404()  # The recurrence would take over a side the user can't see
+    transaction = transaction.transfer_from
 
     if request.method == "POST":
         form = RecurringTransactionForm(request.POST)
