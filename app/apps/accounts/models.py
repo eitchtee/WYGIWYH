@@ -12,7 +12,12 @@ from apps.common.models import (
     SharedObject,
     SharedObjectManager,
 )
-from apps.transactions.models import Transaction
+from apps.transactions.models import (
+    InstallmentPlan,
+    RecurringTransaction,
+    Transaction,
+    detach_hidden_transactions,
+)
 
 
 class AccountGroup(SharedObject):
@@ -194,6 +199,17 @@ class Account(SharedObject):
 
     def __str__(self):
         return self.name
+
+    def delete(self, *args, **kwargs):
+        # The cascade deletes these without calling their own delete()
+        for template in (
+            *InstallmentPlan.all_objects.filter(account=self),
+            *RecurringTransaction.all_objects.filter(
+                models.Q(account=self) | models.Q(to_account=self)
+            ),
+        ):
+            detach_hidden_transactions(template)
+        return super().delete(*args, **kwargs)
 
     def is_untracked_by(self):
         user = get_current_user()

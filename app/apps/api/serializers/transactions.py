@@ -231,10 +231,16 @@ class RecurringTransactionSerializer(SubTransactionsMixin, serializers.ModelSeri
         # Same rule as TransferTemplate.clean(), which DRF doesn't run
         type_ = attrs.get("type", getattr(self.instance, "type", None))
         to_account = attrs.get("to_account", getattr(self.instance, "to_account", None))
-        if type_ == RecurringTransaction.Type.TRANSFER and not to_account:
-            raise serializers.ValidationError(
-                {"to_account": _("This field is required.")}
-            )
+        if type_ == RecurringTransaction.Type.TRANSFER:
+            if not to_account:
+                raise serializers.ValidationError(
+                    {"to_account": _("This field is required.")}
+                )
+            # A saved one may not be shared with the user anymore
+            if not to_account.is_visible_to(get_current_user()):
+                raise serializers.ValidationError(
+                    {"to_account": _("You no longer have access to this account.")}
+                )
         return super().validate(attrs)
 
     def is_transfer(self, data):

@@ -118,6 +118,12 @@ def link_existing_transaction(
     )
 
 
+def _can_settle(link: SplitTransactionLink) -> bool:
+    """Whether the planned transaction is still open, in an account its user can see."""
+    tx = link.transaction
+    return not tx.deleted and not tx.is_paid and tx.account.is_visible_to(link.user)
+
+
 @db_transaction.atomic
 def settle_pending_links_for_payment(payment: SplitPayment) -> int:
     """When a SplitPayment is recorded, find any unpaid SETTLEMENT_OUT/SETTLEMENT_IN
@@ -136,7 +142,7 @@ def settle_pending_links_for_payment(payment: SplitPayment) -> int:
         )
         for link in out_links:
             tx = link.transaction
-            if not tx.deleted and not tx.is_paid:
+            if _can_settle(link):
                 tx.is_paid = True
                 tx.date = payment.date
                 tx.save()
@@ -156,7 +162,7 @@ def settle_pending_links_for_payment(payment: SplitPayment) -> int:
         )
         for link in in_links:
             tx = link.transaction
-            if not tx.deleted and not tx.is_paid:
+            if _can_settle(link):
                 tx.is_paid = True
                 tx.date = payment.date
                 tx.save()

@@ -3,6 +3,7 @@ from datetime import timedelta
 
 from django.db.models import Min
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.bank_sync.models import BankSyncAccount, BankSyncService
 from apps.common.functions.decimals import truncate_decimal
@@ -31,7 +32,7 @@ def refresh_remote_accounts(service: BankSyncService, provider=None) -> None:
     service.accounts.exclude(external_id__in=remote_accounts).delete()
 
     for remote in remote_accounts.values():
-        link, _ = BankSyncAccount.objects.get_or_create(
+        link, _created = BankSyncAccount.objects.get_or_create(
             service=service, external_id=remote.id
         )
         link.external_name = remote.name
@@ -166,6 +167,8 @@ def sync_service(service: BankSyncService) -> int:
         ).select_related("account__currency")
         for link in links:
             error = link.remote_error
+            if not link.account.is_visible_to(service.owner):
+                error = _("You no longer have access to this account.")
             if not error:
                 try:
                     created += _sync_account(service, link, provider)

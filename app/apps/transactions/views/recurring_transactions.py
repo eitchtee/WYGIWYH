@@ -169,6 +169,8 @@ def recurring_transaction_toggle_pause(request, recurring_transaction_id):
         RecurringTransaction.objects, id=recurring_transaction_id
     )
     current_paused = recurring_transaction.is_paused
+    if current_paused:
+        recurring_transaction.check_account_access()
     recurring_transaction.is_paused = not current_paused
 
     if current_paused:

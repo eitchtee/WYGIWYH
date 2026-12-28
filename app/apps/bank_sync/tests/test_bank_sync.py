@@ -384,6 +384,23 @@ class SyncTests(TestCase):
         self.assertEqual(self.link.last_synced_date, timezone.localdate())
         self.assertEqual(self.link.external_name, "Bank - Checking")
 
+    def test_stops_when_the_account_is_no_longer_shared(self):
+        owner = get_user_model().objects.create_user(email="o@example.com", password="x")
+        Account.all_objects.filter(pk=self.account.pk).update(owner=owner)
+        self.account.shared_with.add(self.user)
+        self.assertEqual(self._sync(), 2)
+
+        self.account.shared_with.remove(self.user)
+        self.provider.transactions.append(
+            RemoteTransaction("c", timezone.localdate(), Decimal("-3"), "Later", "", "EUR")
+        )
+        self.assertEqual(self._sync(), 0)
+        self.assertIn("no longer have access", self.link.last_error)
+
+        Account.all_objects.filter(pk=self.account.pk).update(owner=None)
+        self.assertEqual(self._sync(), 1)
+        self.assertEqual(self.link.last_error, "")
+
     def test_second_run_does_not_duplicate(self):
         self._sync()
         self.assertEqual(self._sync(), 0)
