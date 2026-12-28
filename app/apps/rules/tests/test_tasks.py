@@ -347,7 +347,7 @@ class RuleScopeTests(TransactionTestCase):
         _, transaction = self._run_rule(visibility="public")
         self.assertEqual(self._trigger(transaction), "Original")
 
-    def test_shared_rule_runs_for_users_it_is_shared_with(self):
+    def test_shared_rule_does_not_run_by_itself_for_users_it_is_shared_with(self):
         rule, transaction = self._run_rule()
         rule.shared_with.add(self.other)
-        self.assertEqual(self._trigger(transaction), "Rewritten")
+        self.assertEqual(self._trigger(transaction), "Original")

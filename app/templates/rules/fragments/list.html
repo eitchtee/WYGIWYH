@@ -110,6 +110,11 @@
                 <td>
                   <div>{{ rule.name }}</div>
                   <div class="text-gray-400">{{ rule.description }}</div>
+                  {% if rule.id not in automatic_rule_ids %}
+                    <div class="text-xs text-subtle">
+                      {% if rule.owner %}{% translate "Only runs automatically on its owner's transactions" %}{% else %}{% translate "Only runs automatically after someone takes ownership" %}{% endif %}
+                    </div>
+                  {% endif %}
                 </td>
               </tr>
             {% endfor %}

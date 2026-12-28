@@ -71,6 +71,9 @@ def rules_list(request):
             "runnable_rule_ids": set(
                 TransactionRule.runnable_by(request.user).values_list("id", flat=True)
             ),
+            "automatic_rule_ids": set(
+                TransactionRule.automatic_for(request.user).values_list("id", flat=True)
+            ),
         },
     )
 
@@ -121,7 +124,7 @@ def rules_run(request):
             initial = [int(rule_id)]
         else:
             # Delete-only rules are left unchecked: their transactions weren't deleted
-            initial = TransactionRule.runnable_by(request.user).filter(
+            initial = TransactionRule.automatic_for(request.user).filter(
                 Q(on_create=True) | Q(on_update=True), active=True
             )
         form = RunRulesForm(initial={"rules": initial}, user=request.user)
@@ -175,8 +178,10 @@ def transaction_rule_toggle_activity(request, transaction_rule_id, **kwargs):
         TransactionRule, request, id=transaction_rule_id, level=EDIT
     )
     current_active = transaction_rule.active
-    transaction_rule.active = not current_active
-    transaction_rule.save(update_fields=["active"])
+    # The owner too, so a rule given away meanwhile isn't turned on for its new owner
+    TransactionRule.all_objects.filter(
+        id=transaction_rule.id, owner=transaction_rule.owner
+    ).update(active=not current_active)
 
     if current_active:
         messages.success(request, _("Rule deactivated successfully"))
@@ -343,6 +348,9 @@ def transaction_rule_share(request, pk):
     if request.method == "POST":
         form = SharedObjectForm(request.POST, instance=obj, user=request.user)
         if form.is_valid():
+            if form.cleaned_data["owner"] not in (None, request.user):
+                # It would run on the new owner's transactions, so they turn it on
+                obj.active = False
             form.save()
             messages.success(request, _("Configuration saved successfully"))
 

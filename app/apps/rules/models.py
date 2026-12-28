@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
@@ -29,14 +30,23 @@ class TransactionRule(SharedObject):
 
     @classmethod
     def runnable_by(cls, user):
-        """Rules that may change ``user``'s transactions.
-
-        Public rules are readable by everyone but only run for their owner and
-        the users they are explicitly shared with.
-        """
+        """Rules ``user`` may choose to run by hand on their transactions."""
         return cls.all_objects.filter(
             Q(owner=user) | Q(shared_with=user) | Q(owner=None)
         ).distinct()
+
+    @classmethod
+    def automatic_for(cls, user):
+        """Rules that run by themselves when ``user``'s transactions change.
+
+        A rule runs with the rights of that user, who never agreed to a rule that
+        someone else shared with them or left without an owner.
+        """
+        rules = Q(owner=user)
+        # Rules from before 0.12.0 have no owner. With a single user, they're theirs
+        if not get_user_model().objects.exclude(pk=user.pk).exists():
+            rules |= Q(owner=None)
+        return cls.all_objects.filter(rules)
 
     def __str__(self):
         return self.name

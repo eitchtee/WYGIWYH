@@ -862,30 +862,32 @@ def check_for_transaction_rules(
             if signal == "transaction_updated" and old_data:
                 simple.names.update(_get_names(old_data, "old_"))
 
-            runnable_rules = TransactionRule.runnable_by(user)
+            automatic_rules = TransactionRule.automatic_for(user)
 
             # Select rules based on the signal type
             if dry_run and rule_id:
                 rules = TransactionRule.objects.filter(id=rule_id)
             elif signal == "transaction_manual":
                 # Chosen by the user, so "active" and the "run on" switches don't apply
-                rules = runnable_rules.filter(id__in=rule_ids or []).order_by(
-                    "order", "id"
+                rules = (
+                    TransactionRule.runnable_by(user)
+                    .filter(id__in=rule_ids or [])
+                    .order_by("order", "id")
                 )
             elif signal == "transaction_created":
-                rules = runnable_rules.filter(active=True, on_create=True).order_by(
+                rules = automatic_rules.filter(active=True, on_create=True).order_by(
                     "order", "id"
                 )
             elif signal == "transaction_updated":
-                rules = runnable_rules.filter(active=True, on_update=True).order_by(
+                rules = automatic_rules.filter(active=True, on_update=True).order_by(
                     "order", "id"
                 )
             elif signal == "transaction_deleted":
-                rules = runnable_rules.filter(active=True, on_delete=True).order_by(
+                rules = automatic_rules.filter(active=True, on_delete=True).order_by(
                     "order", "id"
                 )
             else:
-                rules = runnable_rules.filter(active=True).order_by("order", "id")
+                rules = automatic_rules.filter(active=True).order_by("order", "id")
 
             _log("Testing {} rule(s)...".format(len(rules)))
 
