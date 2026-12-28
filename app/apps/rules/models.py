@@ -420,14 +420,21 @@ class UpdateOrCreateTransactionRuleAction(models.Model):
 
         if self.search_category:
             value = simple.eval(self.search_category)
-            if isinstance(value, int):
-                search_query &= add_to_query(
-                    "category_id", value, self.search_category_operator
+            is_id = isinstance(value, int)
+            category_query = add_to_query(
+                "category_id" if is_id else "category__name",
+                value,
+                self.search_category_operator,
+            )
+            # A parent covers its subcategories. None would match every top level category
+            if (
+                self.search_category_operator == self.SearchOperator.EXACT
+                and value is not None
+            ):
+                category_query |= Q(
+                    **{"category__parent" if is_id else "category__parent__name": value}
                 )
-            else:
-                search_query &= add_to_query(
-                    "category__name", value, self.search_category_operator
-                )
+            search_query &= category_query
 
         if self.search_tags:
             tags_value = simple.eval(self.search_tags)

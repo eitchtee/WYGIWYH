@@ -249,6 +249,14 @@ class CategoryNameMapping(ColumnMapping):
     coerce_to: Literal["str"] = Field("str", frozen=True)
 
 
+class CategoryParentMapping(ColumnMapping):
+    target: Literal["category_parent"] = Field(
+        ...,
+        description="Name of the parent category, created if it doesn't exist. When importing transactions, only new categories are placed under it, and it's the category of rows that have no other",
+    )
+    coerce_to: Literal["str"] = Field("str", frozen=True)
+
+
 class CategoryMuteMapping(ColumnMapping):
     target: Literal["category_mute"] = Field(
         ..., description="Category field to map to"
@@ -385,6 +393,7 @@ class ImportProfileSchema(BaseModel):
         | TransactionInternalNoteMapping
         | TransactionInternalIDMapping
         | CategoryNameMapping
+        | CategoryParentMapping
         | CategoryMuteMapping
         | CategoryActiveMapping
         | TagNameMapping
@@ -427,6 +436,7 @@ class ImportProfileSchema(BaseModel):
                 TransactionTagsMapping,
                 TransactionEntitiesMapping,
                 TransactionCategoryMapping,
+                CategoryParentMapping,
                 TransactionInternalNoteMapping,
                 TransactionInternalIDMapping,
             ),
@@ -448,6 +458,7 @@ class ImportProfileSchema(BaseModel):
             ),
             "categories": (
                 CategoryNameMapping,
+                CategoryParentMapping,
                 CategoryMuteMapping,
                 CategoryActiveMapping,
             ),
@@ -463,5 +474,13 @@ class ImportProfileSchema(BaseModel):
                     f"Mapping type '{type(mapping).__name__}' is not allowed when importing {import_type}. "
                     f"Allowed types are: {', '.join(t.__name__ for t in allowed_types)}"
                 )
+
+        targets = {mapping.target for mapping in self.mapping.values()}
+        if (
+            import_type == "transactions"
+            and "category_parent" in targets
+            and "category" not in targets
+        ):
+            raise ValueError("A 'category_parent' mapping needs a 'category' mapping")
 
         return self

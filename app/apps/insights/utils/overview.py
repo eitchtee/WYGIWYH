@@ -1,18 +1,20 @@
 from decimal import Decimal
 
 from django.db import models
-from django.db.models import Sum, Case, When, Value
+from django.db.models import Case, F, Sum, Value, When
 from django.db.models.functions import Coalesce
 
 from apps.currencies.models import Currency
 from apps.currencies.utils.convert import convert
 from apps.currencies.utils.display import shown_exchange_currency
+from apps.insights.utils.top_category import with_top_category
 from apps.transactions.models import Transaction
 
 # Grouping levels the overview can be built from. Any ordering of these keys is
 # a valid hierarchy, which is what lets the user arrange the chain freely.
 LEVELS = {
-    "categories": {"field": "category", "name": "category__name"},
+    "categories": {"field": "top_category", "name": "top_category_name"},
+    "subcategories": {"field": "subcategory", "name": "subcategory_name"},
     "tags": {"field": "tags", "name": "tags__name"},
     "entities": {"field": "entities", "name": "entities__name"},
 }
@@ -193,6 +195,13 @@ def get_grouped_totals(
 
     fields = [LEVELS[level]["field"] for level in levels]
     names = [LEVELS[level]["name"] for level in levels]
+
+    # A top level category has no subcategory, so its own transactions group under null
+    has_parent = {"category__parent__isnull": False}
+    transactions_queryset = with_top_category(transactions_queryset).annotate(
+        subcategory=Case(When(**has_parent, then=F("category_id"))),
+        subcategory_name=Case(When(**has_parent, then=F("category__name"))),
+    )
 
     result = {}
 

@@ -125,6 +125,33 @@ class MCPTests(TestCase):
         _, with_muted = self._tool("summarize_transactions", include_muted=True)
         self.assertEqual(with_muted[0]["total"], "115.5")
 
+    def test_filtering_by_a_parent_category_includes_subcategories(self):
+        snacks = self._as(
+            self.user, TransactionCategory.objects.create, name="Snacks", parent=self.food
+        )
+        self._as(
+            self.user,
+            Transaction.objects.create,
+            account=self.account,
+            type=Transaction.Type.EXPENSE,
+            amount=Decimal("4"),
+            date=date(2026, 3, 6),
+            reference_date=date(2026, 3, 1),
+            category=snacks,
+        )
+
+        def totals(**arguments):
+            _, rows = self._tool("summarize_transactions", **arguments)
+            return {row.get("group"): row["total"] for row in rows}
+
+        self.assertEqual(totals(category_id=self.food.id), {None: "19.5"})
+        self.assertEqual(totals(category_id=snacks.id), {None: "4"})
+        self.assertEqual(totals(group_by="category"), {"Food": "15.5", "Snacks": "4"})
+        self.assertEqual(totals(group_by="top_category"), {"Food": "19.5"})
+
+        _, found = self._tool("search_transactions", category_id=self.food.id)
+        self.assertEqual({t["category"] for t in found["results"]}, {"Food", "Snacks"})
+
     def test_search_is_compact_and_scoped(self):
         is_error, page = self._tool("search_transactions", category_id=self.food.id, page_size=1)
         self.assertFalse(is_error, page)

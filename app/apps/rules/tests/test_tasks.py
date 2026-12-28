@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.test import TransactionTestCase
+from simpleeval import EvalWithCompoundTypes
 
 from apps.accounts.models import Account
 from apps.common.middleware.thread_local import write_current_user
@@ -14,7 +15,8 @@ from apps.rules.models import (
     UpdateOrCreateTransactionRuleAction,
 )
 from apps.rules.tasks import check_for_transaction_rules
-from apps.transactions.models import SubTransaction, Transaction
+from apps.rules.utils.transactions import serialize_transaction
+from apps.transactions.models import SubTransaction, Transaction, TransactionCategory
 
 
 def run_check_for_transaction_rules_without_worker_wrapper(**kwargs):
@@ -85,6 +87,73 @@ class CheckForTransactionRulesTests(TransactionTestCase):
             description="Generated transaction"
         )
         self.assertIsNone(generated_transaction.category)
+
+    def _subcategory_transaction(self):
+        write_current_user(self.user)
+        self.addCleanup(write_current_user, None)
+        transport = TransactionCategory.objects.create(name="Transport")
+        fuel = TransactionCategory.objects.create(name="Fuel", parent=transport)
+        return transport, Transaction.objects.create(
+            account=self.account,
+            type=Transaction.Type.EXPENSE,
+            amount=Decimal("10.00"),
+            date=date(2026, 5, 4),
+            reference_date=date(2026, 5, 1),
+            description="Gas",
+            category=fuel,
+            owner=self.user,
+        )
+
+    @patch("apps.rules.signals.check_for_transaction_rules.defer")
+    def test_triggers_can_use_the_parent_category(self, mock_defer):
+        transport, gas = self._subcategory_transaction()
+        rule = TransactionRule.objects.create(
+            active=True,
+            on_update=True,
+            on_delete=True,
+            name="Transport",
+            trigger=(
+                "category_parent_name == 'Transport'"
+                f" and category_parent_id == {transport.id}"
+            ),
+            owner=self.user,
+        )
+        TransactionRuleAction.objects.create(
+            rule=rule, field="notes", value="'matched'"
+        )
+
+        run_check_for_transaction_rules_without_worker_wrapper(
+            instance_id=gas.id, user_id=self.user.id, signal="transaction_updated"
+        )
+        gas.refresh_from_db()
+        self.assertEqual(gas.notes, "matched")
+
+        # Deleted and old_ values come from the serialized transaction
+        self.assertEqual(
+            serialize_transaction(gas, deleted=True)["category_parent"],
+            (transport.id, "Transport"),
+        )
+
+    @patch("apps.rules.signals.check_for_transaction_rules.defer")
+    def test_exact_category_search_covers_subcategories(self, mock_defer):
+        transport, gas = self._subcategory_transaction()
+
+        def matches(value, operator="exact"):
+            action = UpdateOrCreateTransactionRuleAction(
+                search_category=value, search_category_operator=operator
+            )
+            query = action.build_search_query(EvalWithCompoundTypes())
+            return Transaction.objects.filter(query).exists()
+
+        self.assertTrue(matches("'Transport'"))
+        self.assertTrue(matches(str(transport.id)))
+        self.assertTrue(matches("'Fuel'"))
+        self.assertFalse(matches("'Transport'", "contains"))
+
+        # An empty category only finds uncategorized transactions
+        gas.category = transport
+        gas.save()
+        self.assertFalse(matches("None"))
 
     @patch("apps.rules.signals.check_for_transaction_rules.defer")
     def test_update_or_create_action_set_mute_sets_mute_not_is_paid(self, mock_defer):

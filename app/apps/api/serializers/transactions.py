@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction as db_transaction
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular import openapi
@@ -111,6 +112,18 @@ class TransactionCategorySerializer(serializers.ModelSerializer):
             "id",
             "owner",
         ]
+
+    def validate_parent(self, parent):
+        category = TransactionCategory(
+            pk=getattr(self.instance, "pk", None),
+            owner_id=getattr(self.instance, "owner_id", None),
+            parent=parent,
+        )
+        try:
+            category.clean()
+        except DjangoValidationError as e:
+            raise serializers.ValidationError(e.message_dict["parent"])
+        return parent
 
 
 class TransactionTagSerializer(serializers.ModelSerializer):

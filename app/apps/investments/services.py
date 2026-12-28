@@ -121,10 +121,12 @@ def income_entity_ids(account):
 
 
 def _result_ids(account):
+    income_categories = _linked_ids(account, "income_categories")
     return set(
         Transaction.objects.filter(account=account)
         .filter(
-            Q(category__in=_linked_ids(account, "income_categories"))
+            Q(category__in=income_categories)
+            | Q(category__parent__in=income_categories)
             | Q(tags__in=_linked_ids(account, "income_tags"))
             | Q(entities__in=income_entity_ids(account))
         )

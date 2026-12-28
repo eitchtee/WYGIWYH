@@ -149,7 +149,7 @@ FILTERS = {
     "month_from": MONTH,
     "month_to": MONTH,
     "account_id": ID,
-    "category_id": ID,
+    "category_id": {**ID, "description": "Includes its subcategories"},
     "tag_id": ID,
     "entity_id": ID,
     "type": TYPE,
@@ -326,6 +326,7 @@ def _lister(viewset):
                     "name": i["name"],
                     "inactive": not i["active"] or None,
                     "mute": i.get("mute") or None,  # categories only
+                    "parent_id": i.get("parent"),  # categories only
                 }
             )
             for i in data["results"]
@@ -476,7 +477,8 @@ TOOLS = [
         "name": "summarize_transactions",
         "description": (
             "Totals and counts of the transactions matching the filters, per currency and type, "
-            "optionally grouped by category, tag, entity, account or month. Muted transactions and "
+            "optionally grouped by category, top_category (subcategories added to their parent), tag, "
+            "entity, account or month. Muted transactions and "
             "those in muted categories (see list_categories) are left out unless include_muted is true. With tag or entity grouping, a transaction counts "
             "once per tag/entity. Transfers between accounts count as an expense and an income."
         ),
@@ -484,7 +486,7 @@ TOOLS = [
             "type": "object",
             "properties": {
                 **FILTERS,
-                "group_by": {"type": "string", "enum": ["category", "tag", "entity", "account", "month"]},
+                "group_by": {"type": "string", "enum": ["category", "top_category", "tag", "entity", "account", "month"]},
                 "include_muted": {"type": "boolean"},
             },
         },
@@ -529,7 +531,10 @@ TOOLS = [
     },
     {
         "name": "list_categories",
-        "description": "Transaction categories. Inactive ones are left out unless include_inactive is true.",
+        "description": (
+            "Transaction categories. Inactive ones are left out unless include_inactive is true. "
+            "One with a parent_id is a subcategory; muting the parent doesn't mute it."
+        ),
         "inputSchema": LISTER_INPUT,
         "annotations": READ,
         "handler": _lister(views.TransactionCategoryViewSet),

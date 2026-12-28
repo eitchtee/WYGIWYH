@@ -31,7 +31,7 @@ def transaction_option(t):
             if t.account.group
             else t.account.name
         ),
-        "category": t.category.name if t.category else "",
+        "category": str(t.category) if t.category else "",
         "tags": [tag.name for tag in t.tags.all()],
         "entities": [entity.name for entity in t.entities.all()],
     }
@@ -83,6 +83,7 @@ def search_transactions(queryset, search_term):
             | Q(tags__name__icontains=term)
             | Q(entities__name__icontains=term)
             | Q(category__name__icontains=term)
+            | Q(category__parent__name__icontains=term)
             | Q(account__name__icontains=term)
             | Q(account__group__name__icontains=term)
         )

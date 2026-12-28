@@ -28,10 +28,12 @@ from apps.transactions.models import (
 )
 from apps.rules.signals import transaction_updated, transaction_created
 from apps.api.permissions import SHARED_OBJECT_PERMISSIONS
+from apps.insights.utils.top_category import with_top_category
 
 # group_by -> (id field, name field)
 SUMMARY_GROUPS = {
     "category": ("category__id", "category__name"),
+    "top_category": ("top_category", "top_category_name"),
     "tag": ("tags__id", "tags__name"),
     "entity": ("entities__id", "entities__name"),
     "account": ("account__id", "account__name"),
@@ -98,7 +100,8 @@ class TransactionViewSet(viewsets.ModelViewSet):
             "Totals and counts of the transactions matching the same filters as "
             "the list, split by currency and type, optionally grouped. Muted "
             "transactions and those in muted categories are left out unless "
-            "`include_muted` is true. Grouping by tag or entity counts a "
+            "`include_muted` is true. Grouping by `category` keeps subcategories "
+            "apart; `top_category` adds them to their parent. Grouping by tag or entity counts a "
             "transaction once per tag/entity; untagged ones have a null group."
         ),
         parameters=[
@@ -130,6 +133,9 @@ class TransactionViewSet(viewsets.ModelViewSet):
         if request.query_params.get("include_muted", "").lower() != "true":
             queryset = queryset.exclude(mute=True).exclude(category__mute=True)
 
+        if group_by == "top_category":
+            queryset = with_top_category(queryset)
+
         id_field, group_field = SUMMARY_GROUPS.get(group_by, (None, None))
         fields = ["account__currency__code", "type"] + [
             f for f in (id_field, group_field) if f
@@ -160,7 +166,7 @@ class TransactionViewSet(viewsets.ModelViewSet):
 
 
 class TransactionCategoryViewSet(viewsets.ModelViewSet):
-    """Categories, one per transaction. Transactions in a muted category are left out of totals. Sending a category name that doesn't exist on a transaction creates it."""
+    """Categories, one per transaction. Transactions in a muted category are left out of totals. Sending a category name that doesn't exist on a transaction creates it. A category with a `parent` is a subcategory, one level deep. Filtering transactions by the parent includes them; muting it doesn't mute them."""
 
     permission_classes = SHARED_OBJECT_PERMISSIONS
     queryset = TransactionCategory.objects.all()
@@ -170,6 +176,7 @@ class TransactionCategoryViewSet(viewsets.ModelViewSet):
         "mute": ["exact"],
         "active": ["exact"],
         "owner": ["exact"],
+        "parent": ["exact", "isnull"],
     }
     search_fields = ["name"]
     ordering_fields = "__all__"

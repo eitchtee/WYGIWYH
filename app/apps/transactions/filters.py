@@ -20,6 +20,7 @@ from crispy_forms.layout import HTML, Column, Div, Field, Layout, Row
 from dateutil.relativedelta import relativedelta
 from django import forms
 from django.db.models import Q
+from django.forms.models import ModelChoiceIteratorValue
 from django.http import QueryDict
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -299,9 +300,10 @@ class TransactionsFilter(django_filters.FilterSet):
 
         self.form.fields["account"].queryset = Account.objects.all()
         self.form.fields["exclude_account"].queryset = Account.objects.all()
-        category_choices = list(
-            TransactionCategory.objects.values_list("name", "name").order_by("name")
-        )
+        category_choices = [
+            (ModelChoiceIteratorValue(category.name, category), str(category))
+            for category in TransactionCategory.objects.all()
+        ]
         custom_choices = [
             ("any", _("Categorized")),
             ("uncategorized", _("Uncategorized")),
@@ -433,7 +435,7 @@ class TransactionsFilter(django_filters.FilterSet):
             value.remove("uncategorized")
 
         if value:
-            q |= Q(category__name__in=value)
+            q |= Q(category__name__in=value) | Q(category__parent__name__in=value)
 
         if q.children:
             return queryset.filter(q)

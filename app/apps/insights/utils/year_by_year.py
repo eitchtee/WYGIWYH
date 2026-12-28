@@ -8,6 +8,7 @@ from django.db.models.functions import Coalesce
 from apps.currencies.models import Currency
 from apps.currencies.utils.convert import convert
 from apps.currencies.utils.display import shown_exchange_currency
+from apps.insights.utils.top_category import with_top_category
 from apps.transactions.models import Transaction
 
 
@@ -58,8 +59,9 @@ def get_year_by_year_data(user, group_by="categories"):
         group_field = "entities"
         name_field = "entities__name"
     else:  # Default to categories
-        group_field = "category"
-        name_field = "category__name"
+        transactions = with_top_category(transactions)
+        group_field = "top_category"
+        name_field = "top_category_name"
 
     # Get all unique years with transactions
     years = (

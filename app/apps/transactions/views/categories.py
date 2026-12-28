@@ -1,6 +1,8 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.db import IntegrityError, transaction
+from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
@@ -41,7 +43,7 @@ def categories_list(request):
 @login_required
 @require_http_methods(["GET"])
 def categories_table_active(request):
-    categories = TransactionCategory.objects.filter(active=True).order_by("name")
+    categories = TransactionCategory.objects.filter(active=True)
     return render(
         request,
         "categories/fragments/table.html",
@@ -53,7 +55,7 @@ def categories_table_active(request):
 @login_required
 @require_http_methods(["GET"])
 def categories_table_archived(request):
-    categories = TransactionCategory.objects.filter(active=False).order_by("name")
+    categories = TransactionCategory.objects.filter(active=False)
     return render(
         request,
         "categories/fragments/table.html",
@@ -126,15 +128,28 @@ def category_share(request, pk):
     if request.method == "POST":
         form = SharedObjectForm(request.POST, instance=obj, user=request.user)
         if form.is_valid():
-            form.save()
-            messages.success(request, _("Configuration saved successfully"))
+            try:
+                with transaction.atomic():
+                    form.save()
+                    # Parent and subcategories always share an owner, so they move together
+                    root_id = obj.parent_id or obj.pk
+                    TransactionCategory.all_objects.filter(
+                        Q(pk=root_id) | Q(parent=root_id)
+                    ).update(owner=obj.owner)
+            except IntegrityError:
+                form.add_error(
+                    "owner",
+                    _("This user already has a category with one of these names."),
+                )
+            else:
+                messages.success(request, _("Configuration saved successfully"))
 
-            return HttpResponse(
-                status=204,
-                headers={
-                    "HX-Trigger": "updated, hide_offcanvas",
-                },
-            )
+                return HttpResponse(
+                    status=204,
+                    headers={
+                        "HX-Trigger": "updated, hide_offcanvas",
+                    },
+                )
     else:
         form = SharedObjectForm(instance=obj, user=request.user)
 
@@ -181,9 +196,11 @@ def category_take_ownership(request, category_id):
     )
 
     if not category.owner:
-        category.owner = request.user
-        category.visibility = SharedObject.Visibility.private
-        category.save()
+        # Parent and subcategories always share an owner, so they move together
+        root_id = category.parent_id or category.pk
+        TransactionCategory.all_objects.filter(
+            Q(pk=root_id) | Q(parent=root_id), owner=None
+        ).update(owner=request.user, visibility=SharedObject.Visibility.private)
 
         messages.success(request, _("Ownership taken successfully"))
 

@@ -28,6 +28,18 @@ function renderTransaction(data, escape, compact) {
     </div>`;
 }
 
+// Indents the options listed under their parent. Others, like a search result
+// whose parent didn't match, keep showing the parent's name.
+function markTreeChildren(instance) {
+    let root = null;
+    instance.dropdown_content.querySelectorAll('.option').forEach(el => {
+        const data = instance.options[el.dataset.value];
+        if (!data) return;
+        if (!data.parent) root = data.text;
+        el.classList.toggle('tree-child', !!data.parent && data.parent === root);
+    });
+}
+
 window.TomSelect = function createDynamicTomSelect(element) {
     const schedulePopperUpdate = function (instance) {
         // Wait for TomSelect DOM updates before recalculating dropdown position.
@@ -129,6 +141,15 @@ window.TomSelect = function createDynamicTomSelect(element) {
         config.render.item = (data, escape) => renderTransaction(data, escape, true);
     }
 
+    const isTree = element.querySelector('option[data-parent]') !== null;
+    if (isTree) {
+        // Keeps the tree's order while searching, instead of the best match first
+        config.sortField = [{field: '$order'}, {field: '$score'}];
+        config.render.option = (data, escape) => data.parent
+            ? `<div><span class="ts-tree-parent">${escape(data.parent)} › </span>${escape(data.name)}</div>`
+            : `<div>${escape(data.text)}</div>`;
+    }
+
     if (element.dataset.load) {
         // The server searches and orders; don't let tom-select re-filter or re-sort the results
         config.score = () => () => 1;
@@ -151,5 +172,9 @@ window.TomSelect = function createDynamicTomSelect(element) {
     }
 
     // Create and return the TomSelect instance
-    return new TomSelect(element, config);
+    const instance = new TomSelect(element, config);
+    if (isTree) {
+        instance.hook('after', 'refreshOptions', () => markTreeChildren(instance));
+    }
+    return instance;
 };

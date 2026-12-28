@@ -1155,20 +1155,30 @@ class TransactionEntityForm(forms.ModelForm):
 class TransactionCategoryForm(forms.ModelForm):
     class Meta:
         model = TransactionCategory
-        fields = ["name", "mute", "active", "auto_match"]
+        fields = ["name", "parent", "mute", "active", "auto_match"]
         labels = {"name": _("Category name")}
         help_texts = {
-            "mute": _("Muted categories won't be displayed on monthly summaries")
+            "mute": _(
+                "Muted categories won't be displayed on monthly summaries. "
+                "Subcategories are muted separately"
+            )
         }
+        widgets = {"parent": TomSelect()}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
+        owner = self.instance.owner if self.instance.pk else get_current_user()
+        self.fields["parent"].queryset = TransactionCategory.objects.filter(
+            Q(active=True) | Q(pk=self.instance.parent_id), owner=owner, parent=None
+        ).exclude(pk=self.instance.pk)
 
         self.helper = FormHelper()
         self.helper.form_tag = False
         self.helper.form_method = "post"
         self.helper.layout = Layout(
             Field("name"),
+            Field("parent"),
             Switch("mute"),
             Switch("active"),
             Switch("auto_match"),

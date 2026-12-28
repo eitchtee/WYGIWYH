@@ -9,6 +9,7 @@ from apps.accounts.models import Account
 from apps.export_app.widgets.foreign_key import (
     AllObjectsForeignKeyWidget,
     AutoCreateForeignKeyWidget,
+    UnscopedForeignKeyWidget,
 )
 from apps.export_app.widgets.many_to_many import AutoCreateManyToManyWidget
 from apps.export_app.widgets.string import EmptyStringToNoneField
@@ -107,6 +108,12 @@ class TransactionEntityResource(resources.ModelResource):
 
 
 class TransactionCategoyResource(resources.ModelResource):
+    parent = fields.Field(
+        attribute="parent",
+        column_name="parent",
+        widget=UnscopedForeignKeyWidget(TransactionCategory),
+    )
+
     class Meta:
         model = TransactionCategory
 

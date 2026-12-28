@@ -1,6 +1,13 @@
-from django.db.models import Sum, Case, When, F, DecimalField, Value
+from django.db.models import Sum, Case, When, F, DecimalField, Q, Value
 from django.db.models.functions import Coalesce
 from django.utils.translation import gettext_lazy as _
+
+
+def _in_category(category):
+    """Transactions in the category or its subcategories, or uncategorized ones if None."""
+    if category is None:
+        return Q(category=None)
+    return Q(category=category) | Q(category__parent=category)
 
 
 def get_category_sums_by_account(queryset, category=None):
@@ -8,7 +15,7 @@ def get_category_sums_by_account(queryset, category=None):
     Returns income/expense sums per account for a specific category.
     """
     sums = (
-        queryset.filter(category=category)
+        queryset.filter(_in_category(category))
         .values("account__name")
         .annotate(
             current_income=Coalesce(
@@ -87,7 +94,7 @@ def get_category_sums_by_currency(queryset, category=None):
     Returns income/expense sums per currency for a specific category.
     """
     sums = (
-        queryset.filter(category=category)
+        queryset.filter(_in_category(category))
         .values("account__currency__name")
         .annotate(
             current_income=Coalesce(

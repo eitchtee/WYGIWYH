@@ -1013,7 +1013,7 @@ def transactions_trash_can_list(request):
     transactions = Transaction.deleted_objects.prefetch_related(
         "account",
         "account__group",
-        "category",
+        "category__parent",
         "tags",
         "account__exchange_currency",
         "account__currency",
@@ -1024,7 +1024,7 @@ def transactions_trash_can_list(request):
         "dca_income_entries",
         "linked_transaction__account__currency",
         "linked_transaction__account__group",
-        "linked_transaction__category",
+        "linked_transaction__category__parent",
         "linked_transaction__tags",
     ).collapse_transfers()
 
@@ -1080,7 +1080,7 @@ def get_recent_transactions(request, filter_type=None):
             ),
             upcoming_date=Case(When(date__gt=tomorrow, then=F("date"))),
         )
-        .select_related("account__currency", "account__group", "category")
+        .select_related("account__currency", "account__group", "category__parent")
         .prefetch_related("tags", "entities")
         .order_by(
             "date_order", F("upcoming_date").asc(nulls_last=True), "-date", "-id"

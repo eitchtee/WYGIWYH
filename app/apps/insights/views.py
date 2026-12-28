@@ -46,6 +46,13 @@ OVERVIEW_LEVELS = {
         "empty_message": _("No categories"),
         "icon": "fa-solid fa-icons",
     },
+    "subcategories": {
+        "label": _("Subcategories"),
+        "singular": _("Subcategory"),
+        "empty": _("No subcategory"),
+        "empty_message": _("No subcategories"),
+        "icon": "fa-solid fa-diagram-next",
+    },
     "tags": {
         "label": _("Tags"),
         "singular": _("Tag"),
@@ -292,10 +299,7 @@ def overview_results(request):
             "total_table": total_table,
             "view_type": view_type,
             "showing": showing,
-            "level_1": OVERVIEW_LEVELS[levels[0]],
-            "level_2": OVERVIEW_LEVELS[levels[1]] if len(levels) > 1 else None,
-            "level_3": OVERVIEW_LEVELS[levels[2]] if len(levels) > 2 else None,
-            "empty_message": OVERVIEW_LEVELS[levels[0]]["empty_message"],
+            "levels": [OVERVIEW_LEVELS[level] for level in levels],
         },
     )
 

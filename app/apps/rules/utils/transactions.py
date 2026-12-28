@@ -105,6 +105,7 @@ class TransactionsGetter:
 
 
 def serialize_transaction(sender: Transaction, deleted: bool):
+    category_parent = sender.category.parent if sender.category else None
     return {
         "id": sender.id,
         "account": (sender.account.id, sender.account.name),
@@ -119,6 +120,10 @@ def serialize_transaction(sender: Transaction, deleted: bool):
         "category": (
             sender.category.id if sender.category else None,
             sender.category.name if sender.category else None,
+        ),
+        "category_parent": (
+            category_parent.id if category_parent else None,
+            category_parent.name if category_parent else None,
         ),
         "date": sender.date.isoformat(),
         "reference_date": sender.reference_date.isoformat(),
