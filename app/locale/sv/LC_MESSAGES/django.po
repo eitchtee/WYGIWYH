@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 01:18+0000\n"
+"POT-Creation-Date: 2026-12-28 15:43+0000\n"
 "PO-Revision-Date: 2025-04-14 06:16+0000\n"
 "Last-Translator: Emil <emil.bjorkroth@gmail.com>\n"
 "Language-Team: Swedish <https://translations.herculino.com/projects/wygiwyh/"
@@ -65,8 +65,8 @@ msgstr ""
 msgid "Group"
 msgstr ""
 
-#: apps/accounts/forms.py:93 apps/accounts/models.py:73
-#: apps/accounts/models.py:138 templates/investments/fragments/list.html:32
+#: apps/accounts/forms.py:93 apps/accounts/models.py:78
+#: apps/accounts/models.py:143 templates/investments/fragments/list.html:32
 #: templates/investments/fragments/rebalance.html:22
 msgid "Asset class"
 msgstr ""
@@ -77,13 +77,13 @@ msgstr ""
 
 #: apps/accounts/forms.py:206 apps/dca/forms.py:84 apps/dca/forms.py:91
 #: apps/insights/forms.py:117 apps/insights/views.py:44 apps/rules/forms.py:185
-#: apps/rules/forms.py:202 apps/rules/models.py:57 apps/rules/models.py:324
+#: apps/rules/forms.py:202 apps/rules/models.py:106 apps/rules/models.py:373
 #: apps/splits/forms.py:356 apps/transactions/forms.py:145
 #: apps/transactions/forms.py:415 apps/transactions/forms.py:596
 #: apps/transactions/forms.py:693 apps/transactions/forms.py:700
 #: apps/transactions/forms.py:942 apps/transactions/forms.py:1219
-#: apps/transactions/models.py:438 apps/transactions/models.py:939
-#: apps/transactions/models.py:1198 apps/transactions/models.py:1601
+#: apps/transactions/models.py:438 apps/transactions/models.py:954
+#: apps/transactions/models.py:1229 apps/transactions/models.py:1660
 #: templates/insights/fragments/month_by_month.html:83
 #: templates/insights/fragments/year_by_year.html:52
 msgid "Category"
@@ -92,14 +92,14 @@ msgstr ""
 #: apps/accounts/forms.py:213 apps/dca/forms.py:100 apps/dca/forms.py:108
 #: apps/export_app/forms.py:46 apps/export_app/forms.py:124
 #: apps/insights/views.py:57 apps/rules/forms.py:188 apps/rules/forms.py:199
-#: apps/rules/models.py:58 apps/rules/models.py:328 apps/splits/forms.py:364
+#: apps/rules/models.py:107 apps/rules/models.py:377 apps/splits/forms.py:364
 #: apps/transactions/filters.py:109 apps/transactions/filters.py:184
 #: apps/transactions/forms.py:153 apps/transactions/forms.py:423
 #: apps/transactions/forms.py:604 apps/transactions/forms.py:709
 #: apps/transactions/forms.py:717 apps/transactions/forms.py:935
 #: apps/transactions/forms.py:1212 apps/transactions/models.py:444
-#: apps/transactions/models.py:941 apps/transactions/models.py:1202
-#: apps/transactions/models.py:1607 templates/includes/sidebar.html:168
+#: apps/transactions/models.py:956 apps/transactions/models.py:1233
+#: apps/transactions/models.py:1666 templates/includes/sidebar.html:168
 #: templates/insights/fragments/month_by_month.html:29
 #: templates/insights/fragments/month_by_month.html:32
 #: templates/insights/fragments/year_by_year.html:24
@@ -128,7 +128,7 @@ msgstr ""
 
 #: apps/accounts/forms.py:266 apps/currencies/forms.py:72
 #: apps/dca/models.py:169 apps/rules/forms.py:180 apps/rules/forms.py:194
-#: apps/rules/models.py:50 apps/rules/models.py:292 apps/splits/forms.py:383
+#: apps/rules/models.py:99 apps/rules/models.py:341 apps/splits/forms.py:383
 #: apps/splits/models.py:237 apps/splits/models.py:348
 #: apps/transactions/forms.py:169 apps/transactions/forms.py:568
 #: apps/transactions/forms.py:738 apps/transactions/models.py:420
@@ -144,13 +144,13 @@ msgstr ""
 msgid "Reference month"
 msgstr ""
 
-#: apps/accounts/models.py:19 apps/accounts/models.py:36
-#: apps/accounts/models.py:84 apps/bank_sync/models.py:14 apps/dca/models.py:13
-#: apps/import_app/models.py:20 apps/rules/models.py:14
+#: apps/accounts/models.py:24 apps/accounts/models.py:41
+#: apps/accounts/models.py:89 apps/bank_sync/models.py:14 apps/dca/models.py:13
+#: apps/import_app/models.py:20 apps/rules/models.py:16
 #: apps/splits/forms.py:133 apps/splits/models.py:24 apps/splits/models.py:100
 #: apps/transactions/forms.py:64 apps/transactions/models.py:272
 #: apps/transactions/models.py:341 apps/transactions/models.py:372
-#: apps/transactions/models.py:804 apps/transactions/models.py:1569
+#: apps/transactions/models.py:804 apps/transactions/models.py:1628
 #: apps/users/models.py:584 templates/account_groups/fragments/list.html:22
 #: templates/accounts/fragments/list.html:22
 #: templates/bank_sync/fragments/list.html:20
@@ -170,38 +170,38 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: apps/accounts/models.py:25 apps/accounts/models.py:88
+#: apps/accounts/models.py:30 apps/accounts/models.py:93
 msgid "Account Group"
 msgstr ""
 
-#: apps/accounts/models.py:26 templates/account_groups/fragments/list.html:9
+#: apps/accounts/models.py:31 templates/account_groups/fragments/list.html:9
 #: templates/account_groups/pages/index.html:4
 #: templates/includes/sidebar.html:188
 msgid "Account Groups"
 msgstr ""
 
-#: apps/accounts/models.py:43
+#: apps/accounts/models.py:48
 msgid "Target allocation (%)"
 msgstr ""
 
-#: apps/accounts/models.py:45
+#: apps/accounts/models.py:50
 msgid ""
 "Share of your investments you want in this class. Leave it empty to leave "
 "the class out of the targets."
 msgstr ""
 
-#: apps/accounts/models.py:61
+#: apps/accounts/models.py:66
 msgid "You already have an asset class with this name."
 msgstr ""
 
-#: apps/accounts/models.py:66
+#: apps/accounts/models.py:71
 #, python-format
 msgid ""
 "Targets can't add up to more than 100%%. Other classes already take "
 "%(taken)s%%."
 msgstr ""
 
-#: apps/accounts/models.py:74 apps/export_app/forms.py:121
+#: apps/accounts/models.py:79 apps/export_app/forms.py:121
 #: templates/includes/sidebar.html:196
 #: templates/investment_classes/fragments/list.html:9
 #: templates/investment_classes/pages/index.html:4
@@ -210,89 +210,89 @@ msgstr ""
 msgid "Asset classes"
 msgstr ""
 
-#: apps/accounts/models.py:94 apps/currencies/models.py:53
+#: apps/accounts/models.py:99 apps/currencies/models.py:53
 #: apps/splits/models.py:30 templates/accounts/fragments/list.html:24
 #: templates/mini_tools/simulator.html:37
 #: templates/yearly_overview/pages/yearly_overview_base.html:19
 msgid "Currency"
 msgstr ""
 
-#: apps/accounts/models.py:100 apps/currencies/models.py:27
+#: apps/accounts/models.py:105 apps/currencies/models.py:27
 #: templates/accounts/fragments/list.html:25
 msgid "Exchange Currency"
 msgstr ""
 
-#: apps/accounts/models.py:105 apps/currencies/models.py:32
+#: apps/accounts/models.py:110 apps/currencies/models.py:32
 msgid "Default currency for exchange calculations"
 msgstr ""
 
-#: apps/accounts/models.py:109 apps/currencies/models.py:36
+#: apps/accounts/models.py:114 apps/currencies/models.py:36
 msgid "Show exchanged amounts"
 msgstr ""
 
-#: apps/accounts/models.py:111
+#: apps/accounts/models.py:116
 msgid ""
 "Show amounts converted to this account's exchange currency next to its "
 "transactions and totals."
 msgstr ""
 
-#: apps/accounts/models.py:118
+#: apps/accounts/models.py:123
 msgid "Asset account"
 msgstr ""
 
-#: apps/accounts/models.py:120
+#: apps/accounts/models.py:125
 msgid ""
 "Asset accounts count towards your Net Worth, but not towards your month."
 msgstr ""
 
-#: apps/accounts/models.py:125
+#: apps/accounts/models.py:130
 msgid "Investment"
 msgstr ""
 
-#: apps/accounts/models.py:127
+#: apps/accounts/models.py:132
 msgid ""
 "Show this account in the Investments tracker. Set an exchange currency to "
 "price it by units (stocks, ETFs, crypto); leave it empty to track it by "
 "value (fixed income, property, pensions)."
 msgstr ""
 
-#: apps/accounts/models.py:140
+#: apps/accounts/models.py:145
 msgid ""
 "Groups investments in the allocation charts, e.g. Fixed income, Stocks, Real "
 "estate."
 msgstr ""
 
-#: apps/accounts/models.py:148
+#: apps/accounts/models.py:153
 msgid "Income entities"
 msgstr ""
 
-#: apps/accounts/models.py:150
+#: apps/accounts/models.py:155
 msgid ""
 "Transactions with any of these entities count towards this investment's "
 "return: in this account, and income paid into other accounts (dividends, "
 "rent)."
 msgstr ""
 
-#: apps/accounts/models.py:159
+#: apps/accounts/models.py:164
 msgid "Income categories"
 msgstr ""
 
-#: apps/accounts/models.py:161
+#: apps/accounts/models.py:166
 msgid ""
 "Transactions in this account with any of these categories are its result "
 "(interest, taxes, fees). Everything else that isn't a transfer counts as "
 "money coming in or going out."
 msgstr ""
 
-#: apps/accounts/models.py:170
+#: apps/accounts/models.py:175
 msgid "Income tags"
 msgstr ""
 
-#: apps/accounts/models.py:172
+#: apps/accounts/models.py:177
 msgid "Same as income categories, for transactions with any of these tags."
 msgstr ""
 
-#: apps/accounts/models.py:177 apps/currencies/models.py:46
+#: apps/accounts/models.py:182 apps/currencies/models.py:46
 #: apps/splits/models.py:51 templates/accounts/fragments/list.html:27
 #: templates/categories/fragments/list.html:20
 #: templates/currencies/fragments/list.html:24
@@ -303,19 +303,19 @@ msgstr ""
 msgid "Archived"
 msgstr ""
 
-#: apps/accounts/models.py:178
+#: apps/accounts/models.py:183
 msgid "Archived accounts don't show up nor count towards your net worth"
 msgstr ""
 
-#: apps/accounts/models.py:190 apps/bank_sync/models.py:89
+#: apps/accounts/models.py:195 apps/bank_sync/models.py:89
 #: apps/import_app/forms.py:50 apps/import_app/models.py:88
-#: apps/rules/forms.py:177 apps/rules/forms.py:191 apps/rules/models.py:47
-#: apps/rules/models.py:280 apps/splits/forms.py:349
+#: apps/rules/forms.py:177 apps/rules/forms.py:191 apps/rules/models.py:96
+#: apps/rules/models.py:329 apps/splits/forms.py:349
 #: apps/transactions/forms.py:165 apps/transactions/forms.py:435
 #: apps/transactions/forms.py:563 apps/transactions/forms.py:927
 #: apps/transactions/forms.py:1204 apps/transactions/models.py:410
-#: apps/transactions/models.py:899 apps/transactions/models.py:1180
-#: apps/transactions/models.py:1575
+#: apps/transactions/models.py:914 apps/transactions/models.py:1211
+#: apps/transactions/models.py:1634
 #: templates/import_app/fragments/runs/list.html:95
 #: templates/installment_plans/fragments/table.html:17
 #: templates/quick_transactions/fragments/list.html:14
@@ -324,7 +324,7 @@ msgstr ""
 msgid "Account"
 msgstr ""
 
-#: apps/accounts/models.py:191 apps/export_app/forms.py:16
+#: apps/accounts/models.py:196 apps/export_app/forms.py:16
 #: apps/export_app/forms.py:120 apps/transactions/filters.py:93
 #: apps/transactions/filters.py:167 templates/accounts/fragments/list.html:9
 #: templates/accounts/pages/index.html:4
@@ -337,7 +337,7 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: apps/accounts/models.py:221
+#: apps/accounts/models.py:237
 msgid "Exchange currency cannot be the same as the account's main currency."
 msgstr ""
 
@@ -355,7 +355,7 @@ msgstr ""
 
 #: apps/accounts/views/account_groups.py:109
 #: apps/accounts/views/accounts.py:137 apps/dca/views.py:106
-#: apps/import_app/views.py:148 apps/rules/views.py:300
+#: apps/import_app/views.py:148 apps/rules/views.py:321
 #: apps/transactions/views/categories.py:178
 #: apps/transactions/views/entities.py:135 apps/transactions/views/tags.py:131
 msgid "Item no longer shared with you"
@@ -363,7 +363,7 @@ msgstr ""
 
 #: apps/accounts/views/account_groups.py:132
 #: apps/accounts/views/accounts.py:182 apps/dca/views.py:131
-#: apps/import_app/views.py:281 apps/rules/views.py:326
+#: apps/import_app/views.py:281 apps/rules/views.py:347
 #: apps/transactions/views/categories.py:205
 #: apps/transactions/views/entities.py:160 apps/transactions/views/tags.py:154
 msgid "Ownership taken successfully"
@@ -371,7 +371,7 @@ msgstr ""
 
 #: apps/accounts/views/account_groups.py:152
 #: apps/accounts/views/accounts.py:106 apps/dca/views.py:151
-#: apps/import_app/views.py:302 apps/rules/views.py:347
+#: apps/import_app/views.py:302 apps/rules/views.py:371
 #: apps/transactions/views/categories.py:145
 #: apps/transactions/views/entities.py:180 apps/transactions/views/tags.py:174
 msgid "Configuration saved successfully"
@@ -461,9 +461,9 @@ msgid "Already in this event."
 msgstr ""
 
 #: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:74
-#: apps/api/serializers/transactions.py:236
-#: apps/api/serializers/transactions.py:385 apps/dca/forms.py:298
-#: apps/transactions/models.py:1152
+#: apps/api/serializers/transactions.py:237
+#: apps/api/serializers/transactions.py:391 apps/dca/forms.py:298
+#: apps/transactions/models.py:1168
 msgid "This field is required."
 msgstr ""
 
@@ -507,16 +507,20 @@ msgid ""
 "The amount is the sum of the sub-transactions; send sub_transactions instead."
 msgstr ""
 
-#: apps/api/serializers/transactions.py:304
+#: apps/api/serializers/transactions.py:242 apps/bank_sync/sync.py:171
+msgid "You no longer have access to this account."
+msgstr ""
+
+#: apps/api/serializers/transactions.py:310
 msgid "Either 'date' or 'reference_date' must be provided."
 msgstr ""
 
-#: apps/api/serializers/transactions.py:378
+#: apps/api/serializers/transactions.py:384
 msgid "A quick transaction with this name already exists."
 msgstr ""
 
-#: apps/api/serializers/transactions.py:389 apps/dca/forms.py:322
-#: apps/transactions/forms.py:866 apps/transactions/models.py:1155
+#: apps/api/serializers/transactions.py:395 apps/dca/forms.py:322
+#: apps/transactions/forms.py:866 apps/transactions/models.py:1171
 msgid "From and To accounts must be different."
 msgstr ""
 
@@ -1144,15 +1148,15 @@ msgstr ""
 
 #: apps/dca/forms.py:117 apps/dca/forms.py:125 apps/export_app/forms.py:40
 #: apps/export_app/forms.py:125 apps/insights/views.py:64
-#: apps/rules/forms.py:189 apps/rules/forms.py:200 apps/rules/models.py:59
-#: apps/rules/models.py:320 apps/splits/forms.py:372
+#: apps/rules/forms.py:189 apps/rules/forms.py:200 apps/rules/models.py:108
+#: apps/rules/models.py:369 apps/splits/forms.py:372
 #: apps/transactions/filters.py:114 apps/transactions/filters.py:189
 #: apps/transactions/forms.py:161 apps/transactions/forms.py:431
 #: apps/transactions/forms.py:612 apps/transactions/forms.py:726
 #: apps/transactions/forms.py:733 apps/transactions/forms.py:950
 #: apps/transactions/forms.py:1227 apps/transactions/models.py:393
-#: apps/transactions/models.py:449 apps/transactions/models.py:944
-#: apps/transactions/models.py:1205 apps/transactions/models.py:1612
+#: apps/transactions/models.py:449 apps/transactions/models.py:959
+#: apps/transactions/models.py:1236 apps/transactions/models.py:1671
 #: templates/entities/fragments/list.html:9
 #: templates/entities/pages/index.html:4 templates/includes/sidebar.html:174
 #: templates/insights/fragments/month_by_month.html:40
@@ -1202,11 +1206,11 @@ msgid "Payment Currency"
 msgstr ""
 
 #: apps/dca/models.py:26 apps/dca/models.py:192 apps/rules/forms.py:184
-#: apps/rules/forms.py:201 apps/rules/models.py:56 apps/rules/models.py:308
+#: apps/rules/forms.py:201 apps/rules/models.py:105 apps/rules/models.py:357
 #: apps/splits/forms.py:398 apps/splits/models.py:244 apps/splits/models.py:349
 #: apps/transactions/forms.py:590 apps/transactions/forms.py:754
-#: apps/transactions/models.py:434 apps/transactions/models.py:948
-#: apps/transactions/models.py:1208 apps/transactions/models.py:1597
+#: apps/transactions/models.py:434 apps/transactions/models.py:963
+#: apps/transactions/models.py:1239 apps/transactions/models.py:1656
 msgid "Notes"
 msgstr ""
 
@@ -1289,21 +1293,21 @@ msgid "Categories"
 msgstr ""
 
 #: apps/export_app/forms.py:52 apps/export_app/forms.py:128
-#: apps/transactions/models.py:962 templates/includes/sidebar.html:104
+#: apps/transactions/models.py:977 templates/includes/sidebar.html:104
 #: templates/installment_plans/fragments/list.html:9
 #: templates/installment_plans/pages/index.html:4
 msgid "Installment Plans"
 msgstr ""
 
 #: apps/export_app/forms.py:58 apps/export_app/forms.py:130
-#: apps/transactions/models.py:1245 templates/includes/sidebar.html:110
+#: apps/transactions/models.py:1276 templates/includes/sidebar.html:110
 #: templates/recurring_transactions/fragments/list.html:9
 #: templates/recurring_transactions/pages/index.html:4
 msgid "Recurring Transactions"
 msgstr ""
 
 #: apps/export_app/forms.py:64 apps/export_app/forms.py:132
-#: apps/transactions/models.py:1630 templates/includes/sidebar.html:98
+#: apps/transactions/models.py:1689 templates/includes/sidebar.html:98
 #: templates/quick_transactions/pages/index.html:5
 #: templates/quick_transactions/pages/index.html:15
 msgid "Quick Transactions"
@@ -1365,8 +1369,9 @@ msgstr ""
 msgid "ZIP File"
 msgstr ""
 
-#: apps/export_app/forms.py:127 apps/rules/forms.py:197 apps/rules/models.py:54
-#: apps/rules/models.py:332 apps/transactions/models.py:814
+#: apps/export_app/forms.py:127 apps/rules/forms.py:197
+#: apps/rules/models.py:103 apps/rules/models.py:381
+#: apps/transactions/models.py:814
 #: templates/transactions/widgets/sub_transactions.html:39
 msgid "Sub-transactions"
 msgstr ""
@@ -1375,15 +1380,15 @@ msgstr ""
 msgid "Bank Sync Accounts"
 msgstr ""
 
-#: apps/export_app/forms.py:143 apps/rules/models.py:28
+#: apps/export_app/forms.py:143 apps/rules/models.py:34
 msgid "Transaction rules"
 msgstr ""
 
-#: apps/export_app/forms.py:145 apps/rules/models.py:81
+#: apps/export_app/forms.py:145 apps/rules/models.py:130
 msgid "Edit transaction action"
 msgstr ""
 
-#: apps/export_app/forms.py:148 apps/rules/models.py:344
+#: apps/export_app/forms.py:148 apps/rules/models.py:393
 msgid "Update or create transaction actions"
 msgstr ""
 
@@ -1467,22 +1472,22 @@ msgstr ""
 msgid "Invalid YAML Configuration: "
 msgstr ""
 
-#: apps/import_app/models.py:63 apps/rules/models.py:474
+#: apps/import_app/models.py:63 apps/rules/models.py:523
 msgid "Queued"
 msgstr ""
 
-#: apps/import_app/models.py:64 apps/rules/models.py:475
+#: apps/import_app/models.py:64 apps/rules/models.py:524
 msgid "Processing"
 msgstr ""
 
-#: apps/import_app/models.py:65 apps/rules/models.py:477
+#: apps/import_app/models.py:65 apps/rules/models.py:526
 #: templates/rules/fragments/runs/list.html:20
 #: templates/rules/fragments/runs/progress.html:30
 #: templates/rules/fragments/runs/progress.html:52
 msgid "Failed"
 msgstr ""
 
-#: apps/import_app/models.py:66 apps/rules/models.py:476
+#: apps/import_app/models.py:66 apps/rules/models.py:525
 #: templates/installment_plans/fragments/list.html:19
 #: templates/recurring_transactions/fragments/list.html:20
 msgid "Finished"
@@ -1673,8 +1678,8 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: apps/rules/forms.py:82 apps/rules/forms.py:162 apps/rules/models.py:21
-#: apps/rules/models.py:75 apps/rules/models.py:340
+#: apps/rules/forms.py:82 apps/rules/forms.py:162 apps/rules/models.py:23
+#: apps/rules/models.py:124 apps/rules/models.py:389
 #: templates/rules/fragments/list.html:39
 msgid "Order"
 msgstr ""
@@ -1691,18 +1696,18 @@ msgstr ""
 msgid "Operator"
 msgstr ""
 
-#: apps/rules/forms.py:178 apps/rules/forms.py:192 apps/rules/models.py:48
-#: apps/rules/models.py:284 apps/transactions/forms.py:554
-#: apps/transactions/models.py:417 apps/transactions/models.py:904
-#: apps/transactions/models.py:1186 apps/transactions/models.py:1582
+#: apps/rules/forms.py:178 apps/rules/forms.py:192 apps/rules/models.py:97
+#: apps/rules/models.py:333 apps/transactions/forms.py:554
+#: apps/transactions/models.py:417 apps/transactions/models.py:919
+#: apps/transactions/models.py:1217 apps/transactions/models.py:1641
 #: templates/mini_tools/simulator.html:63
 msgid "Type"
 msgstr ""
 
-#: apps/rules/forms.py:179 apps/rules/forms.py:193 apps/rules/models.py:49
-#: apps/rules/models.py:288 apps/transactions/filters.py:30
+#: apps/rules/forms.py:179 apps/rules/forms.py:193 apps/rules/models.py:98
+#: apps/rules/models.py:337 apps/transactions/filters.py:30
 #: apps/transactions/forms.py:558 apps/transactions/forms.py:736
-#: apps/transactions/models.py:419 apps/transactions/models.py:1584
+#: apps/transactions/models.py:419 apps/transactions/models.py:1643
 #: templates/cotton/transaction/item.html:25
 #: templates/cotton/transaction/item.html:36
 #: templates/splits/pages/event_report.html:60
@@ -1711,20 +1716,20 @@ msgstr ""
 msgid "Paid"
 msgstr ""
 
-#: apps/rules/forms.py:181 apps/rules/forms.py:195 apps/rules/models.py:51
-#: apps/rules/models.py:296 apps/transactions/forms.py:173
+#: apps/rules/forms.py:181 apps/rules/forms.py:195 apps/rules/models.py:100
+#: apps/rules/models.py:345 apps/transactions/forms.py:173
 #: apps/transactions/forms.py:574 apps/transactions/forms.py:741
 #: apps/transactions/forms.py:956 apps/transactions/models.py:421
-#: apps/transactions/models.py:922 apps/transactions/models.py:1210
+#: apps/transactions/models.py:937 apps/transactions/models.py:1241
 msgid "Reference Date"
 msgstr ""
 
-#: apps/rules/forms.py:182 apps/rules/forms.py:196 apps/rules/models.py:53
-#: apps/rules/models.py:300 apps/splits/forms.py:379 apps/splits/models.py:235
+#: apps/rules/forms.py:182 apps/rules/forms.py:196 apps/rules/models.py:102
+#: apps/rules/models.py:349 apps/splits/forms.py:379 apps/splits/models.py:235
 #: apps/splits/models.py:282 apps/splits/models.py:346
 #: apps/transactions/forms.py:75 apps/transactions/forms.py:581
 #: apps/transactions/models.py:427 apps/transactions/models.py:808
-#: apps/transactions/models.py:1191 apps/transactions/models.py:1590
+#: apps/transactions/models.py:1222 apps/transactions/models.py:1649
 #: templates/insights/fragments/sankey.html:103
 #: templates/installment_plans/fragments/table.html:18
 #: templates/mini_tools/simulator.html:70
@@ -1735,31 +1740,31 @@ msgstr ""
 msgid "Amount"
 msgstr ""
 
-#: apps/rules/forms.py:183 apps/rules/forms.py:198 apps/rules/models.py:15
-#: apps/rules/models.py:55 apps/rules/models.py:304 apps/splits/forms.py:389
+#: apps/rules/forms.py:183 apps/rules/forms.py:198 apps/rules/models.py:17
+#: apps/rules/models.py:104 apps/rules/models.py:353 apps/splits/forms.py:389
 #: apps/splits/models.py:25 apps/splits/models.py:230
 #: apps/transactions/forms.py:585 apps/transactions/forms.py:745
-#: apps/transactions/models.py:432 apps/transactions/models.py:906
-#: apps/transactions/models.py:1194 apps/transactions/models.py:1595
+#: apps/transactions/models.py:432 apps/transactions/models.py:921
+#: apps/transactions/models.py:1225 apps/transactions/models.py:1654
 msgid "Description"
 msgstr ""
 
-#: apps/rules/forms.py:186 apps/rules/forms.py:203 apps/rules/models.py:60
-#: apps/rules/models.py:312 apps/transactions/models.py:479
-#: apps/transactions/models.py:1617
+#: apps/rules/forms.py:186 apps/rules/forms.py:203 apps/rules/models.py:109
+#: apps/rules/models.py:361 apps/transactions/models.py:479
+#: apps/transactions/models.py:1676
 msgid "Internal Note"
 msgstr ""
 
-#: apps/rules/forms.py:187 apps/rules/forms.py:204 apps/rules/models.py:61
-#: apps/rules/models.py:316 apps/transactions/models.py:481
-#: apps/transactions/models.py:1619
+#: apps/rules/forms.py:187 apps/rules/forms.py:204 apps/rules/models.py:110
+#: apps/rules/models.py:365 apps/transactions/models.py:481
+#: apps/transactions/models.py:1678
 msgid "Internal ID"
 msgstr ""
 
-#: apps/rules/forms.py:190 apps/rules/forms.py:205 apps/rules/models.py:52
-#: apps/rules/models.py:336 apps/transactions/forms.py:758
+#: apps/rules/forms.py:190 apps/rules/forms.py:205 apps/rules/models.py:101
+#: apps/rules/models.py:385 apps/transactions/forms.py:758
 #: apps/transactions/models.py:281 apps/transactions/models.py:422
-#: apps/transactions/models.py:1585
+#: apps/transactions/models.py:1644
 msgid "Mute"
 msgstr ""
 
@@ -1771,22 +1776,26 @@ msgstr ""
 msgid "Set Values"
 msgstr ""
 
-#: apps/rules/forms.py:428
+#: apps/rules/forms.py:428 templates/rules/fragments/list.html:115
+msgid "No owner"
+msgstr ""
+
+#: apps/rules/forms.py:436
 msgid "Run"
 msgstr ""
 
-#: apps/rules/forms.py:437 apps/rules/forms.py:472 apps/rules/forms.py:507
+#: apps/rules/forms.py:445 apps/rules/forms.py:480 apps/rules/forms.py:515
 #: apps/splits/forms.py:407 apps/splits/models.py:485
 #: apps/transactions/models.py:502 apps/transactions/models.py:781
 #: apps/transactions/models.py:841
 msgid "Transaction"
 msgstr ""
 
-#: apps/rules/forms.py:441 apps/rules/forms.py:476 apps/rules/forms.py:511
+#: apps/rules/forms.py:449 apps/rules/forms.py:484 apps/rules/forms.py:519
 msgid "Type to search for a transaction"
 msgstr ""
 
-#: apps/rules/forms.py:452 apps/rules/forms.py:487 apps/rules/forms.py:521
+#: apps/rules/forms.py:460 apps/rules/forms.py:495 apps/rules/forms.py:529
 #: templates/rules/fragments/transaction_rule/dry_run/created.html:5
 #: templates/rules/fragments/transaction_rule/dry_run/deleted.html:5
 #: templates/rules/fragments/transaction_rule/dry_run/updated.html:5
@@ -1794,28 +1803,28 @@ msgstr ""
 msgid "Test"
 msgstr ""
 
-#: apps/rules/models.py:16
+#: apps/rules/models.py:18
 msgid "Trigger"
 msgstr ""
 
-#: apps/rules/models.py:18
+#: apps/rules/models.py:20
 msgid "Sequenced"
 msgstr ""
 
-#: apps/rules/models.py:27
+#: apps/rules/models.py:33
 msgid "Transaction rule"
 msgstr ""
 
-#: apps/rules/models.py:67 apps/rules/models.py:111
+#: apps/rules/models.py:116 apps/rules/models.py:160
 #: templates/rules/fragments/runs/progress.html:50
 msgid "Rule"
 msgstr ""
 
-#: apps/rules/models.py:72
+#: apps/rules/models.py:121
 msgid "Field"
 msgstr ""
 
-#: apps/rules/models.py:74 templates/investments/fragments/charts.html:86
+#: apps/rules/models.py:123 templates/investments/fragments/charts.html:86
 #: templates/investments/fragments/detail.html:68
 #: templates/investments/fragments/detail.html:127
 #: templates/investments/fragments/detail.html:245
@@ -1823,101 +1832,101 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
-#: apps/rules/models.py:82
+#: apps/rules/models.py:131
 msgid "Edit transaction actions"
 msgstr ""
 
-#: apps/rules/models.py:97
+#: apps/rules/models.py:146
 msgid "is exactly"
 msgstr ""
 
-#: apps/rules/models.py:98
+#: apps/rules/models.py:147
 msgid "contains"
 msgstr ""
 
-#: apps/rules/models.py:99
+#: apps/rules/models.py:148
 msgid "starts with"
 msgstr ""
 
-#: apps/rules/models.py:100
+#: apps/rules/models.py:149
 msgid "ends with"
 msgstr ""
 
-#: apps/rules/models.py:101
+#: apps/rules/models.py:150
 msgid "equals"
 msgstr ""
 
-#: apps/rules/models.py:102
+#: apps/rules/models.py:151
 msgid "greater than"
 msgstr ""
 
-#: apps/rules/models.py:103
+#: apps/rules/models.py:152
 msgid "less than"
 msgstr ""
 
-#: apps/rules/models.py:104
+#: apps/rules/models.py:153
 msgid "greater than or equal"
 msgstr ""
 
-#: apps/rules/models.py:105
+#: apps/rules/models.py:154
 msgid "less than or equal"
 msgstr ""
 
-#: apps/rules/models.py:115
+#: apps/rules/models.py:164
 msgid "Filter"
 msgstr ""
 
-#: apps/rules/models.py:118
+#: apps/rules/models.py:167
 msgid ""
 "Generic expression to enable or disable execution. Should evaluate to True "
 "or False"
 msgstr ""
 
-#: apps/rules/models.py:343
+#: apps/rules/models.py:392
 msgid "Update or create transaction action"
 msgstr ""
 
-#: apps/rules/views.py:110
+#: apps/rules/views.py:116
 msgid "A run is already waiting to start, try again later"
 msgstr ""
 
-#: apps/rules/views.py:182
+#: apps/rules/views.py:200
 msgid "Rule deactivated successfully"
 msgstr ""
 
-#: apps/rules/views.py:184
+#: apps/rules/views.py:202
 msgid "Rule activated successfully"
 msgstr ""
 
-#: apps/rules/views.py:203
+#: apps/rules/views.py:221
 msgid "Rule added successfully"
 msgstr ""
 
-#: apps/rules/views.py:234
+#: apps/rules/views.py:254
 msgid "Rule updated successfully"
 msgstr ""
 
-#: apps/rules/views.py:295
+#: apps/rules/views.py:315
 msgid "Rule deleted successfully"
 msgstr ""
 
-#: apps/rules/views.py:415
+#: apps/rules/views.py:439
 msgid "Action updated successfully"
 msgstr ""
 
-#: apps/rules/views.py:450
+#: apps/rules/views.py:474
 msgid "Action deleted successfully"
 msgstr ""
 
-#: apps/rules/views.py:476
+#: apps/rules/views.py:500
 msgid "Update or Create Transaction action added successfully"
 msgstr ""
 
-#: apps/rules/views.py:511
+#: apps/rules/views.py:535
 msgid "Update or Create Transaction action updated successfully"
 msgstr ""
 
-#: apps/rules/views.py:543
+#: apps/rules/views.py:567
 msgid "Update or Create Transaction action deleted successfully"
 msgstr ""
 
@@ -2121,7 +2130,7 @@ msgstr ""
 
 #: apps/splits/models.py:270 apps/splits/models.py:406
 #: apps/splits/models.py:498 apps/transactions/models.py:405
-#: apps/transactions/models.py:1170 apps/transactions/models.py:1563
+#: apps/transactions/models.py:1201 apps/transactions/models.py:1622
 #: templates/calendar_view/fragments/list.html:46
 #: templates/calendar_view/fragments/list.html:48
 #: templates/calendar_view/fragments/list.html:56
@@ -2488,7 +2497,7 @@ msgid "Upload"
 msgstr ""
 
 #: apps/transactions/forms.py:440 apps/transactions/forms.py:1233
-#: apps/transactions/models.py:1124
+#: apps/transactions/models.py:1140
 msgid "To account"
 msgstr ""
 
@@ -2504,8 +2513,8 @@ msgstr ""
 msgid "To Amount"
 msgstr ""
 
-#: apps/transactions/forms.py:827 apps/transactions/models.py:1169
-#: apps/transactions/models.py:1562 templates/cotton/transaction/item.html:54
+#: apps/transactions/forms.py:827 apps/transactions/models.py:1200
+#: apps/transactions/models.py:1621 templates/cotton/transaction/item.html:54
 #: templates/cotton/transaction/item.html:62
 #: templates/cotton/transaction/item.html:272
 #: templates/cotton/transaction/item.html:304
@@ -2612,8 +2621,8 @@ msgid ""
 "transactions"
 msgstr ""
 
-#: apps/transactions/models.py:404 apps/transactions/models.py:1168
-#: apps/transactions/models.py:1561
+#: apps/transactions/models.py:404 apps/transactions/models.py:1199
+#: apps/transactions/models.py:1620
 #: templates/calendar_view/fragments/list.html:42
 #: templates/calendar_view/fragments/list.html:44
 #: templates/calendar_view/fragments/list.html:52
@@ -2631,14 +2640,14 @@ msgstr ""
 msgid "Income"
 msgstr ""
 
-#: apps/transactions/models.py:460 apps/transactions/models.py:961
+#: apps/transactions/models.py:460 apps/transactions/models.py:976
 #: templates/cotton/transaction/item.html:262
 #: templates/cotton/transaction/item.html:289
 #: templates/cotton/transaction/item.html:299
 msgid "Installment Plan"
 msgstr ""
 
-#: apps/transactions/models.py:469 apps/transactions/models.py:1244
+#: apps/transactions/models.py:469 apps/transactions/models.py:1275
 #: templates/cotton/transaction/item.html:252
 #: templates/cotton/transaction/item.html:282
 msgid "Recurring Transaction"
@@ -2688,118 +2697,122 @@ msgstr ""
 msgid "Transaction Attachments"
 msgstr ""
 
-#: apps/transactions/models.py:893 templates/includes/sidebar.html:57
+#: apps/transactions/models.py:908 templates/includes/sidebar.html:57
 msgid "Yearly"
 msgstr ""
 
-#: apps/transactions/models.py:894 apps/users/models.py:469
+#: apps/transactions/models.py:909 apps/users/models.py:469
 #: templates/includes/sidebar.html:51
 msgid "Monthly"
 msgstr ""
 
-#: apps/transactions/models.py:895
+#: apps/transactions/models.py:910
 msgid "Weekly"
 msgstr ""
 
-#: apps/transactions/models.py:896
+#: apps/transactions/models.py:911
 msgid "Daily"
 msgstr ""
 
-#: apps/transactions/models.py:909
+#: apps/transactions/models.py:924
 msgid "Number of Installments"
 msgstr ""
 
-#: apps/transactions/models.py:914
+#: apps/transactions/models.py:929
 msgid "Installment Start"
 msgstr ""
 
-#: apps/transactions/models.py:915
+#: apps/transactions/models.py:930
 msgid "The installment number to start counting from"
 msgstr ""
 
-#: apps/transactions/models.py:920 apps/transactions/models.py:1214
+#: apps/transactions/models.py:935 apps/transactions/models.py:1245
 msgid "Start Date"
 msgstr ""
 
-#: apps/transactions/models.py:924 apps/transactions/models.py:1215
+#: apps/transactions/models.py:939 apps/transactions/models.py:1246
 msgid "End Date"
 msgstr ""
 
-#: apps/transactions/models.py:929
+#: apps/transactions/models.py:944
 msgid "Recurrence"
 msgstr ""
 
-#: apps/transactions/models.py:932
+#: apps/transactions/models.py:947
 msgid "Installment Amount"
 msgstr ""
 
-#: apps/transactions/models.py:951 apps/transactions/models.py:1234
+#: apps/transactions/models.py:966 apps/transactions/models.py:1265
 msgid "Add description to transactions"
 msgstr ""
 
-#: apps/transactions/models.py:954 apps/transactions/models.py:1237
+#: apps/transactions/models.py:969 apps/transactions/models.py:1268
 msgid "Add notes to transactions"
 msgstr ""
 
-#: apps/transactions/models.py:1131
+#: apps/transactions/models.py:1147
 msgid "To amount"
 msgstr ""
 
-#: apps/transactions/models.py:1132
+#: apps/transactions/models.py:1148
 msgid "Leave empty to use the same amount"
 msgstr ""
 
-#: apps/transactions/models.py:1173 templates/mini_tools/simulator.html:129
+#: apps/transactions/models.py:1186
+msgid "You no longer have access to an account this item uses."
+msgstr ""
+
+#: apps/transactions/models.py:1204 templates/mini_tools/simulator.html:129
 msgid "day(s)"
 msgstr ""
 
-#: apps/transactions/models.py:1174 templates/mini_tools/simulator.html:130
+#: apps/transactions/models.py:1205 templates/mini_tools/simulator.html:130
 msgid "week(s)"
 msgstr ""
 
-#: apps/transactions/models.py:1175 templates/mini_tools/simulator.html:131
+#: apps/transactions/models.py:1206 templates/mini_tools/simulator.html:131
 msgid "month(s)"
 msgstr ""
 
-#: apps/transactions/models.py:1176 templates/mini_tools/simulator.html:132
+#: apps/transactions/models.py:1207 templates/mini_tools/simulator.html:132
 msgid "year(s)"
 msgstr ""
 
-#: apps/transactions/models.py:1178
+#: apps/transactions/models.py:1209
 #: templates/recurring_transactions/fragments/list.html:18
 msgid "Paused"
 msgstr ""
 
-#: apps/transactions/models.py:1217
+#: apps/transactions/models.py:1248
 msgid "Recurrence Type"
 msgstr ""
 
-#: apps/transactions/models.py:1220
+#: apps/transactions/models.py:1251
 msgid "Recurrence Interval"
 msgstr ""
 
-#: apps/transactions/models.py:1223
+#: apps/transactions/models.py:1254
 msgid "Keep at most"
 msgstr ""
 
-#: apps/transactions/models.py:1227
+#: apps/transactions/models.py:1258
 msgid "Last Generated Date"
 msgstr ""
 
-#: apps/transactions/models.py:1230
+#: apps/transactions/models.py:1261
 msgid "Last Generated Reference Date"
 msgstr ""
 
-#: apps/transactions/models.py:1629 templates/cotton/transaction/item.html:245
+#: apps/transactions/models.py:1688 templates/cotton/transaction/item.html:245
 #: templates/cotton/ui/transactions_fab.html:59
 msgid "Quick Transaction"
 msgstr ""
 
-#: apps/transactions/models.py:1684
+#: apps/transactions/models.py:1744
 msgid "Auto-Tagger Model"
 msgstr ""
 
-#: apps/transactions/models.py:1685
+#: apps/transactions/models.py:1745
 msgid "Auto-Tagger Models"
 msgstr ""
 
@@ -2949,19 +2962,19 @@ msgstr ""
 msgid "Recurring Transaction updated successfully"
 msgstr ""
 
-#: apps/transactions/views/recurring_transactions.py:190
+#: apps/transactions/views/recurring_transactions.py:192
 msgid "Recurring transaction unpaused successfully"
 msgstr ""
 
-#: apps/transactions/views/recurring_transactions.py:193
+#: apps/transactions/views/recurring_transactions.py:195
 msgid "Recurring transaction paused successfully"
 msgstr ""
 
-#: apps/transactions/views/recurring_transactions.py:219
+#: apps/transactions/views/recurring_transactions.py:221
 msgid "Recurring transaction finished successfully"
 msgstr ""
 
-#: apps/transactions/views/recurring_transactions.py:239
+#: apps/transactions/views/recurring_transactions.py:241
 msgid "Recurring Transaction deleted successfully"
 msgstr ""
 
@@ -5185,7 +5198,15 @@ msgstr ""
 msgid "Only the owner can change this"
 msgstr ""
 
-#: templates/rules/fragments/list.html:120
+#: templates/rules/fragments/list.html:116
+msgid "Turns off for you when someone else changes it"
+msgstr ""
+
+#: templates/rules/fragments/list.html:116
+msgid "Only runs automatically on its owner's transactions"
+msgstr ""
+
+#: templates/rules/fragments/list.html:126
 msgid "No rules"
 msgstr ""
 
@@ -5276,6 +5297,13 @@ msgstr ""
 #: templates/rules/fragments/runs/progress.html:72
 #, python-format
 msgid "Only the first %(limit)s errors are listed."
+msgstr ""
+
+#: templates/rules/fragments/share.html:8
+msgid ""
+"Everyone turns a shared rule on for their own transactions. It turns off for "
+"them when someone else changes it. A rule given to another user is also off "
+"until they turn it on."
 msgstr ""
 
 #: templates/rules/fragments/transaction_rule/add.html:5
