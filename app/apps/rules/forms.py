@@ -416,8 +416,16 @@ class RunRulesForm(forms.Form):
     def __init__(self, *args, user, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields["rules"].queryset = TransactionRule.runnable_by(user).order_by(
-            "order", "id"
+        self.fields["rules"].queryset = (
+            TransactionRule.runnable_by(user)
+            .select_related("owner")
+            .order_by("order", "id")
+        )
+        # Anyone can share a rule named like one of the user's own
+        self.fields["rules"].label_from_instance = lambda rule: (
+            rule.name
+            if rule.owner_id == user.id
+            else f"{rule.name} ({rule.owner or _('No owner')})"
         )
 
         self.helper = FormHelper()

@@ -88,13 +88,13 @@
                   </div>
                 </td>
                 <td class="table-col-auto">
-                  {% if not rule.owner or user == rule.owner %}
+                  {% if rule.id in runnable_rule_ids %}
                     <a class="no-underline cursor-pointer"
                        role="button"
                        data-tippy-content="
-                         {% if rule.active %}{% translate "Deactivate" %}{% else %}{% translate "Activate" %}{% endif %}"
+                         {% if rule.id in automatic_rule_ids %}{% translate "Deactivate" %}{% else %}{% translate "Activate" %}{% endif %}"
                        hx-get="{% url 'transaction_rule_toggle_activity' transaction_rule_id=rule.id %}">
-                      {% if rule.active %}<i class="fa-solid fa-toggle-on text-success"></i>{% else %}
+                      {% if rule.id in automatic_rule_ids %}<i class="fa-solid fa-toggle-on text-success"></i>{% else %}
                         <i class="fa-solid fa-toggle-off text-error"></i>{% endif %}
                     </a>
                   {% else %}
@@ -110,6 +110,12 @@
                 <td>
                   <div>{{ rule.name }}</div>
                   <div class="text-gray-400">{{ rule.description }}</div>
+                  {% if rule.id not in own_rule_ids %}
+                    <div class="text-xs text-subtle">
+                      {% if rule.owner %}{{ rule.owner }}{% else %}{% translate "No owner" %}{% endif %} ·
+                      {% if rule.id in runnable_rule_ids %}{% translate "Turns off for you when someone else changes it" %}{% else %}{% translate "Only runs automatically on its owner's transactions" %}{% endif %}
+                    </div>
+                  {% endif %}
                 </td>
               </tr>
             {% endfor %}

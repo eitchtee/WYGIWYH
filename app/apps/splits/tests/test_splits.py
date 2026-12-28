@@ -28,6 +28,7 @@ from apps.splits.services.settlement import (
     simplify_debts,
 )
 from apps.splits.services.splitting import compute_expense_shares
+from apps.splits.services.wygiwyh_sync import settle_pending_links_for_payment
 from apps.transactions.models import Transaction
 
 User = get_user_model()
@@ -399,6 +400,44 @@ class WygiwyhSyncTests(SplitTestBase):
         # Event is now completely settled
         summary = get_event_settlement_summary(self.event)
         self.assertEqual(summary["transfers"], [])
+
+    def test_payment_leaves_a_planned_settlement_in_a_hidden_account_alone(self):
+        self.account.shared_with.add(self.other_user)
+        for direction, sender, recipient in (
+            ("OUT", self.p_bob, self.p_alice),
+            ("IN", self.p_alice, self.p_bob),
+        ):
+            for shared in (True, False):
+                with self.subTest(direction=direction, shared=shared):
+                    if shared:
+                        self.account.shared_with.add(self.other_user)
+                    else:
+                        self.account.shared_with.remove(self.other_user)
+                    planned = Transaction.objects.create(
+                        account=self.account,
+                        type="EX" if direction == "OUT" else "IN",
+                        amount=Decimal("5"),
+                        date=timezone.localdate(),
+                        is_paid=False,
+                    )
+                    SplitTransactionLink.objects.create(
+                        event=self.event,
+                        user=self.other_user,
+                        transaction=planned,
+                        kind=f"SETTLEMENT_{direction}",
+                        counterparty=self.p_alice,
+                    )
+                    payment = SplitPayment.objects.create(
+                        event=self.event,
+                        from_participant=sender,
+                        to_participant=recipient,
+                        amount=Decimal("5"),
+                    )
+
+                    settle_pending_links_for_payment(payment)
+
+                    planned.refresh_from_db()
+                    self.assertEqual(planned.is_paid, shared)
 
     def test_link_existing_transaction_and_unlink(self):
         self.client.force_login(self.creator)

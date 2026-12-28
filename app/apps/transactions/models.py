@@ -22,7 +22,7 @@ from apps.transactions.storage import PrivateMediaStorage
 from apps.transactions.validators import validate_decimal_places, validate_non_negative
 from dateutil.relativedelta import relativedelta
 from django.conf import settings
-from django.core.exceptions import ObjectDoesNotExist, ValidationError
+from django.core.exceptions import ObjectDoesNotExist, PermissionDenied, ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models, transaction
 from django.db.models import F, Q
@@ -888,6 +888,21 @@ def delete_transaction_attachment_file(sender, instance, **kwargs):
         storage.delete(instance.file.name)
 
 
+def detach_hidden_transactions(template):
+    """Keeps a plan's or recurrence's transactions in accounts the current user can't
+    see, which the cascade would hard delete along with it."""
+    Transaction.userless_all_objects.filter(
+        pk__in=template.transactions(manager="userless_all_objects").values("pk")
+    ).exclude(
+        pk__in=template.transactions(manager="all_objects").values("pk")
+    ).update(
+        emit_signal=False,  # Not a user edit, so it doesn't run "on update" rules
+        installment_plan=None,
+        installment_id=None,
+        recurring_transaction=None,
+    )
+
+
 class InstallmentPlan(models.Model):
     class Recurrence(models.TextChoices):
         YEARLY = "yearly", _("Yearly")
@@ -1107,6 +1122,7 @@ class InstallmentPlan(models.Model):
         ).delete()
 
     def delete(self, *args, **kwargs):
+        detach_hidden_transactions(self)
         # Delete related transactions
         self.transactions.all().delete()
         super().delete(*args, **kwargs)
@@ -1154,6 +1170,21 @@ class TransferTemplate(models.Model):
                 raise ValidationError(
                     {"to_account": _("From and To accounts must be different.")}
                 )
+
+    @property
+    def used_accounts(self):
+        """The accounts this writes to: only a transfer uses its "to" account."""
+        if self.is_transfer and self.to_account_id:
+            return [self.account, self.to_account]
+        return [self.account]
+
+    def check_account_access(self):
+        """The accounts were visible when this was saved, but sharing can end later."""
+        user = get_current_user()
+        if not all(account.is_visible_to(user) for account in self.used_accounts):
+            raise PermissionDenied(
+                _("You no longer have access to an account this item uses.")
+            )
 
     def complete_transfer(self, transaction):
         """Adds the "to" side when this generates transfers."""
@@ -1254,6 +1285,24 @@ class RecurringTransaction(TransferTemplate):
 
         instance = super().save(*args, **kwargs)
         return instance
+
+    def delete(self, *args, **kwargs):
+        detach_hidden_transactions(self)
+        return super().delete(*args, **kwargs)
+
+    @property
+    def has_common_user(self):
+        """Whether anyone can see every account this writes to. Who created it isn't
+        stored, so without that nobody could have set it up under today's sharing."""
+        # Without a user, only public and ownerless accounts are visible: everyone's
+        restricted = [a for a in self.used_accounts if not a.is_visible_to(None)]
+        if len(restricted) < 2:
+            return True
+        users = [
+            {account.owner_id, *account.shared_with.values_list("pk", flat=True)}
+            for account in restricted
+        ]
+        return bool(set.intersection(*users))
 
     def create_upcoming_transactions(self, first_transaction=None):
         current_date = self.start_date
@@ -1388,6 +1437,16 @@ class RecurringTransaction(TransferTemplate):
             logger.info(
                 f"Processing recurring transaction: {recurring_transaction.description}..."
             )
+
+            # Not the current user's access: this generates everybody's
+            if not recurring_transaction.has_common_user:
+                logger.warning(
+                    f"Pausing recurring transaction {recurring_transaction.pk}: "
+                    "nobody can see both of its accounts anymore"
+                )
+                recurring_transaction.is_paused = True
+                recurring_transaction.save(update_fields=["is_paused"])
+                continue
 
             if recurring_transaction.last_generated_date:
                 start_date = recurring_transaction.get_next_date(
@@ -1643,6 +1702,7 @@ class QuickTransaction(TransferTemplate, OwnedObject):
     def create_transaction(self):
         """Creates today's transaction from this template, and the "to" side when
         it's a transfer (None otherwise). Callers send the created signals."""
+        self.check_account_access()
         today = timezone.localdate(timezone.now())
         new_transaction = Transaction(
             account=self.account,

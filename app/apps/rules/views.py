@@ -71,6 +71,12 @@ def rules_list(request):
             "runnable_rule_ids": set(
                 TransactionRule.runnable_by(request.user).values_list("id", flat=True)
             ),
+            "own_rule_ids": set(
+                TransactionRule.own_rules(request.user).values_list("id", flat=True)
+            ),
+            "automatic_rule_ids": set(
+                TransactionRule.automatic_for(request.user).values_list("id", flat=True)
+            ),
         },
     )
 
@@ -121,8 +127,8 @@ def rules_run(request):
             initial = [int(rule_id)]
         else:
             # Delete-only rules are left unchecked: their transactions weren't deleted
-            initial = TransactionRule.runnable_by(request.user).filter(
-                Q(on_create=True) | Q(on_update=True), active=True
+            initial = TransactionRule.automatic_for(request.user).filter(
+                Q(on_create=True) | Q(on_update=True)
             )
         form = RunRulesForm(initial={"rules": initial}, user=request.user)
 
@@ -172,11 +178,23 @@ def rule_run_progress(request, pk):
 @require_http_methods(["GET", "POST"])
 def transaction_rule_toggle_activity(request, transaction_rule_id, **kwargs):
     transaction_rule = get_shared_object_or_error(
-        TransactionRule, request, id=transaction_rule_id, level=EDIT
+        TransactionRule, request, id=transaction_rule_id, level=READ
     )
-    current_active = transaction_rule.active
-    transaction_rule.active = not current_active
-    transaction_rule.save(update_fields=["active"])
+    rule = TransactionRule.all_objects.filter(id=transaction_rule.id)
+    if rule.filter(pk__in=TransactionRule.own_rules(request.user)).exists():
+        current_active = transaction_rule.active
+        # The owner too, so a rule given away meanwhile isn't turned on for its new owner
+        rule.filter(owner=transaction_rule.owner).update(active=not current_active)
+    elif rule.filter(pk__in=TransactionRule.runnable_by(request.user)).exists():
+        # Someone else's rule: only for the user's own transactions
+        turned_on_by = transaction_rule.turned_on_by
+        current_active = turned_on_by.filter(pk=request.user.pk).exists()
+        if current_active:
+            turned_on_by.remove(request.user)
+        else:
+            turned_on_by.add(request.user)
+    else:
+        raise PermissionDenied
 
     if current_active:
         messages.success(request, _("Rule deactivated successfully"))
@@ -230,7 +248,9 @@ def transaction_rule_edit(request, transaction_rule_id):
     if request.method == "POST":
         form = TransactionRuleForm(request.POST, instance=transaction_rule)
         if form.is_valid():
-            form.save()
+            with transaction.atomic():
+                form.save()
+                transaction_rule.turn_off_for_others()
             messages.success(request, _("Rule updated successfully"))
 
             return HttpResponse(
@@ -297,6 +317,7 @@ def transaction_rule_delete(request, transaction_rule_id):
         # Someone else's rule shared with us: we can drop our own access to it,
         # but never delete it.
         transaction_rule.shared_with.remove(request.user)
+        transaction_rule.turned_on_by.remove(request.user)
         messages.success(request, _("Item no longer shared with you"))
     else:
         raise PermissionDenied
@@ -343,6 +364,9 @@ def transaction_rule_share(request, pk):
     if request.method == "POST":
         form = SharedObjectForm(request.POST, instance=obj, user=request.user)
         if form.is_valid():
+            if form.cleaned_data["owner"] not in (None, request.user):
+                # It would run on the new owner's transactions, so they turn it on
+                obj.active = False
             form.save()
             messages.success(request, _("Configuration saved successfully"))
 
