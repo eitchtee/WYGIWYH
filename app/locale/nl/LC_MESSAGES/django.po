@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 15:44+0000\n"
-"PO-Revision-Date: 2026-12-29 06:58+0000\n"
+"PO-Revision-Date: 2026-12-29 07:58+0000\n"
 "Last-Translator: Dimitri Decrock <dj.flashpower@gmail.com>\n"
 "Language-Team: Dutch <https://translations.herculino.com/projects/wygiwyh/"
 "app/nl/>\n"
@@ -2121,115 +2121,98 @@ msgid "Passwords do not match."
 msgstr "Wachtwoorden komen niet overeen."
 
 #: apps/splits/models.py:36
-#, fuzzy
-#| msgid "Create"
 msgid "Creator"
-msgstr "Aanmaken"
+msgstr "Aangemaakt door"
 
 #: apps/splits/models.py:42
-#, fuzzy
-#| msgid "Create token"
 msgid "Share token"
-msgstr "Token aanmaken"
+msgstr "Deel token"
 
 #: apps/splits/models.py:46
 msgid "Allow external access"
-msgstr ""
+msgstr "Externe toegang toestaan"
 
 #: apps/splits/models.py:48
 msgid "Allow external participants to access this event via the shared link."
 msgstr ""
+"Sta externe deelnemers toe om via de gedeelde link toegang te krijgen tot "
+"dit evenement."
 
 #: apps/splits/models.py:56
 msgid "Split Event"
-msgstr ""
+msgstr "Splitsingsgebeurtenis"
 
 #: apps/splits/models.py:90 apps/splits/models.py:212 apps/splits/models.py:320
 #: apps/splits/models.py:398 apps/splits/models.py:473
+#, fuzzy
 msgid "Event"
-msgstr ""
+msgstr "Event"
 
 #: apps/splits/models.py:101
-#, fuzzy
-#| msgid "Internal ID"
 msgid "External"
-msgstr "Interne ID"
+msgstr "Extern"
 
 #: apps/splits/models.py:106
 msgid "External username"
-msgstr ""
+msgstr "Externe gebruikersnaam"
 
 #: apps/splits/models.py:111
 msgid "External password hash"
-msgstr ""
+msgstr "Externe wachtwoordhash"
 
 #: apps/splits/models.py:116
-#, fuzzy
-#| msgid "Created at"
 msgid "Claimed at"
-msgstr "Gemaakt op"
+msgstr "Geclaimd op"
 
 #: apps/splits/models.py:121
 msgid "Split Participant"
-msgstr ""
+msgstr "Gesplitste deelnemer"
 
 #: apps/splits/models.py:193
 msgid "An external participant cannot be linked to a WYGIWYH user."
 msgstr ""
+"Een externe deelnemer kan niet worden gekoppeld aan een WYGIWYH-gebruiker."
 
 #: apps/splits/models.py:197
 msgid "A non-external participant must be linked to a WYGIWYH user."
 msgstr ""
+"Een niet-externe deelnemer moet worden gekoppeld aan een WYGIWYH-gebruiker."
 
 #: apps/splits/models.py:203
-#, fuzzy
-#| msgid "equals"
 msgid "Equal"
-msgstr "gelijk aan"
+msgstr "Gelijk"
 
 #: apps/splits/models.py:204
-#, fuzzy
-#| msgid "Item amount"
 msgid "Exact amounts"
-msgstr "Artikelaantal"
+msgstr "Exacte bedragen"
 
 #: apps/splits/models.py:205
-#, fuzzy
-#| msgid "Percentage"
 msgid "Percentages"
-msgstr "Percentage"
+msgstr "Percentages"
 
 #: apps/splits/models.py:206 apps/splits/models.py:296
-#, fuzzy
-#| msgid "Share"
 msgid "Shares"
-msgstr "Deel"
+msgstr "Aandelen"
 
 #: apps/splits/models.py:220
-#, fuzzy
-#| msgid "Paid"
 msgid "Paid by"
-msgstr "Betaald"
+msgstr "Betaald door"
 
 #: apps/splits/models.py:228 apps/splits/models.py:340
-#, fuzzy
-#| msgid "Created at"
 msgid "Created by"
-msgstr "Gemaakt op"
+msgstr "Gemaakt door"
 
 #: apps/splits/models.py:242
 msgid "Split type"
-msgstr ""
+msgstr "Splits-type"
 
 #: apps/splits/models.py:249
-#, fuzzy
-#| msgid "Expense"
 msgid "Split Expense"
-msgstr "Uitgave"
+msgstr "Uitgaven Verdelen"
 
 #: apps/splits/models.py:261
 msgid "Payer must be a participant of this event."
-msgstr ""
+msgstr "De betaler moet deelnemer zijn aan dit evenement."
 
 #: apps/splits/models.py:270 apps/splits/models.py:406
 #: apps/splits/models.py:498 apps/transactions/models.py:405
@@ -2248,9 +2231,8 @@ msgid "Expense"
 msgstr "Uitgave"
 
 #: apps/splits/models.py:276
-#, fuzzy
 msgid "Participant"
-msgstr "Van Bedrag"
+msgstr "Deelnemer"
 
 #: apps/splits/models.py:289 templates/insights/fragments/sankey.html:104
 msgid "Percentage"
@@ -2258,7 +2240,7 @@ msgstr "Percentage"
 
 #: apps/splits/models.py:300
 msgid "Split Expense Share"
-msgstr ""
+msgstr "Uitgaven Delen"
 
 #: apps/splits/models.py:326 templates/cotton/transaction/item.html:125
 #: templates/insights/fragments/sankey.html:101
@@ -2266,24 +2248,22 @@ msgid "From"
 msgstr "Van"
 
 #: apps/splits/models.py:354
-#, fuzzy
 msgid "Split Payment"
-msgstr "Beheer"
+msgstr "Gesplitste Betaling"
 
 #: apps/splits/models.py:379
 msgid "Sender must be a participant of this event."
-msgstr ""
+msgstr "De afzender moet deelnemer zijn aan dit evenement."
 
 #: apps/splits/models.py:386
 msgid "Recipient must be a participant of this event."
-msgstr ""
+msgstr "De ontvanger moet deelnemer aan dit evenement zijn."
 
 #: apps/splits/models.py:414 apps/splits/models.py:506
 #: templates/splits/fragments/event/content.html:14
 #: templates/splits/pages/event_report.html:121
-#, fuzzy
 msgid "Payment"
-msgstr "Beheer"
+msgstr "Betaling"
 
 #: apps/splits/models.py:419 apps/transactions/models.py:862
 msgid "File"
@@ -2306,46 +2286,36 @@ msgid "Uploaded By"
 msgstr "Geüpload Door"
 
 #: apps/splits/models.py:437
-#, fuzzy
-#| msgid "Attachments"
 msgid "Split Attachment"
-msgstr "Bijlagen"
+msgstr "Bijlage splitsen"
 
 #: apps/splits/models.py:438
-#, fuzzy
-#| msgid "Attachments"
 msgid "Split Attachments"
-msgstr "Bijlagen"
+msgstr "Bijlagen splitsen"
 
 #: apps/splits/models.py:449
 msgid "An attachment must belong to either an expense or a payment."
-msgstr ""
+msgstr "Een bijlage moet bij een uitgave of een betaling horen."
 
 #: apps/splits/models.py:463
-#, fuzzy
-#| msgid "Expense"
 msgid "Expense paid"
-msgstr "Uitgave"
+msgstr "Onkosten vergoed"
 
 #: apps/splits/models.py:464
-#, fuzzy
-#| msgid "Payment Currency"
 msgid "Payment sent"
-msgstr "Betaal Munteenheid"
+msgstr "Betaling verzonden"
 
 #: apps/splits/models.py:465
-#, fuzzy
-#| msgid "Amount Received"
 msgid "Payment received"
-msgstr "Ontvangen bedrag"
+msgstr "Betaling ontvangen"
 
 #: apps/splits/models.py:466
 msgid "Planned payment to send"
-msgstr ""
+msgstr "Geplande betaling om te versturen"
 
 #: apps/splits/models.py:467
 msgid "Planned payment to receive"
-msgstr ""
+msgstr "Geplande betaling die moet worden ontvangen"
 
 #: apps/splits/models.py:479 apps/users/models.py:582
 msgid "User"
@@ -2353,103 +2323,91 @@ msgstr "Gebruiker"
 
 #: apps/splits/models.py:490
 msgid "Kind"
-msgstr ""
+msgstr "Aard"
 
 #: apps/splits/models.py:514
 msgid "Counterparty"
-msgstr ""
+msgstr "Wederpartij"
 
 #: apps/splits/models.py:519
-#, fuzzy
-#| msgid "Edit Transaction"
 msgid "Split Transaction Link"
-msgstr "Bewerk verrichting"
+msgstr "Link voor gesplitste transactie"
 
 #: apps/splits/services/splitting.py:76
 msgid "Select at least one participant for this expense."
-msgstr ""
+msgstr "Selecteer ten minste één deelnemer voor deze uitgave."
 
 #: apps/splits/services/splitting.py:81
-#, fuzzy
-#| msgid "The rate must be greater than zero."
 msgid "Expense amount must be greater than zero."
-msgstr "Het tarief moet groter zijn dan nul."
+msgstr "Het bedrag van de uitgave moet groter zijn dan nul."
 
 #: apps/splits/services/splitting.py:100
 #, python-format
 msgid "Exact amount for %(name)s cannot be negative."
-msgstr ""
+msgstr "Het exacte bedrag voor %(name)s kan niet negatief zijn."
 
 #: apps/splits/services/splitting.py:108
 #, python-format
 msgid "Exact amounts sum to %(entered)s, but the expense total is %(total)s."
 msgstr ""
+"De exacte bedragen tellen op tot %(entered)s, maar het totaal van de "
+"uitgaven is %(total)s."
 
 #: apps/splits/services/splitting.py:123
 #, python-format
 msgid "Percentage for %(name)s cannot be negative."
-msgstr ""
+msgstr "Het percentage voor %(name)s kan niet negatief zijn."
 
 #: apps/splits/services/splitting.py:130
 #, python-format
 msgid "Percentages must sum to 100%% (currently %(sum)s%%)."
-msgstr ""
+msgstr "De percentages moeten samen 100%% vormen (momenteel%(sum)s%%)."
 
 #: apps/splits/services/splitting.py:150
 #, python-format
 msgid "Shares for %(name)s cannot be negative."
-msgstr ""
+msgstr "Aandelen voor %(name)s kunnen niet negatief zijn."
 
 #: apps/splits/services/splitting.py:155
-#, fuzzy
-#| msgid "The rate must be greater than zero."
 msgid "Total shares must be greater than zero."
-msgstr "Het tarief moet groter zijn dan nul."
+msgstr "Het totaal aantal aandelen moet groter zijn dan nul."
 
 #: apps/splits/services/splitting.py:167
 #, python-format
 msgid "Unsupported split type: %(type)s"
-msgstr ""
+msgstr "Niet-ondersteund type splitsing: %(type)s"
 
 #: apps/splits/views.py:426
-#, fuzzy
-#| msgid "API token created successfully"
 msgid "Split event created successfully"
-msgstr "API token succesvol aangemaakt"
+msgstr "Splitsingsgebeurtenis succesvol aangemaakt"
 
 #: apps/splits/views.py:478
-#, fuzzy
-#| msgid "Entry updated successfully"
 msgid "Event updated successfully"
-msgstr "Invoer succesvol bijgewerkt"
+msgstr "Evenement succesvol bijgewerkt"
 
 #: apps/splits/views.py:501
-#, fuzzy
-#| msgid "Entry deleted successfully"
 msgid "Event deleted successfully"
-msgstr "Invoer succesvol verwijderd"
+msgstr "Evenement succesvol verwijderd"
 
 #: apps/splits/views.py:520
-#, fuzzy, python-format
-#| msgid "Delete %(name)s"
+#, python-format
 msgid "You left %(name)s"
-msgstr "Verwijder %(name)s"
+msgstr "Je hebt %(name)s verlaten"
 
 #: apps/splits/views.py:588
 #, python-format
 msgid "Added %(name)s to the event"
-msgstr ""
+msgstr "%(name)s toegevoegd aan het evenement"
 
 #: apps/splits/views.py:616
 #, python-format
 msgid "Added external participant %(name)s"
-msgstr ""
+msgstr "Externe deelnemer %(name)s toegevoegd"
 
 #: apps/splits/views.py:643
-#, fuzzy, python-format
-#| msgid "Delete %(name)s"
+#, python-format
 msgid "Reactivated %(name)s"
-msgstr "Verwijder %(name)s"
+msgstr "Gereactiveerde %(name)s"
 
 #: apps/splits/views.py:648
 #, python-format
