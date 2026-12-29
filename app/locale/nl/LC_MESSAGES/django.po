@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 15:44+0000\n"
-"PO-Revision-Date: 2026-12-07 05:58+0000\n"
+"PO-Revision-Date: 2026-12-29 06:56+0000\n"
 "Last-Translator: Dimitri Decrock <dj.flashpower@gmail.com>\n"
 "Language-Team: Dutch <https://translations.herculino.com/projects/wygiwyh/"
 "app/nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: apps/accounts/forms.py:33
 msgid "Group name"
@@ -536,17 +536,15 @@ msgstr ""
 
 #: apps/api/serializers/transactions.py:242 apps/bank_sync/sync.py:171
 msgid "You no longer have access to this account."
-msgstr ""
+msgstr "Je hebt geen toegang meer tot dit account."
 
 #: apps/api/serializers/transactions.py:310
 msgid "Either 'date' or 'reference_date' must be provided."
 msgstr "'datum' of 'referentiedatum' moet worden opgegeven."
 
 #: apps/api/serializers/transactions.py:384
-#, fuzzy
-#| msgid "A user with this email address already exists."
 msgid "A quick transaction with this name already exists."
-msgstr "Er bestaat al een gebruiker met dit e-mailadres."
+msgstr "Er bestaat al een snelle transactie met deze naam."
 
 #: apps/api/serializers/transactions.py:395 apps/dca/forms.py:322
 #: apps/transactions/forms.py:866 apps/transactions/models.py:1187
@@ -1657,28 +1655,20 @@ msgid "No categories"
 msgstr "Geen categorieën"
 
 #: apps/insights/views.py:50
-#, fuzzy
-#| msgid "Categories"
 msgid "Subcategories"
-msgstr "Categorieën"
+msgstr "Subcategorieën"
 
 #: apps/insights/views.py:51
-#, fuzzy
-#| msgid "Category"
 msgid "Subcategory"
-msgstr "Categorie"
+msgstr "Subcategorie"
 
 #: apps/insights/views.py:52
-#, fuzzy
-#| msgid "No category"
 msgid "No subcategory"
-msgstr "Geen categorie"
+msgstr "Geen subcategorie"
 
 #: apps/insights/views.py:53
-#, fuzzy
-#| msgid "No categories"
 msgid "No subcategories"
-msgstr "Geen categorieën"
+msgstr "Geen subcategorieën"
 
 #: apps/insights/views.py:58
 #: templates/insights/fragments/month_by_month.html:85
@@ -1867,16 +1857,12 @@ msgid "Set Values"
 msgstr "Waarden Instellen"
 
 #: apps/rules/forms.py:428 templates/rules/fragments/list.html:115
-#, fuzzy
-#| msgid "Owner"
 msgid "No owner"
-msgstr "Eigenaar"
+msgstr "Geen eigenaar"
 
 #: apps/rules/forms.py:436
-#, fuzzy
-#| msgid "Runs"
 msgid "Run"
-msgstr "Runs"
+msgstr "Uitvoering"
 
 #: apps/rules/forms.py:445 apps/rules/forms.py:480 apps/rules/forms.py:515
 #: apps/splits/forms.py:407 apps/splits/models.py:485
@@ -1985,6 +1971,7 @@ msgstr "Bewerk of maak verrichtingsregel actie"
 #: apps/rules/views.py:116
 msgid "A run is already waiting to start, try again later"
 msgstr ""
+"Er staat al een uitvoering klaar om te starten; probeer het later opnieuw"
 
 #: apps/rules/views.py:200
 msgid "Rule deactivated successfully"
@@ -2100,20 +2087,17 @@ msgid "Please select a transaction to link."
 msgstr "Selecteer een transactie om te koppelen."
 
 #: apps/splits/forms.py:468
-#, fuzzy, python-format
-#| msgid "Transaction must be in %(currency)s."
+#, python-format
 msgid "Pick a %(type)s in %(currency)s."
-msgstr "De transactie moet in %(currency)s zijn."
+msgstr "Kies een %(type)s in %(currency)s."
 
 #: apps/splits/forms.py:480
-#, fuzzy
-#| msgid " Are you sure?"
 msgid "Who are you?"
-msgstr " Weet je het zeker?"
+msgstr "Wie ben je?"
 
 #: apps/splits/forms.py:485
 msgid "Username / nickname (optional)"
-msgstr ""
+msgstr "Gebruikersnaam / bijnaam (optioneel)"
 
 #: apps/splits/forms.py:490 apps/users/forms.py:41 apps/users/forms.py:46
 #: templates/users/login.html:19
@@ -2121,14 +2105,12 @@ msgid "Password"
 msgstr "Wachtwoord"
 
 #: apps/splits/forms.py:495
-#, fuzzy
-#| msgid "Confirm New Password"
 msgid "Confirm password"
-msgstr "Bevestig Nieuw Wachtwoord"
+msgstr "Bevestig wachtwoord"
 
 #: apps/splits/forms.py:517
 msgid "Incorrect password."
-msgstr ""
+msgstr "Onjuist wachtwoord."
 
 #: apps/splits/forms.py:521
 msgid "Password must be at least 4 characters long."
