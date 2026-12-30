@@ -297,3 +297,23 @@ class CurrencyConverterRatesTests(TestCase):
             [("US Dollar", Decimal("1.17")), ("Euro", Decimal("0.8547"))],
         )
         self.assertEqual(converted.context["converted_amount"], Decimal("1170"))
+
+    def test_value_that_is_not_a_usable_number_converts_to_nothing(self):
+        self._rate(self.eur, self.usd, "1.17")
+        self.client.force_login(
+            get_user_model().objects.create_user(
+                email="testuser@test.com", password="testpass123"
+            )
+        )
+
+        for value in ("-", "abc", "NaN", "sNaN", "Infinity", "1e999999999"):
+            with self.subTest(value=value):
+                response = self.client.get(
+                    reverse("currency_converter_convert"),
+                    {
+                        "from_value": value,
+                        "from_currency": self.eur.id,
+                        "to_currency": self.usd.id,
+                    },
+                )
+                self.assertContains(response, 'value="-"')

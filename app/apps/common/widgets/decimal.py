@@ -60,7 +60,7 @@ class ArbitraryDecimalDisplayNumberInput(forms.TextInput):
                 )
 
                 return formatted_value
-            except (InvalidOperation, ValueError):
+            except (ArithmeticError, TypeError, ValueError):
                 # If there's an error in conversion, return the original value
                 return value
         return value
@@ -69,6 +69,10 @@ class ArbitraryDecimalDisplayNumberInput(forms.TextInput):
         value = super().value_from_datadict(data, files, name)
         if value is not None:
             # Remove any non-numeric characters except for the decimal point
-            value = convert_to_decimal(value)
+            try:
+                value = convert_to_decimal(value)
+            except InvalidOperation:
+                # Not a number: hand the text to the field, which shows its error
+                pass
 
         return value
