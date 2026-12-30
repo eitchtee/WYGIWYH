@@ -46,6 +46,7 @@ class SplitEventViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
         "currency": ["exact"],
     }
     ordering_fields = ["name", "created_at", "updated_at"]
+    ordering = ["-created_at"]
 
     queryset = SplitEvent.objects.none()
 
@@ -54,7 +55,6 @@ class SplitEventViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
             events
             .select_related("currency")
             .prefetch_related("participants__event")
-            .order_by("-created_at")
         )
 
     def perform_update(self, serializer):

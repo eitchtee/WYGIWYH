@@ -1,5 +1,6 @@
 from django.db.models import Q
 from django_filters.rest_framework import DjangoFilterBackend, FilterSet
+from rest_framework.filters import OrderingFilter
 
 
 def filter_by_category(queryset, name, category):
@@ -19,3 +20,14 @@ class SubcategoryFilterSet(FilterSet):
 
 class SubcategoryFilterBackend(DjangoFilterBackend):
     filterset_base = SubcategoryFilterSet
+
+
+class StableOrderingFilter(OrderingFilter):
+    """Ends every ordering in the primary key: rows that tie could otherwise be repeated or skipped between pages."""
+
+    def get_ordering(self, request, queryset, view):
+        ordering = super().get_ordering(request, queryset, view)
+        pk = queryset.model._meta.pk.name
+        if not ordering or pk in ordering or f"-{pk}" in ordering:
+            return ordering
+        return [*ordering, f"-{pk}" if ordering[0].startswith("-") else pk]

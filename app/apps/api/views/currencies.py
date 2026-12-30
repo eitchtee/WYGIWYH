@@ -39,3 +39,4 @@ class ExchangeRateViewSet(viewsets.ModelViewSet):
     }
     search_fields = '__all__'
     ordering_fields = '__all__'
+    ordering = ['id']

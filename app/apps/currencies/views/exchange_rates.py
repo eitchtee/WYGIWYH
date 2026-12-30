@@ -59,7 +59,7 @@ def exchange_rates_list_pair(request):
             from_currency__name=from_currency, to_currency__name=to_currency
         ).order_by("-date")
     else:
-        exchange_rates = ExchangeRate.objects.all().order_by("-date")
+        exchange_rates = ExchangeRate.objects.all().order_by("-date", "-id")
 
     page_number = request.GET.get("page", 1)
     paginator = Paginator(exchange_rates, 100)
