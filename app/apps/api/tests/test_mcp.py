@@ -166,6 +166,29 @@ class MCPTests(TestCase):
         is_error, error = self._tool("get_transaction", id=self.other_tx.id)
         self.assertTrue(is_error)
 
+    def test_search_pages_do_not_overlap_when_dates_repeat(self):
+        for day in [5, 6] * 15:
+            self._as(
+                self.user,
+                Transaction.objects.create,
+                account=self.account,
+                type=Transaction.Type.EXPENSE,
+                amount=Decimal("1"),
+                date=date(2026, 5, day),
+                reference_date=date(2026, 5, 1),
+                description="Coffee",
+            )
+        coffees = Transaction.userless_all_objects.filter(description="Coffee")
+        # Rewrite some rows so that their order on disk doesn't match their ids
+        coffees.filter(id__in=list(coffees.order_by("id").values_list("id", flat=True)[5:15])).update(emit_signal=False, notes="x")
+
+        found = []
+        for page_number in range(1, 6):
+            _, page = self._tool("search_transactions", description="Coffee", page=page_number, page_size=7)
+            found += [t["id"] for t in page["results"]]
+        self.assertFalse(page["has_more"])
+        self.assertEqual(found, list(coffees.order_by("-date", "-id").values_list("id", flat=True)))
+
     def test_create_update_delete(self):
         is_error, created = self._tool(
             "create_transaction",

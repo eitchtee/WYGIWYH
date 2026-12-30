@@ -25,6 +25,7 @@ class DCAStrategyViewSet(viewsets.ModelViewSet):
     }
     search_fields = ["name", "notes"]
     ordering_fields = "__all__"
+    ordering = ["-created_at"]
 
     def get_queryset(self):
         return DCAStrategy.objects.all()

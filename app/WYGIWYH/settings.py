@@ -488,7 +488,7 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_FILTER_BACKENDS": [
         "apps.api.filters.SubcategoryFilterBackend",
-        "rest_framework.filters.OrderingFilter",
+        "apps.api.filters.StableOrderingFilter",
     ],
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "oauth2_provider.contrib.rest_framework.OAuth2Authentication",
