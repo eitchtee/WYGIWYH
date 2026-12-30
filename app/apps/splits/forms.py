@@ -227,6 +227,8 @@ class SplitExpenseForm(forms.ModelForm):
 
         values_by_id: dict[int, Decimal] = {}
         if split_type != SplitExpense.SplitType.EQUAL:
+            # The most whole digits SplitExpenseShare can store
+            max_digits = 8 if split_type == SplitExpense.SplitType.SHARES else 14
             for p in selected_participants:
                 raw_val = (self.data.get(f"share_value_{p.id}") or "").strip()
                 if raw_val == "":
@@ -234,7 +236,9 @@ class SplitExpenseForm(forms.ModelForm):
                 else:
                     try:
                         # <input type=number> always posts "12.5", never the locale format
-                        values_by_id[p.id] = Decimal(raw_val)
+                        value = values_by_id[p.id] = Decimal(raw_val)
+                        if not value.is_finite() or round(value, 4) >= 10**max_digits:
+                            raise InvalidOperation
                     except InvalidOperation:
                         raise ValidationError(
                             _("Invalid split value for %(name)s.") % {"name": p.name}

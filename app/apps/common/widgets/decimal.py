@@ -60,7 +60,7 @@ class ArbitraryDecimalDisplayNumberInput(forms.TextInput):
                 )
 
                 return formatted_value
-            except (InvalidOperation, ValueError):
+            except (ArithmeticError, TypeError, ValueError):
                 # If there's an error in conversion, return the original value
                 return value
         return value

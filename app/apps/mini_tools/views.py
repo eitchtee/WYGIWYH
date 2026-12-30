@@ -1,4 +1,8 @@
+from decimal import InvalidOperation
+
+from django import forms
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.shortcuts import render
 from django.utils import timezone
 
@@ -55,7 +59,13 @@ def currency_converter_convert(request):
     if to_currency:
         to_currency = Currency.objects.filter(id=to_currency).first()
     if from_value:
-        from_value = convert_to_decimal(from_value)
+        try:
+            # The field rejects NaN, Infinity and numbers too big to multiply
+            from_value = forms.DecimalField(max_digits=42, required=False).clean(
+                convert_to_decimal(from_value)
+            )
+        except (InvalidOperation, ValidationError):
+            from_value = None
 
     if from_currency and to_currency and from_value:
         converted_amount, prefix, suffix, decimal_places = convert(

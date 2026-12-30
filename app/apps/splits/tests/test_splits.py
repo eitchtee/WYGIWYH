@@ -666,6 +666,35 @@ class RegressionTests(SplitTestBase):
             {self.p_alice.id: Decimal("12.5"), self.p_bob.id: Decimal("7.5")},
         )
 
+    def test_split_values_that_cannot_be_stored_are_form_errors(self):
+        self.client.force_login(self.creator)
+        SplitType = SplitExpense.SplitType
+        for split_type, value in (
+            (SplitType.EXACT, "NaN"),
+            (SplitType.EXACT, "Infinity"),
+            (SplitType.EXACT, "1e999999999"),
+            (SplitType.PERCENTAGE, "NaN"),
+            (SplitType.PERCENTAGE, "1e999999999"),
+            (SplitType.SHARES, "Infinity"),
+            # Fits an amount, but not the shares column
+            (SplitType.SHARES, "100000000"),
+        ):
+            with self.subTest(split_type=split_type, value=value):
+                resp = self.client.post(
+                    reverse("split_expense_add", kwargs={"event_id": self.event.id}),
+                    {
+                        "description": "Dinner",
+                        "amount": "20",
+                        "date": str(timezone.localdate()),
+                        "paid_by": self.p_alice.id,
+                        "split_type": split_type,
+                        "share_participants": [self.p_alice.id],
+                        f"share_value_{self.p_alice.id}": value,
+                    },
+                    HTTP_HX_REQUEST="true",
+                )
+                self.assertContains(resp, "Invalid split value for Alice Creator.")
+
     def test_cannot_sync_money_that_did_not_move_through_your_accounts(self):
         self.client.force_login(self.creator)
         payment = SplitPayment.objects.create(
