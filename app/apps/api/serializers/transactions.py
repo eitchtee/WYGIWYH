@@ -14,7 +14,7 @@ from apps.api.fields.transactions import (
     TransactionCategoryField,
     TransactionEntityField,
 )
-from apps.api.serializers.accounts import AccountSerializer
+from apps.api.serializers.accounts import AccountSerializer, UniqueNameSerializerMixin
 from apps.transactions.models import (
     Transaction,
     TransactionCategory,
@@ -102,7 +102,7 @@ class SubTransactionsMixin:
         """Runs once the parts are saved, e.g. to generate transactions from them."""
 
 
-class TransactionCategorySerializer(serializers.ModelSerializer):
+class TransactionCategorySerializer(UniqueNameSerializerMixin, serializers.ModelSerializer):
     permission_classes = [IsAuthenticated]
 
     class Meta:
@@ -126,7 +126,7 @@ class TransactionCategorySerializer(serializers.ModelSerializer):
         return parent
 
 
-class TransactionTagSerializer(serializers.ModelSerializer):
+class TransactionTagSerializer(UniqueNameSerializerMixin, serializers.ModelSerializer):
     permission_classes = [IsAuthenticated]
 
     class Meta:
@@ -138,7 +138,7 @@ class TransactionTagSerializer(serializers.ModelSerializer):
         ]
 
 
-class TransactionEntitySerializer(serializers.ModelSerializer):
+class TransactionEntitySerializer(UniqueNameSerializerMixin, serializers.ModelSerializer):
     permission_classes = [IsAuthenticated]
 
     class Meta:

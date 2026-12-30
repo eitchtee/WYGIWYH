@@ -13,10 +13,10 @@ from apps.common.functions.permissions import (
     EDIT,
     READ,
     get_shared_object_or_error,
+    take_ownership,
 )
 from apps.transactions.forms import TransactionCategoryForm
 from apps.transactions.models import TransactionCategory
-from apps.common.models import SharedObject
 from apps.common.forms import SharedObjectForm
 
 
@@ -198,11 +198,10 @@ def category_take_ownership(request, category_id):
     if not category.owner:
         # Parent and subcategories always share an owner, so they move together
         root_id = category.parent_id or category.pk
-        TransactionCategory.all_objects.filter(
-            Q(pk=root_id) | Q(parent=root_id), owner=None
-        ).update(owner=request.user, visibility=SharedObject.Visibility.private)
-
-        messages.success(request, _("Ownership taken successfully"))
+        take_ownership(
+            request,
+            TransactionCategory.all_objects.filter(Q(pk=root_id) | Q(parent=root_id)),
+        )
 
     return HttpResponse(
         status=204,

@@ -15,6 +15,7 @@ from apps.common.models import (
     OwnedObjectManager,
     SharedObject,
     SharedObjectManager,
+    UniqueNameMixin,
 )
 from apps.common.templatetags.decimal import drop_trailing_zeros, localize_number
 from apps.currencies.utils.convert import convert
@@ -268,7 +269,7 @@ class TransactionCategoryManager(SharedObjectManager):
         return super().get_queryset().select_related("parent")
 
 
-class TransactionCategory(SharedObject):
+class TransactionCategory(UniqueNameMixin, SharedObject):
     name = models.CharField(max_length=255, verbose_name=_("Name"))
     parent = models.ForeignKey(
         "self",
@@ -337,7 +338,7 @@ class TransactionCategory(SharedObject):
         raise ValidationError({"parent": error})
 
 
-class TransactionTag(SharedObject):
+class TransactionTag(UniqueNameMixin, SharedObject):
     name = models.CharField(max_length=255, verbose_name=_("Name"))
     active = models.BooleanField(
         default=True,
@@ -368,7 +369,7 @@ class TransactionTag(SharedObject):
         return self.name
 
 
-class TransactionEntity(SharedObject):
+class TransactionEntity(UniqueNameMixin, SharedObject):
     name = models.CharField(max_length=255, verbose_name=_("Name"))
     active = models.BooleanField(
         default=True,
@@ -1631,7 +1632,7 @@ class RecurringTransaction(TransferTemplate):
         self.transactions.filter(is_paid=False, date__gt=today).delete()
 
 
-class QuickTransaction(TransferTemplate, OwnedObject):
+class QuickTransaction(UniqueNameMixin, TransferTemplate, OwnedObject):
     class Type(models.TextChoices):
         INCOME = "IN", _("Income")
         TRANSFER = "TR", _("Transfer")

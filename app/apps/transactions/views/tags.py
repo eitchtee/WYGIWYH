@@ -11,10 +11,10 @@ from apps.common.functions.permissions import (
     EDIT,
     READ,
     get_shared_object_or_error,
+    take_ownership,
 )
 from apps.transactions.forms import TransactionTagForm
 from apps.transactions.models import TransactionTag
-from apps.common.models import SharedObject
 from apps.common.forms import SharedObjectForm
 
 
@@ -147,11 +147,7 @@ def tag_take_ownership(request, tag_id):
     tag = get_shared_object_or_error(TransactionTag, request, id=tag_id, level=EDIT)
 
     if not tag.owner:
-        tag.owner = request.user
-        tag.visibility = SharedObject.Visibility.private
-        tag.save()
-
-        messages.success(request, _("Ownership taken successfully"))
+        take_ownership(request, TransactionTag.all_objects.filter(pk=tag.pk))
 
     return HttpResponse(
         status=204,

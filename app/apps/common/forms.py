@@ -1,4 +1,4 @@
-from apps.common.models import SharedObject
+from apps.common.models import SharedObject, UniqueNameMixin
 from apps.common.widgets.crispy.submit import NoClassSubmit
 from apps.common.widgets.tom_select import TomSelect, TomSelectMultiple
 from crispy_forms.bootstrap import FormActions
@@ -93,6 +93,15 @@ class SharedObjectForm(forms.Form):
                     code="invalid_share",
                 ),
             )
+
+        # The new owner may already use this name
+        if owner and isinstance(self.instance, UniqueNameMixin):
+            try:
+                type(self.instance)(
+                    pk=self.instance.pk, owner=owner, name=self.instance.name
+                ).validate_unique_name()
+            except ValidationError as e:
+                self.add_error("owner", e)
 
         return cleaned_data
 

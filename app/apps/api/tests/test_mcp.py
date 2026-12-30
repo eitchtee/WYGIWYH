@@ -214,6 +214,13 @@ class MCPTests(TestCase):
         self.assertFalse(is_error, deleted)
         self.assertFalse(TransactionCategory.objects.filter(pk=self.muted.id).exists())
 
+    def test_call_api_explains_a_used_name(self):
+        is_error, error = self._tool(
+            "call_api", method="POST", path="/api/categories/", body={"name": "Food"}
+        )
+        self.assertTrue(is_error)
+        self.assertEqual(list(error), ["name"])
+
     def test_call_api_only_reaches_the_api(self):
         for path in ("/api/schema/", "/api/", "/admin/", "/mcp"):
             is_error, error = self._tool("call_api", method="GET", path=path)

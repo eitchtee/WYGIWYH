@@ -13,8 +13,8 @@ from apps.common.functions.permissions import (
     EDIT,
     READ,
     get_shared_object_or_error,
+    take_ownership,
 )
-from apps.common.models import SharedObject
 from apps.common.forms import SharedObjectForm
 
 
@@ -175,11 +175,7 @@ def account_take_ownership(request, pk):
     account = get_shared_object_or_error(Account, request, id=pk, level=EDIT)
 
     if not account.owner:
-        account.owner = request.user
-        account.visibility = SharedObject.Visibility.private
-        account.save()
-
-        messages.success(request, _("Ownership taken successfully"))
+        take_ownership(request, Account.all_objects.filter(pk=account.pk))
 
     return HttpResponse(
         status=204,
