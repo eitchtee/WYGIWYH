@@ -138,12 +138,8 @@ class QIFImportSettings(BaseModel):
     )
     file_type: Literal["qif"] = "qif"
     importing: Literal["transactions"] = "transactions"
-    encoding: str = Field(
-        default="utf-8", description="File encoding", validate_default=True
-    )
+    encoding: str = Field(default="utf-8", description="File encoding")
     date_format: str = Field(..., description="Date format (e.g. %d/%m/%Y)")
-
-    skip_bom = field_validator("encoding")(_skip_utf8_bom)
 
 
 class ColumnMapping(BaseModel):
