@@ -11,7 +11,19 @@ from apps.api.serializers.currencies import CurrencySerializer
 from apps.currencies.models import Currency
 
 
-class AccountGroupSerializer(serializers.ModelSerializer):
+class UniqueNameSerializerMixin:
+    """Answers 400 when the object's owner already uses the name."""
+
+    def validate_name(self, name):
+        self.Meta.model(
+            pk=getattr(self.instance, "pk", None),
+            owner_id=getattr(self.instance, "owner_id", None),
+            name=name,
+        ).validate_unique_name()
+        return name
+
+
+class AccountGroupSerializer(UniqueNameSerializerMixin, serializers.ModelSerializer):
     permission_classes = [IsAuthenticated]
 
     class Meta:
@@ -38,7 +50,7 @@ class InvestmentClassSerializer(serializers.ModelSerializer):
         return attrs
 
 
-class AccountSerializer(serializers.ModelSerializer):
+class AccountSerializer(UniqueNameSerializerMixin, serializers.ModelSerializer):
     group = AccountGroupSerializer(read_only=True)
     group_id = serializers.PrimaryKeyRelatedField(
         queryset=AccountGroup.objects.all(),

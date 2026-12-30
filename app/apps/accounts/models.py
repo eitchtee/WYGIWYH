@@ -11,6 +11,7 @@ from apps.common.models import (
     OwnedObjectManager,
     SharedObject,
     SharedObjectManager,
+    UniqueNameMixin,
 )
 from apps.transactions.models import (
     InstallmentPlan,
@@ -20,7 +21,7 @@ from apps.transactions.models import (
 )
 
 
-class AccountGroup(SharedObject):
+class AccountGroup(UniqueNameMixin, SharedObject):
     name = models.CharField(max_length=255, verbose_name=_("Name"))
 
     objects = SharedObjectManager()
@@ -85,7 +86,7 @@ class InvestmentClass(OwnedObject):
         return self.name
 
 
-class Account(SharedObject):
+class Account(UniqueNameMixin, SharedObject):
     name = models.CharField(max_length=255, verbose_name=_("Name"))
     group = models.ForeignKey(
         AccountGroup,

@@ -1,11 +1,23 @@
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
+
+from apps.common.middleware.thread_local import get_current_user
 from apps.transactions.models import (
     TransactionCategory,
     TransactionTag,
     TransactionEntity,
 )
+
+
+def get_or_create_by_name(model, name):
+    """The user's own object, else the oldest one they can see, else a new one."""
+    named = model.objects.filter(name=name).order_by("id")
+    return (
+        named.filter(owner=get_current_user()).first()
+        or named.first()
+        or model.objects.create(name=name)
+    )
 
 
 @extend_schema_field(
@@ -32,12 +44,7 @@ class TransactionCategoryField(serializers.Field):
                     _("Category with this ID does not exist.")
                 )
         elif isinstance(data, str):
-            try:
-                category = TransactionCategory.objects.get(name=data)
-            except TransactionCategory.DoesNotExist:
-                category = TransactionCategory(name=data)
-                category.save()
-            return category
+            return get_or_create_by_name(TransactionCategory, data)
         raise serializers.ValidationError(
             _("Invalid category data. Provide an ID or name.")
         )
@@ -75,11 +82,7 @@ class TransactionTagField(serializers.Field):
                         _("Tag with this ID does not exist.")
                     )
             elif isinstance(item, str):
-                try:
-                    tag = TransactionTag.objects.get(name=item)
-                except TransactionTag.DoesNotExist:
-                    tag = TransactionTag(name=item)
-                    tag.save()
+                tag = get_or_create_by_name(TransactionTag, item)
             else:
                 raise serializers.ValidationError(
                     _("Invalid tag data. Provide an ID or name.")
@@ -110,11 +113,7 @@ class TransactionEntityField(serializers.Field):
                         _("Entity with this ID does not exist.")
                     )
             elif isinstance(item, str):
-                try:
-                    entity = TransactionEntity.objects.get(name=item)
-                except TransactionEntity.DoesNotExist:
-                    entity = TransactionEntity(name=item)
-                    entity.save()
+                entity = get_or_create_by_name(TransactionEntity, item)
             else:
                 raise serializers.ValidationError(
                     _("Invalid entity data. Provide an ID or name.")

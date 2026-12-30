@@ -1,9 +1,38 @@
 from django.db import models
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from apps.common.middleware.thread_local import get_current_user
+
+
+class UniqueNameMixin:
+    """For models with a unique (owner, name).
+
+    save() sets the owner and forms and serializers leave it out, so they skip
+    Django's own check and a repeated name would only fail in the database.
+    """
+
+    def validate_unique_name(self):
+        owner_id = self.owner_id
+        if not self.pk and not owner_id:  # save() will set the current user
+            owner_id = getattr(get_current_user(), "pk", None)
+        if (
+            owner_id
+            and type(self)
+            .all_objects.filter(owner=owner_id, name=self.name)
+            .exclude(pk=self.pk)
+            .exists()
+        ):
+            raise self.unique_error_message(type(self), ("name",))
+
+    def clean(self):
+        super().clean()
+        try:
+            self.validate_unique_name()
+        except ValidationError as e:
+            raise ValidationError({"name": e})
 
 
 class SharedObjectManager(models.Manager):

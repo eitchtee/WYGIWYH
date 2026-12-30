@@ -1,6 +1,11 @@
+from django.contrib import messages
 from django.core.exceptions import PermissionDenied
+from django.db import IntegrityError, transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext_lazy as _
+
+from apps.common.models import SharedObject
 
 READ = "read"
 EDIT = "edit"
@@ -58,3 +63,19 @@ def get_shared_object_or_error(klass, request, *, level=EDIT, via=None, **kwargs
         raise PermissionDenied
 
     return obj
+
+
+def take_ownership(request, objects):
+    """Give unowned ``objects`` to the user, all or none, and tell them how it went."""
+    try:
+        with transaction.atomic():
+            objects.filter(owner=None).update(
+                owner=request.user, visibility=SharedObject.Visibility.private
+            )
+    except IntegrityError:  # names are unique per owner
+        messages.error(
+            request,
+            _("You can't take ownership, you would have two items with the same name."),
+        )
+    else:
+        messages.success(request, _("Ownership taken successfully"))

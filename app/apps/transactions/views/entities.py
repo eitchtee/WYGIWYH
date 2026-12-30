@@ -11,10 +11,10 @@ from apps.common.functions.permissions import (
     EDIT,
     READ,
     get_shared_object_or_error,
+    take_ownership,
 )
 from apps.transactions.forms import TransactionEntityForm
 from apps.transactions.models import TransactionEntity
-from apps.common.models import SharedObject
 from apps.common.forms import SharedObjectForm
 
 
@@ -153,11 +153,7 @@ def entity_take_ownership(request, entity_id):
     )
 
     if not entity.owner:
-        entity.owner = request.user
-        entity.visibility = SharedObject.Visibility.private
-        entity.save()
-
-        messages.success(request, _("Ownership taken successfully"))
+        take_ownership(request, TransactionEntity.all_objects.filter(pk=entity.pk))
 
     return HttpResponse(
         status=204,
