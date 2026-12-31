@@ -2,7 +2,7 @@
 {% load split_urls %}
 <li>
   <details name="split-activity" class="group">
-    <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center gap-3 px-2 py-2.5 rounded-box cursor-pointer
+    <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center gap-2 sm:gap-3 px-2 py-2.5 rounded-box cursor-pointer
                     hover:bg-base-content/5 transition-colors duration-150
                     focus-visible:outline-2 focus-visible:outline-primary">
       <div class="w-10 shrink-0 text-center leading-tight {% if item.is_payment %}text-base-content/50{% endif %}">
@@ -10,39 +10,25 @@
         <div class="text-lg font-semibold tabular-nums">{{ item.date|date:"j" }}</div>
       </div>
 
-      <div class="min-w-0 flex-1">
-        {% if item.is_payment %}
-          <div class="line-clamp-2 wrap-anywhere">
-            <i class="fa-solid fa-hand-holding-dollar text-success me-1"></i>
-            {% if item.from_participant_id == me_id %}{% blocktranslate with to=item.to_participant.name %}You paid {{ to }}{% endblocktranslate %}
-            {% elif item.to_participant_id == me_id %}{% blocktranslate with from=item.from_participant.name %}{{ from }} paid you{% endblocktranslate %}
-            {% else %}{% blocktranslate with from=item.from_participant.name to=item.to_participant.name %}{{ from }} paid {{ to }}{% endblocktranslate %}{% endif %}
-            {% include 'splits/fragments/event/activity_flags.html' %}
+      <div class="min-w-0 flex-1 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+        <div class="min-w-0 flex flex-col gap-1.5">
+          <div class="line-clamp-2 group-open:line-clamp-none wrap-anywhere {% if not item.is_payment %}font-medium{% endif %}">
+            {% if item.is_payment %}
+              <i class="fa-solid fa-hand-holding-dollar text-success me-1"></i>
+              {% if item.from_participant_id == me_id %}{% blocktranslate with to=item.to_participant.name %}You paid {{ to }}{% endblocktranslate %}
+              {% elif item.to_participant_id == me_id %}{% blocktranslate with from=item.from_participant.name %}{{ from }} paid you{% endblocktranslate %}
+              {% else %}{% blocktranslate with from=item.from_participant.name to=item.to_participant.name %}{{ from }} paid {{ to }}{% endblocktranslate %}{% endif %}
+            {% else %}<i class="fa-solid fa-receipt text-error me-1"></i> {{ item.description }}{% endif %}{% include 'splits/fragments/event/activity_flags.html' %}
           </div>
-          {% if item.notes %}<div class="text-xs text-base-content/50 truncate">{{ item.notes }}</div>{% endif %}
-        {% else %}
-          <div class="truncate font-medium">{{ item.description }}{% include 'splits/fragments/event/activity_flags.html' %}</div>
-          <div class="text-xs text-base-content/50 truncate tabular-nums">
-            {% if item.paid_by_id == me_id %}{% translate 'You paid' %}{% else %}{% blocktranslate with name=item.paid_by.name %}{{ name }} paid{% endblocktranslate %}{% endif %}
-            <c-amount.display :amount="item.amount" :prefix="event.currency.prefix" :suffix="event.currency.suffix" :decimal_places="event.currency.decimal_places" divless></c-amount.display>
-          </div>
-        {% endif %}
-      </div>
-
-      <div class="shrink-0 text-end text-sm tabular-nums">
-        {% if item.is_payment %}
+          {% if not item.is_payment %}
+            <div class="badge badge-sm badge-outline max-w-full" title="{% blocktranslate with name=item.paid_by.name %}Paid by {{ name }}{% endblocktranslate %}"><span class="truncate">{% if item.paid_by_id == me_id %}{% translate 'You' %}{% else %}{{ item.paid_by.name }}{% endif %}</span></div>
+          {% elif item.notes %}
+            <div class="text-xs text-base-content/50 truncate">{{ item.notes }}</div>
+          {% endif %}
+        </div>
+        <div class="shrink-0 text-sm tabular-nums whitespace-nowrap">
           <c-amount.display :amount="item.amount" :prefix="event.currency.prefix" :suffix="event.currency.suffix" :decimal_places="event.currency.decimal_places" divless></c-amount.display>
-        {% elif item.my_delta is None %}
-          <div class="text-xs text-base-content/40">{% translate 'not involved' %}</div>
-        {% elif item.my_delta > 0 %}
-          <div class="text-xs text-base-content/50">{% translate 'you lent' %}</div>
-          <c-amount.display :amount="item.my_delta_abs" :prefix="event.currency.prefix" :suffix="event.currency.suffix" :decimal_places="event.currency.decimal_places" color="green" divless></c-amount.display>
-        {% elif item.my_delta < 0 %}
-          <div class="text-xs text-base-content/50">{% translate 'you borrowed' %}</div>
-          <c-amount.display :amount="item.my_delta_abs" :prefix="event.currency.prefix" :suffix="event.currency.suffix" :decimal_places="event.currency.decimal_places" color="red" divless></c-amount.display>
-        {% else %}
-          <div class="text-xs text-base-content/40">{% translate 'settled' %}</div>
-        {% endif %}
+        </div>
       </div>
 
       <div class="w-4 shrink-0 text-xs text-base-content/40">
@@ -50,7 +36,7 @@
       </div>
     </summary>
 
-    <div class="ms-15 me-2 mb-3 flex flex-col gap-3 text-sm
+    <div class="ms-2 sm:ms-15 me-2 mb-3 flex flex-col gap-3 text-sm
                 transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]
                 starting:opacity-0 motion-safe:starting:-translate-y-1">
       {% if not item.is_payment %}
