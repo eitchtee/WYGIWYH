@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:09+0000\n"
+"POT-Creation-Date: 2026-12-31 21:46+0000\n"
 "PO-Revision-Date: 2026-12-24 14:35+0000\n"
 "Last-Translator: Herculino Trotta <netotrotta@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translations.herculino.com/"
@@ -454,7 +454,7 @@ msgid "%(name)s is not part of this event."
 msgstr "%(name)s não faz parte deste evento."
 
 #: apps/api/serializers/splits.py:44 apps/api/serializers/splits.py:143
-#: apps/splits/views.py:717
+#: apps/splits/views.py:710
 #, python-format
 msgid "%(name)s is inactive."
 msgstr "%(name)s está inativo."
@@ -464,7 +464,7 @@ msgstr "%(name)s está inativo."
 msgid "Can't be changed."
 msgstr "Não pode ser alterado."
 
-#: apps/api/serializers/splits.py:102 apps/splits/views.py:651
+#: apps/api/serializers/splits.py:102 apps/splits/views.py:644
 msgid "The event creator cannot be deactivated."
 msgstr "O criador do evento não pode ser desativado."
 
@@ -2402,64 +2402,64 @@ msgstr "O total de cotas deve ser maior que zero."
 msgid "Unsupported split type: %(type)s"
 msgstr "Tipo de divisão não suportado: %(type)s"
 
-#: apps/splits/views.py:430
+#: apps/splits/views.py:423
 msgid "Split event created successfully"
 msgstr "Evento de divisão criado com sucesso"
 
-#: apps/splits/views.py:482
+#: apps/splits/views.py:475
 msgid "Event updated successfully"
 msgstr "Evento atualizado com sucesso"
 
-#: apps/splits/views.py:505
+#: apps/splits/views.py:498
 msgid "Event deleted successfully"
 msgstr "Evento apagado com sucesso"
 
-#: apps/splits/views.py:524
+#: apps/splits/views.py:517
 #, python-format
 msgid "You left %(name)s"
 msgstr "Você saiu de %(name)s"
 
-#: apps/splits/views.py:602
+#: apps/splits/views.py:595
 #, python-format
 msgid "Added %(name)s to the event"
 msgstr "%(name)s adicionado ao evento"
 
-#: apps/splits/views.py:630
+#: apps/splits/views.py:623
 #, python-format
 msgid "Added external participant %(name)s"
 msgstr "Participante externo %(name)s adicionado"
 
-#: apps/splits/views.py:657
+#: apps/splits/views.py:650
 #, python-format
 msgid "Reactivated %(name)s"
 msgstr "%(name)s reativado"
 
-#: apps/splits/views.py:662
+#: apps/splits/views.py:655
 #, python-format
 msgid "Deactivated %(name)s (contributions preserved)"
 msgstr "%(name)s desativado (contribuições preservadas)"
 
-#: apps/splits/views.py:688
+#: apps/splits/views.py:681
 msgid "Name updated"
 msgstr ""
 
-#: apps/splits/views.py:725
+#: apps/splits/views.py:718
 #, python-format
 msgid "%(payer)s now settles up for %(name)s"
 msgstr ""
 
-#: apps/splits/views.py:731
+#: apps/splits/views.py:724
 #, fuzzy, python-format
 #| msgid "%(name)s is not part of this event."
 msgid "%(name)s now settles up on their own"
 msgstr "%(name)s não faz parte deste evento."
 
-#: apps/splits/views.py:753
+#: apps/splits/views.py:746
 #, python-format
 msgid "Removed %(name)s"
 msgstr "%(name)s removido"
 
-#: apps/splits/views.py:758
+#: apps/splits/views.py:751
 #, python-format
 msgid ""
 "%(name)s has existing contributions and cannot be deleted. Deactivate them "
@@ -2467,79 +2467,79 @@ msgid ""
 msgstr ""
 "%(name)s tem contribuições e não pode ser apagado. Desative-o em vez disso."
 
-#: apps/splits/views.py:782
+#: apps/splits/views.py:775
 #, python-format
 msgid "Password reset for %(name)s. They can set a new password on next login."
 msgstr ""
 "Senha de %(name)s redefinida. Uma nova senha poderá ser definida no próximo "
 "login."
 
-#: apps/splits/views.py:801
+#: apps/splits/views.py:794
 msgid ""
 "Share link regenerated. Existing external sessions have been signed out."
 msgstr ""
 "Link de compartilhamento gerado novamente. As sessões externas existentes "
 "foram encerradas."
 
-#: apps/splits/views.py:828
+#: apps/splits/views.py:821
 msgid "Expense added successfully"
 msgstr "Despesa adicionada com sucesso"
 
-#: apps/splits/views.py:871
+#: apps/splits/views.py:864
 msgid "Expense updated successfully"
 msgstr "Despesa atualizada com sucesso"
 
-#: apps/splits/views.py:892
+#: apps/splits/views.py:885
 msgid "Expense deleted successfully"
 msgstr "Despesa apagada com sucesso"
 
-#: apps/splits/views.py:923
+#: apps/splits/views.py:916
 msgid "Payment recorded successfully"
 msgstr "Pagamento registrado com sucesso"
 
-#: apps/splits/views.py:973
+#: apps/splits/views.py:966
 msgid "Payment updated successfully"
 msgstr "Pagamento atualizado com sucesso"
 
-#: apps/splits/views.py:1004
+#: apps/splits/views.py:997
 msgid "Payment deleted successfully"
 msgstr "Pagamento apagado com sucesso"
 
-#: apps/splits/views.py:1036
+#: apps/splits/views.py:1029
 msgid "Attachment deleted"
 msgstr "Anexo apagado"
 
-#: apps/splits/views.py:1151
+#: apps/splits/views.py:1144
 msgid "Transaction created and linked"
 msgstr "Transação criada e vinculada"
 
-#: apps/splits/views.py:1164
+#: apps/splits/views.py:1157
 msgid "Transaction linked"
 msgstr "Transação vinculada"
 
-#: apps/splits/views.py:1220
+#: apps/splits/views.py:1213
 msgid "Add expense to my transactions"
 msgstr "Adicionar despesa às minhas transações"
 
-#: apps/splits/views.py:1239
+#: apps/splits/views.py:1232
 msgid "Add received payment to my transactions"
 msgstr "Adicionar pagamento recebido às minhas transações"
 
-#: apps/splits/views.py:1243
+#: apps/splits/views.py:1236
 msgid "Add sent payment to my transactions"
 msgstr "Adicionar pagamento enviado às minhas transações"
 
-#: apps/splits/views.py:1283
+#: apps/splits/views.py:1276
 #, python-format
 msgid "Expected payment from %(name)s"
 msgstr "Pagamento esperado de %(name)s"
 
-#: apps/splits/views.py:1288
+#: apps/splits/views.py:1281
 #, python-format
 msgid "Planned payment to %(name)s"
 msgstr "Pagamento planejado para %(name)s"
 
-#: apps/splits/views.py:1322
+#: apps/splits/views.py:1315
 msgid "Transaction unlinked"
 msgstr "Transação desvinculada"
 
@@ -3524,7 +3524,7 @@ msgstr "Ações"
 #: templates/rules/fragments/transaction_rule/view.html:22
 #: templates/rules/fragments/transaction_rule/view.html:52
 #: templates/rules/fragments/transaction_rule/view.html:85
-#: templates/splits/fragments/event/activity_item.html:97
+#: templates/splits/fragments/event/activity_item.html:83
 #: templates/tags/fragments/table.html:28
 #: templates/users/fragments/list.html:39
 msgid "Edit"
@@ -3584,7 +3584,7 @@ msgstr "Compartilhar"
 #: templates/rules/fragments/transaction_rule/view.html:92
 #: templates/rules/fragments/transaction_rule/view.html:141
 #: templates/splits/fragments/attachments_existing.html:13
-#: templates/splits/fragments/event/activity_item.html:107
+#: templates/splits/fragments/event/activity_item.html:93
 #: templates/tags/fragments/table.html:51
 #: templates/transactions/fragments/filter_presets.html:42
 #: templates/users/fragments/api_tokens.html:93
@@ -3621,7 +3621,7 @@ msgstr "Apagar"
 #: templates/rules/fragments/transaction_rule/view.html:63
 #: templates/rules/fragments/transaction_rule/view.html:96
 #: templates/splits/fragments/attachments_existing.html:17
-#: templates/splits/fragments/event/activity_item.html:103
+#: templates/splits/fragments/event/activity_item.html:89
 #: templates/splits/fragments/participants/manage.html:144
 #: templates/tags/fragments/table.html:55
 msgid "Are you sure?"
@@ -3647,7 +3647,7 @@ msgstr "Tem certeza?"
 #: templates/rules/fragments/transaction_rule/view.html:64
 #: templates/rules/fragments/transaction_rule/view.html:97
 #: templates/splits/fragments/attachments_existing.html:18
-#: templates/splits/fragments/event/activity_item.html:104
+#: templates/splits/fragments/event/activity_item.html:90
 #: templates/splits/fragments/participants/manage.html:145
 #: templates/tags/fragments/table.html:56
 msgid "You won't be able to revert this!"
@@ -3676,7 +3676,7 @@ msgstr "Você não será capaz de reverter isso!"
 #: templates/rules/fragments/transaction_rule/view.html:65
 #: templates/rules/fragments/transaction_rule/view.html:98
 #: templates/splits/fragments/attachments_existing.html:19
-#: templates/splits/fragments/event/activity_item.html:105
+#: templates/splits/fragments/event/activity_item.html:91
 #: templates/splits/fragments/event/edit.html:19
 #: templates/splits/fragments/participants/manage.html:146
 #: templates/tags/fragments/table.html:57
@@ -5619,58 +5619,40 @@ msgstr "Tem anexos"
 msgid "Linked to your transactions"
 msgstr "Vinculado às suas transações"
 
-#: templates/splits/fragments/event/activity_item.html:17
+#: templates/splits/fragments/event/activity_item.html:18
 #, python-format
 msgid "You paid %(to)s"
 msgstr "Você pagou %(to)s"
 
-#: templates/splits/fragments/event/activity_item.html:18
+#: templates/splits/fragments/event/activity_item.html:19
 #, python-format
 msgid "%(from)s paid you"
 msgstr "%(from)s pagou você"
 
-#: templates/splits/fragments/event/activity_item.html:19
+#: templates/splits/fragments/event/activity_item.html:20
 #, python-format
 msgid "%(from)s paid %(to)s"
 msgstr "%(from)s pagou %(to)s"
 
-#: templates/splits/fragments/event/activity_item.html:26
-msgid "You paid"
-msgstr "Você pagou"
-
-#: templates/splits/fragments/event/activity_item.html:26
+#: templates/splits/fragments/event/activity_item.html:24
+#: templates/splits/pages/event_report.html:101
 #, python-format
-msgid "%(name)s paid"
-msgstr "%(name)s pagou"
+msgid "Paid by %(name)s"
+msgstr "Pago por %(name)s"
 
-#: templates/splits/fragments/event/activity_item.html:36
-msgid "not involved"
-msgstr "não envolvido"
-
-#: templates/splits/fragments/event/activity_item.html:38
-msgid "you lent"
-msgstr "você emprestou"
-
-#: templates/splits/fragments/event/activity_item.html:41
-msgid "you borrowed"
-msgstr "você pegou emprestado"
-
-#: templates/splits/fragments/event/activity_item.html:44
-msgid "settled"
-msgstr "quitado"
-
-#: templates/splits/fragments/event/activity_item.html:60
+#: templates/splits/fragments/event/activity_item.html:24
+#: templates/splits/fragments/event/activity_item.html:46
 #: templates/splits/fragments/event/content.html:109
 #: templates/splits/fragments/event/content.html:111
 msgid "You"
 msgstr "Você"
 
-#: templates/splits/fragments/event/activity_item.html:66
+#: templates/splits/fragments/event/activity_item.html:52
 #, python-format
 msgid "Split by %(mode)s"
 msgstr "Dividido por %(mode)s"
 
-#: templates/splits/fragments/event/activity_item.html:90
+#: templates/splits/fragments/event/activity_item.html:76
 #: templates/splits/fragments/event/content.html:132
 msgid "Add to my transactions"
 msgstr "Adicionar às minhas transações"
@@ -5832,7 +5814,7 @@ msgstr ""
 msgid "Delete event"
 msgstr "Apagar evento"
 
-#: templates/splits/fragments/event/export_script.html:52
+#: templates/splits/fragments/event/export_script.html:54
 msgid "Couldn't create the image."
 msgstr "Não foi possível criar a imagem."
 
@@ -6106,11 +6088,6 @@ msgstr "Enviado"
 #: templates/splits/pages/event_report.html:63
 msgid "Received"
 msgstr "Recebido"
-
-#: templates/splits/pages/event_report.html:101
-#, python-format
-msgid "Paid by %(name)s"
-msgstr "Pago por %(name)s"
 
 #: templates/splits/pages/event_report.html:112
 msgid "No expenses."
@@ -6427,6 +6404,25 @@ msgstr "Login com"
 #: templates/yearly_overview/pages/yearly_overview_base.html:6
 msgid "Yearly Overview"
 msgstr "Visão Anual"
+
+#~ msgid "You paid"
+#~ msgstr "Você pagou"
+
+#, python-format
+#~ msgid "%(name)s paid"
+#~ msgstr "%(name)s pagou"
+
+#~ msgid "not involved"
+#~ msgstr "não envolvido"
+
+#~ msgid "you lent"
+#~ msgstr "você emprestou"
+
+#~ msgid "you borrowed"
+#~ msgstr "você pegou emprestado"
+
+#~ msgid "settled"
+#~ msgstr "quitado"
 
 #~ msgid "Left out: investments without an asset class or a target"
 #~ msgstr "Excluídos: investimentos sem classe de ativo ou alvo"
