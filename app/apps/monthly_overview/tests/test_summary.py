@@ -332,6 +332,21 @@ class MonthlySummaryFilterBehaviorTests(TestCase):
 
         self.assertIn(asset_account.id, response.context["account_data"])
 
+    def test_untracked_account_is_only_left_out_of_combined_totals(self):
+        self.account.untracked_by.add(self.user)
+
+        accounts = self.client.get(
+            "/monthly/12/2025/summary/accounts/",
+            HTTP_HX_REQUEST="true",
+        )
+        currencies = self.client.get(
+            "/monthly/12/2025/summary/currencies/",
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertIn(self.account.id, accounts.context["account_data"])
+        self.assertEqual(currencies.context["currency_data"], {})
+
     def test_monthly_account_summary_with_filter_returns_200(self):
         """Test that monthly_account_summary returns 200 with filter"""
         response = self.client.get(
