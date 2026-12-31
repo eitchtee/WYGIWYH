@@ -220,11 +220,9 @@ def monthly_account_summary(request, month: int, year: int):
     if has_active_filter:
         queryset = f.qs
     else:
-        queryset = (
-            base_queryset.exclude(
-                Q(Q(category__mute=True) & ~Q(category=None)) | Q(mute=True)
-            )
-            .exclude(account__in=request.user.untracked_accounts.all())
+        # Untracked accounts stay: each account is shown on its own here
+        queryset = base_queryset.exclude(
+            Q(Q(category__mute=True) & ~Q(category=None)) | Q(mute=True)
         )
 
     account_data = calculate_account_totals(transactions_queryset=queryset.all())
