@@ -65,8 +65,14 @@
   {% if my_balance %}
     <div class="card bg-base-100 card-border shadow mb-4">
       <div class="card-body p-5 flex-row flex-wrap items-end justify-between gap-4">
-        <div>
-          {% if not my_balance.net_balance %}
+        <div class="min-w-0">
+          {% if my_balance.participant.covered_by %}
+          <div class="text-2xl font-bold text-balance">{% blocktranslate with name=my_balance.participant.covered_by.name %}Settled by {{ name }}{% endblocktranslate %}</div>
+          <div class="text-sm text-base-content/60 tabular-nums mt-1">
+            {% translate 'paid' %} <c-amount.display :amount="my_balance.total_paid" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
+            · {% translate 'share' %} <c-amount.display :amount="my_balance.total_owed" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
+          </div>
+          {% elif not my_balance.net_balance %}
             <div class="text-2xl font-bold"><i class="fa-solid fa-circle-check text-success me-2"></i>{% if transfers %}{% translate 'You are settled up' %}{% else %}{% translate 'Everyone is settled up' %}{% endif %}</div>
           {% else %}
           <div class="text-sm text-base-content/60">
@@ -77,6 +83,9 @@
             <c-amount.display :amount="my_balance_abs" :prefix="c.prefix" :suffix="c.suffix"
                               :decimal_places="c.decimal_places" color="{% if my_balance.net_balance > 0 %}green{% elif my_balance.net_balance < 0 %}red{% endif %}" divless></c-amount.display>
           </div>
+          {% endif %}
+          {% if my_balance.covered_balances %}
+          <div class="text-sm text-base-content/60 mt-1">{% blocktranslate with names=my_balance.covered_names %}Includes {{ names }}{% endblocktranslate %}</div>
           {% endif %}
         </div>
         <div class="text-sm sm:text-end tabular-nums">
@@ -161,6 +170,26 @@
                 {% translate 'paid' %} <c-amount.display :amount="b.total_paid" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
                 · {% translate 'share' %} <c-amount.display :amount="b.total_owed" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
               </div>
+              {% if b.covered_balances %}
+                <ul class="mt-2 ps-3 border-s border-base-content/20 flex flex-col gap-2 text-xs">
+                  {% for m in b.member_balances %}
+                    <li>
+                      <div class="flex items-baseline justify-between gap-3">
+                        <span class="min-w-0 truncate">
+                          {{ m.participant.name }}
+                          {% if m.participant.id == me_id and not forloop.first %}<span class="badge badge-xs badge-primary align-middle" data-export-hide>{% translate 'you' %}</span>{% endif %}
+                          {% if not m.participant.is_active and not forloop.first %}<span class="badge badge-xs badge-ghost align-middle">{% translate 'inactive' %}</span>{% endif %}
+                        </span>
+                        <span class="tabular-nums whitespace-nowrap"><c-amount.display :amount="m.net_balance" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" color="auto" divless></c-amount.display></span>
+                      </div>
+                      <div class="text-base-content/50 tabular-nums">
+                        {% translate 'paid' %} <c-amount.display :amount="m.total_paid" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
+                        · {% translate 'share' %} <c-amount.display :amount="m.total_owed" :prefix="c.prefix" :suffix="c.suffix" :decimal_places="c.decimal_places" divless></c-amount.display>
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
             </li>
           {% endwith %}{% endfor %}
         </ul>

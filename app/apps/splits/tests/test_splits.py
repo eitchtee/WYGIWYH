@@ -898,3 +898,309 @@ class EventDeleteTests(SplitTestBase):
         finally:
             storage._location = orig_location
             storage.__dict__.pop("location", None)
+
+
+class CoveredByTests(SplitTestBase):
+    """Bob settles up for Charlie; Alice organizes."""
+
+    def setUp(self):
+        super().setUp()
+        self.kid = SplitParticipant.objects.create(
+            event=self.event, name="Kid <1>", is_external=True
+        )
+
+    def _cover(self, participant, payer):
+        participant.covered_by = payer
+        participant.full_clean()
+        participant.save()
+
+    def _expense(self, paid_by, **shares):
+        amounts = {getattr(self, f"p_{k}", None) or self.kid: Decimal(v) for k, v in shares.items()}
+        expense = SplitExpense.objects.create(
+            event=self.event, paid_by=paid_by, description="Food", amount=sum(amounts.values())
+        )
+        for p, amount in amounts.items():
+            SplitExpenseShare.objects.create(expense=expense, participant=p, amount=amount)
+
+    def _pay(self, from_p, to_p, amount):
+        SplitPayment.objects.create(
+            event=self.event, from_participant=from_p, to_participant=to_p, amount=Decimal(amount)
+        )
+
+    def _transfers(self):
+        summary = get_event_settlement_summary(self.event)
+        self.assertEqual(sum(b.net_balance for b in summary["settled_balances"]), 0)
+        return [
+            (t.from_participant, t.to_participant, t.amount) for t in summary["transfers"]
+        ]
+
+    def _get(self, name, **kwargs):
+        return self.client.get(
+            reverse(name, kwargs={"event_id": self.event.id, **kwargs}), HTTP_HX_REQUEST="true"
+        )
+
+    def _post(self, url_name, participant, **data):
+        return self.client.post(
+            reverse(url_name, kwargs={"event_id": self.event.id, "participant_id": participant.id}),
+            data,
+            HTTP_HX_REQUEST="true",
+        )
+
+    # Validation
+
+    def test_validation(self):
+        other_event = SplitEvent.objects.create(
+            name="Other", currency=self.currency, creator=self.creator
+        )
+        outsider = SplitParticipant.objects.create(event=other_event, name="Zed", is_external=True)
+        self._cover(self.p_charlie, self.p_bob)
+        for participant, payer in (
+            (self.p_alice, self.p_alice),  # self
+            (self.p_alice, outsider),  # another event
+            (self.p_alice, self.p_charlie),  # payer is covered too
+            (self.p_bob, self.p_alice),  # already covers someone
+        ):
+            with self.subTest(participant=participant.name, payer=payer.name):
+                participant.covered_by = payer
+                with self.assertRaises(ValidationError) as cm:
+                    participant.full_clean()
+                self.assertIn("covered_by", cm.exception.message_dict)
+
+    def test_removing_the_payer_leaves_people_on_their_own(self):
+        self._cover(self.p_charlie, self.p_bob)
+        self.p_bob.delete()
+        self.p_charlie.refresh_from_db()
+        self.assertIsNone(self.p_charlie.covered_by)
+
+    # Settlement
+
+    def test_rolls_up_shares_and_keeps_individual_numbers(self):
+        self._cover(self.p_charlie, self.p_bob)
+        self._cover(self.kid, self.p_bob)
+        self._expense(self.p_alice, alice="10", bob="20", charlie="30", kid="40")
+
+        self.assertEqual(self._transfers(), [(self.p_bob, self.p_alice, Decimal("90.00"))])
+        summary = get_event_settlement_summary(self.event)
+        self.assertEqual(summary["total_spent"], Decimal("100.00"))
+        self.assertEqual(set(summary["settled_balances_by_id"]), {self.p_alice.id, self.p_bob.id})
+        bob = summary["settled_balances_by_id"][self.p_bob.id]
+        self.assertEqual((bob.total_owed, bob.net_balance), (Decimal("90.00"), Decimal("-90.00")))
+        self.assertEqual(
+            [(b.participant, b.net_balance) for b in bob.member_balances],
+            [
+                (self.p_bob, Decimal("-20.00")),
+                (self.p_charlie, Decimal("-30.00")),
+                (self.kid, Decimal("-40.00")),
+            ],
+        )
+        self.assertEqual(
+            summary["balances_by_id"][self.p_charlie.id].net_balance, Decimal("-30.00")
+        )
+
+    def test_expense_paid_by_covered_person_is_owed_to_the_payer(self):
+        self._cover(self.p_charlie, self.p_bob)
+        self._expense(self.p_charlie, alice="25", bob="25")
+        self.assertEqual(self._transfers(), [(self.p_alice, self.p_bob, Decimal("25.00"))])
+
+    def test_internal_debts_and_payments_cancel_out(self):
+        self._cover(self.p_charlie, self.p_bob)
+        self._expense(self.p_bob, charlie="30")
+        self.assertEqual(self._transfers(), [])
+        self._pay(self.p_charlie, self.p_bob, "10")
+        self.assertEqual(self._transfers(), [])
+
+    def test_covered_persons_payment_counts_for_the_payer(self):
+        self._cover(self.p_charlie, self.p_bob)
+        self._expense(self.p_alice, bob="20", charlie="30")
+        self._pay(self.p_charlie, self.p_alice, "15")
+        self.assertEqual(self._transfers(), [(self.p_bob, self.p_alice, Decimal("35.00"))])
+
+    def test_changing_it_later_applies_to_what_is_already_there(self):
+        self._expense(self.p_alice, bob="20", charlie="30")
+        separate = {
+            (self.p_bob, self.p_alice, Decimal("20.00")),
+            (self.p_charlie, self.p_alice, Decimal("30.00")),
+        }
+        self.assertEqual(set(self._transfers()), separate)
+        self._cover(self.p_charlie, self.p_bob)
+        self.assertEqual(self._transfers(), [(self.p_bob, self.p_alice, Decimal("50.00"))])
+        self._cover(self.p_charlie, None)
+        self.assertEqual(set(self._transfers()), separate)
+
+    def test_a_chain_never_drops_money(self):
+        self._expense(self.p_alice, bob="20", charlie="30")
+        # Bypasses validation, as two simultaneous edits could
+        SplitParticipant.objects.filter(id=self.p_charlie.id).update(covered_by=self.p_bob)
+        SplitParticipant.objects.filter(id=self.p_bob.id).update(covered_by=self.kid)
+        self.assertEqual(sum(t[2] for t in self._transfers()), Decimal("50.00"))
+
+    # People panel
+
+    def test_organizer_sets_and_clears_it_on_someone_with_expenses(self):
+        self._expense(self.p_charlie, charlie="10", bob="10")
+        self.client.force_login(self.creator)
+        url = "split_participant_set_covered_by"
+
+        resp = self._post(url, self.p_charlie, covered_by=self.p_bob.id)
+        self.assertEqual(resp["HX-Trigger"], "updated, toasts")
+        self.assertContains(
+            resp, f'<option value="{self.p_bob.id}" selected>Settled by Bob Member</option>', html=True
+        )
+        self.assertContains(resp, "Settles up for Charlie")
+        self.p_charlie.refresh_from_db()
+        self.assertEqual(self.p_charlie.covered_by, self.p_bob)
+
+        self._post(url, self.p_charlie, covered_by=self.p_alice.id)
+        self.p_charlie.refresh_from_db()
+        self.assertEqual(self.p_charlie.covered_by, self.p_alice)
+
+        self._post(url, self.p_charlie, covered_by="")
+        self.p_charlie.refresh_from_db()
+        self.assertIsNone(self.p_charlie.covered_by)
+
+    def test_panel_rejects_invalid_payers(self):
+        self._cover(self.p_charlie, self.p_bob)
+        inactive = SplitParticipant.objects.create(
+            event=self.event, name="Gone", is_external=True, is_active=False
+        )
+        self.client.force_login(self.creator)
+        url = "split_participant_set_covered_by"
+        for participant, payer in (
+            (self.kid, self.kid),
+            (self.kid, self.p_charlie),
+            (self.kid, inactive),
+            (self.p_bob, self.p_alice),
+        ):
+            with self.subTest(participant=participant.name, payer=payer.name):
+                self.assertEqual(self._post(url, participant, covered_by=payer.id).status_code, 200)
+                participant.refresh_from_db()
+                self.assertIsNone(participant.covered_by)
+        for payer_id in ("999999", "junk"):
+            self.assertEqual(self._post(url, self.kid, covered_by=payer_id).status_code, 404)
+
+        # Someone deactivated later stays selected and can be kept
+        SplitParticipant.objects.filter(id=self.p_bob.id).update(is_active=False)
+        resp = self._post(url, self.p_charlie, covered_by=self.p_bob.id)
+        self.assertContains(
+            resp, f'<option value="{self.p_bob.id}" selected>Settled by Bob Member</option>', html=True
+        )
+
+    def test_only_the_organizer_edits_people(self):
+        self.client.force_login(self.other_user)
+        self.assertEqual(
+            self._post(
+                "split_participant_set_covered_by", self.p_charlie, covered_by=self.p_bob.id
+            ).status_code,
+            403,
+        )
+        self.assertEqual(
+            self._post("split_participant_rename", self.p_charlie, name="X").status_code, 403
+        )
+
+    def test_rename(self):
+        self._expense(self.p_charlie, charlie="10")
+        self.client.force_login(self.creator)
+        for name, expected in (
+            ("  Chuck ", "Chuck"),
+            ("CHUCK", "CHUCK"),  # their own name in another case
+            ("bob member", "CHUCK"),  # taken
+            ("   ", "CHUCK"),
+            ("x" * 151, "CHUCK"),
+        ):
+            with self.subTest(name=name):
+                resp = self._post("split_participant_rename", self.p_charlie, name=name)
+                self.assertContains(resp, f'value="{expected}"')
+                self.p_charlie.refresh_from_db()
+                self.assertEqual(self.p_charlie.name, expected)
+
+    def test_rename_only_reaches_people_in_the_event(self):
+        other_event = SplitEvent.objects.create(
+            name="Other", currency=self.currency, creator=self.other_user
+        )
+        outsider = SplitParticipant.objects.create(event=other_event, name="Zed", is_external=True)
+        self.client.force_login(self.creator)
+        self.assertEqual(
+            self._post("split_participant_rename", outsider, name="X").status_code, 404
+        )
+
+    # Event page, list and report
+
+    def test_event_page_for_the_payer(self):
+        self._cover(self.p_charlie, self.p_bob)
+        self._cover(self.kid, self.p_bob)
+        self._expense(self.p_alice, bob="20", charlie="30", kid="40")
+        self.client.force_login(self.other_user)
+
+        resp = self._get("split_event_content")
+        self.assertEqual(resp.context["my_balance"].net_balance, Decimal("-90.00"))
+        self.assertContains(resp, "You owe")
+        self.assertContains(resp, "Includes Charlie, Kid &lt;1&gt;")
+        rows = [row["balance"] for row in resp.context["balance_rows"]]
+        self.assertEqual([b.participant for b in rows], [self.p_alice, self.p_bob])
+        for amount in ("-90", "-20", "-30", "-40"):
+            self.assertContains(resp, f'data-amount="{amount}"')
+
+        card = self.client.get(reverse("split_event_list"), HTTP_HX_REQUEST="true")
+        self.assertContains(card, 'data-amount="-90"')
+        self.assertContains(card, "Includes Charlie, Kid &lt;1&gt;")
+
+    def test_event_page_for_a_covered_person(self):
+        self._cover(self.p_bob, self.p_alice)
+        self._expense(self.p_charlie, bob="20", alice="5")
+        self.client.force_login(self.other_user)
+
+        resp = self._get("split_event_content")
+        self.assertContains(resp, "Settled by Alice Creator")
+        self.assertNotContains(resp, "You owe")
+        # Bob isn't part of the transfer his payer makes
+        self.assertEqual(
+            [(t["user_direction"], t["can_record"]) for t in resp.context["transfers"]],
+            [(None, False)],
+        )
+
+        card = self.client.get(reverse("split_event_list"), HTTP_HX_REQUEST="true")
+        self.assertContains(card, "Settled by Alice Creator")
+        self.assertContains(card, 'data-amount="20"')
+        self.assertNotContains(card, "Your balance")
+
+    def test_nothing_changes_when_nobody_is_covered(self):
+        self._expense(self.p_alice, bob="20", charlie="30")
+        self.client.force_login(self.other_user)
+        for resp in (
+            self._get("split_event_content"),
+            self.client.get(reverse("split_event_list"), HTTP_HX_REQUEST="true"),
+        ):
+            self.assertNotContains(resp, "Settled by")
+            self.assertNotContains(resp, "Includes")
+
+    def test_report_breaks_down_combined_balances(self):
+        self._cover(self.p_charlie, self.p_bob)
+        self._expense(self.p_alice, bob="20", charlie="30")
+        self.client.force_login(self.creator)
+        resp = self._get("split_event_report")
+        self.assertContains(resp, '<div class="ps-4">Bob Member</div>', html=True)
+        self.assertContains(resp, '<div class="ps-4">Charlie</div>', html=True)
+        self.assertNotContains(resp, '<div class="ps-4">Alice Creator</div>', html=True)
+        for amount in ("-50", "-20", "-30"):
+            self.assertContains(resp, f'data-amount="{amount}"')
+
+    # What covered people can still do
+
+    def test_covered_person_signs_in_and_is_offered_in_payments(self):
+        self._cover(self.p_charlie, self.p_bob)
+        token = {"share_token": self.event.share_token}
+        self.p_charlie.set_external_password("secret123")
+        resp = self.client.post(
+            reverse("split_external_auth", kwargs=token),
+            {"participant": self.p_charlie.id, "password": "secret123"},
+        )
+        self.assertRedirects(resp, reverse("split_external_event_detail", kwargs=token))
+        resp = self.client.get(
+            reverse("split_external_event_content", kwargs=token), HTTP_HX_REQUEST="true"
+        )
+        self.assertContains(resp, "Settled by Bob Member")
+
+        self.client.force_login(self.creator)
+        form = self._get("split_payment_add").context["form"]
+        for field in ("from_participant", "to_participant"):
+            self.assertIn(self.p_charlie, form.fields[field].queryset)

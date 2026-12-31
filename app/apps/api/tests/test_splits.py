@@ -88,6 +88,73 @@ class SplitsAPITests(APITestCase):
         self.assertEqual(balances[self.p_alice.id], Decimal("66.66"))
         self.assertEqual(sum(Decimal(t["amount"]) for t in summary["settle_up"]), Decimal("66.66"))
 
+    def _patch(self, participant_id, **data):
+        return self.client.patch(f"/api/splits/participants/{participant_id}/", data, format="json")
+
+    def test_covered_by_create_update_and_validation(self):
+        kid = self._post(
+            "/api/splits/participants/",
+            {"event": self.event.id, "name": "Kid", "covered_by": self.p_bob},
+        )
+        self.assertEqual(kid.status_code, 201, kid.content)
+        kid = kid.json()
+        self.assertEqual(kid["covered_by"], self.p_bob)
+
+        inactive = SplitParticipant.objects.create(
+            event=self.event, name="Gone", is_external=True, is_active=False
+        )
+        other_event = SplitEvent.objects.create(name="Other", currency=self.brl, creator=self.alice)
+        outsider = SplitParticipant.objects.create(event=other_event, name="Zed", is_external=True)
+        for participant, payer in (
+            (self.p_ana, self.p_ana),  # self
+            (self.p_ana, kid["id"]),  # payer is covered too
+            (self.p_bob, self.p_ana),  # already covers someone
+            (self.p_ana, inactive.id),
+            (self.p_ana, outsider.id),
+        ):
+            with self.subTest(participant=participant, payer=payer):
+                resp = self._patch(participant, covered_by=payer)
+                self.assertEqual(resp.status_code, 400)
+                self.assertIn("covered_by", resp.json())
+        resp = self._post(
+            "/api/splits/participants/",
+            {"event": self.event.id, "name": "Kid 2", "covered_by": kid["id"]},
+        )
+        self.assertEqual(resp.status_code, 400)
+
+        # A payer deactivated later doesn't block other edits, and it can be cleared
+        self._patch(self.p_bob, is_active=False)
+        self.assertEqual(self._patch(kid["id"], name="Kiddo", covered_by=self.p_bob).status_code, 200)
+        self.assertIsNone(self._patch(kid["id"], covered_by=None).json()["covered_by"])
+
+        self.client.force_authenticate(self.bob)
+        SplitParticipant.objects.filter(id=self.p_bob).update(is_active=True)
+        self.assertEqual(self._patch(kid["id"], covered_by=self.p_bob).status_code, 403)
+
+    def test_summary_has_individual_and_combined_balances(self):
+        self._patch(self.p_ana, covered_by=self.p_bob)
+        self._post(
+            "/api/splits/expenses/",
+            {"event": self.event.id, "description": "Dinner", "amount": "90", "date": "2026-11-20", "paid_by": self.p_alice.id},
+        )
+        summary = self.client.get(f"/api/splits/events/{self.event.id}/summary/").json()
+        self.assertEqual(
+            {b["participant"]: (Decimal(b["balance"]), b["covered_by"]) for b in summary["balances"]},
+            {
+                self.p_alice.id: (Decimal("60"), None),
+                self.p_bob: (Decimal("-30"), None),
+                self.p_ana: (Decimal("-30"), self.p_bob),
+            },
+        )
+        self.assertEqual(
+            {b["participant"]: (Decimal(b["balance"]), b["covers"]) for b in summary["settled_balances"]},
+            {self.p_alice.id: (Decimal("60"), []), self.p_bob: (Decimal("-60"), [self.p_ana])},
+        )
+        self.assertEqual(
+            [(t["from_participant"], t["to_participant"], Decimal(t["amount"])) for t in summary["settle_up"]],
+            [(self.p_bob, self.p_alice.id, Decimal("60"))],
+        )
+
     def test_payment_rules(self):
         payment = {"event": self.event.id, "amount": "5", "date": "2026-11-20"}
         # Bob can't record a payment between Ana and Alice

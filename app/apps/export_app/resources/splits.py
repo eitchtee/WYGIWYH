@@ -1,3 +1,4 @@
+from django.db.models import F
 from import_export import fields, resources
 from import_export.widgets import ForeignKeyWidget
 
@@ -32,6 +33,12 @@ class SplitEventResource(resources.ModelResource):
 class SplitParticipantResource(resources.ModelResource):
     class Meta:
         model = SplitParticipant
+
+    def get_queryset(self):
+        # Whoever settles for others must exist before the people they cover are restored
+        return SplitParticipant.objects.order_by(
+            F("covered_by").asc(nulls_first=True), "id"
+        )
 
 
 class SplitExpenseResource(resources.ModelResource):

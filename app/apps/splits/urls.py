@@ -51,6 +51,16 @@ urlpatterns = [
         name="split_participant_toggle_active",
     ),
     path(
+        "splits/<int:event_id>/participants/<int:participant_id>/rename/",
+        views.participant_rename,
+        name="split_participant_rename",
+    ),
+    path(
+        "splits/<int:event_id>/participants/<int:participant_id>/covered-by/",
+        views.participant_set_covered_by,
+        name="split_participant_set_covered_by",
+    ),
+    path(
         "splits/<int:event_id>/participants/<int:participant_id>/delete/",
         views.participant_delete,
         name="split_participant_delete",

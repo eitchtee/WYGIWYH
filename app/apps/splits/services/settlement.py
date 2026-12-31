@@ -24,6 +24,27 @@ class ParticipantBalance:
 
 
 @dataclass(frozen=True)
+class SettledBalance:
+    """Combined totals of someone who settles up and everyone they cover."""
+
+    participant: SplitParticipant
+    total_paid: Decimal
+    total_owed: Decimal
+    payments_sent: Decimal
+    payments_received: Decimal
+    net_balance: Decimal
+    member_balances: list[ParticipantBalance]  # the payer's own first
+
+    @property
+    def covered_balances(self) -> list[ParticipantBalance]:
+        return self.member_balances[1:]
+
+    @property
+    def covered_names(self) -> str:
+        return ", ".join(b.participant.name for b in self.covered_balances)
+
+
+@dataclass(frozen=True)
 class SettlementTransfer:
     from_participant: SplitParticipant
     to_participant: SplitParticipant
@@ -41,7 +62,11 @@ def calculate_event_balances(event: SplitEvent) -> list[ParticipantBalance]:
     unit = quantize_unit(event.currency.decimal_places)
     zero = Decimal("0").quantize(unit)
 
-    participants = list(event.participants.all().order_by("-is_active", "name", "id"))
+    participants = list(
+        event.participants.select_related("covered_by").order_by(
+            "-is_active", "name", "id"
+        )
+    )
     if not participants:
         return []
 
@@ -90,8 +115,35 @@ def calculate_event_balances(event: SplitEvent) -> list[ParticipantBalance]:
     return balances
 
 
+def roll_up_balances(balances: list[ParticipantBalance]) -> list[SettledBalance]:
+    """Combine each covered person's balance into the one of whoever settles for them."""
+    members = {
+        b.participant.id: [b] for b in balances if b.participant.covered_by_id is None
+    }
+    for b in balances:
+        payer_id = b.participant.covered_by_id
+        if payer_id in members:
+            members[payer_id].append(b)
+        elif payer_id is not None:
+            # Two edits at once can leave a chain; keep the money in the totals anyway
+            members[b.participant.id] = [b]
+
+    return [
+        SettledBalance(
+            participant=group[0].participant,
+            total_paid=sum(b.total_paid for b in group),
+            total_owed=sum(b.total_owed for b in group),
+            payments_sent=sum(b.payments_sent for b in group),
+            payments_received=sum(b.payments_received for b in group),
+            net_balance=sum(b.net_balance for b in group),
+            member_balances=group,
+        )
+        for group in members.values()
+    ]
+
+
 def simplify_debts(
-    balances: list[ParticipantBalance],
+    balances: list[ParticipantBalance] | list[SettledBalance],
     decimal_places: int = 2,
 ) -> list[SettlementTransfer]:
     """Find a minimal-roundtrip set of settlement transfers.
@@ -245,7 +297,8 @@ def simplify_debts(
 
 def get_event_settlement_summary(event: SplitEvent) -> dict:
     balances = calculate_event_balances(event)
-    transfers = simplify_debts(balances, decimal_places=event.currency.decimal_places)
+    settled_balances = roll_up_balances(balances)
+    transfers = simplify_debts(settled_balances, decimal_places=event.currency.decimal_places)
     total_spent = sum(
         (b.total_paid for b in balances),
         Decimal("0").quantize(quantize_unit(event.currency.decimal_places)),
@@ -253,6 +306,8 @@ def get_event_settlement_summary(event: SplitEvent) -> dict:
     return {
         "balances": balances,
         "balances_by_id": {b.participant.id: b for b in balances},
+        "settled_balances": settled_balances,
+        "settled_balances_by_id": {b.participant.id: b for b in settled_balances},
         "transfers": transfers,
         "total_spent": total_spent,
     }

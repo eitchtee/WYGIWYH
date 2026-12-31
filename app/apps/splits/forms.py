@@ -127,22 +127,28 @@ class AddWygiwyhParticipantForm(forms.Form):
         return f"{full} ({u.email})" if full else u.email
 
 
-class AddExternalParticipantForm(forms.Form):
+class ParticipantNameForm(forms.Form):
     name = forms.CharField(
         max_length=150,
         label=_("Name"),
         widget=forms.TextInput(attrs={"placeholder": _("e.g. Alex")}),
     )
 
-    def __init__(self, *args, event: SplitEvent, **kwargs):
+    def __init__(
+        self,
+        *args,
+        event: SplitEvent,
+        participant: SplitParticipant | None = None,
+        **kwargs,
+    ):
         super().__init__(*args, **kwargs)
-        self.event = event
+        self.others = event.participants.exclude(pk=participant and participant.pk)
 
     def clean_name(self):
         name = self.cleaned_data["name"].strip()
         if not name:
             raise ValidationError(_("Name cannot be empty."))
-        if self.event.participants.filter(name__iexact=name).exists():
+        if self.others.filter(name__iexact=name).exists():
             raise ValidationError(
                 _("A participant named '%(name)s' already exists in this event.")
                 % {"name": name}
