@@ -14,14 +14,14 @@
       title="{% translate 'Payment' %}"></c-components.fab_menu_button>
 </c-components.fab>
 
-<div class="container pb-20">
-  <div class="flex items-center gap-2 mb-1">
+<div class="container max-sm:px-0 pb-20">
+  <div class="flex items-center gap-1 sm:gap-2 mb-1">
     {% if not actor.is_external_portal %}
       <a href="{% url 'split_event_index' %}" hx-boost="true"
          class="btn btn-ghost btn-sm btn-square text-base-content/50 hover:text-base-content"
          aria-label="{% translate 'Split Expenses' %}"><i class="fa-solid fa-arrow-left"></i></a>
     {% endif %}
-    <h1 class="text-2xl font-bold truncate text-balance">{{ event.name }}</h1>
+    <h1 class="text-xl sm:text-2xl font-bold min-w-0 wrap-anywhere text-balance">{{ event.name }}</h1>
     {% if event.is_archived %}<span class="badge badge-warning badge-sm">{% translate 'Archived' %}</span>{% endif %}
     {% if actor.is_creator %}
       <button class="btn btn-ghost btn-sm btn-square text-base-content/40 hover:text-base-content"
@@ -64,7 +64,7 @@
   {# The one number people open this page for #}
   {% if my_balance %}
     <div class="card bg-base-100 card-border shadow mb-4">
-      <div class="card-body p-5 flex-row flex-wrap items-end justify-between gap-4">
+      <div class="card-body p-4 sm:p-5 flex-row flex-wrap items-end justify-between gap-4">
         <div class="min-w-0">
           {% if my_balance.participant.covered_by %}
           <div class="text-2xl font-bold text-balance">{% blocktranslate with name=my_balance.participant.covered_by.name %}Settled by {{ name }}{% endblocktranslate %}</div>
@@ -100,12 +100,12 @@
     <div class="flex flex-col gap-4">
       {% if transfers %}
       <div class="card bg-base-100 card-border shadow" data-export="settle">
-        <div class="px-5 pt-4 pb-1 font-semibold">{% translate 'Settle up' %}</div>
-          <ul class="px-5 pb-3 flex flex-col divide-y divide-base-content/10 text-sm">
+        <div class="px-4 sm:px-5 pt-4 pb-1 font-semibold">{% translate 'Settle up' %}</div>
+          <ul class="px-4 sm:px-5 pb-3 flex flex-col divide-y divide-base-content/10 text-sm">
             {% for item in transfers %}{% with t=item.transfer %}
               <li class="py-3 flex flex-col gap-2">
                 <div class="flex items-baseline justify-between gap-3">
-                  <span class="min-w-0">
+                  <span class="min-w-0 flex-1 wrap-anywhere">
                     <span class="font-medium" data-export-name="{{ t.from_participant.name }}">{% if t.from_participant.id == me_id %}{% translate 'You' %}{% else %}{{ t.from_participant.name }}{% endif %}</span>
                     <i class="fa-solid fa-arrow-right text-xs text-base-content/40 mx-1"></i>
                     <span class="font-medium" data-export-name="{{ t.to_participant.name }}">{% if t.to_participant.id == me_id %}{% translate 'You' %}{% else %}{{ t.to_participant.name }}{% endif %}</span>
@@ -144,12 +144,12 @@
       {% endif %}
 
       <div class="card bg-base-100 card-border shadow" data-export="balances">
-        <div class="px-5 pt-4 pb-1 font-semibold">{% translate 'Balances' %}</div>
-        <ul class="px-5 pb-3 flex flex-col divide-y divide-base-content/10 text-sm">
+        <div class="px-4 sm:px-5 pt-4 pb-1 font-semibold">{% translate 'Balances' %}</div>
+        <ul class="px-4 sm:px-5 pb-3 flex flex-col divide-y divide-base-content/10 text-sm">
           {% for row in balance_rows %}{% with b=row.balance %}
             <li class="py-2.5 {% if not b.participant.is_active %}opacity-50{% endif %}">
               <div class="flex items-baseline justify-between gap-3">
-                <span class="min-w-0 truncate">
+                <span class="min-w-0 flex-1 wrap-anywhere">
                   {{ b.participant.name }}
                   {% if b.participant.id == me_id %}<span class="badge badge-xs badge-primary align-middle" data-export-hide>{% translate 'you' %}</span>{% endif %}
                   {% if not b.participant.is_active %}<span class="badge badge-xs badge-ghost align-middle">{% translate 'inactive' %}</span>{% endif %}
@@ -175,7 +175,7 @@
                   {% for m in b.member_balances %}
                     <li>
                       <div class="flex items-baseline justify-between gap-3">
-                        <span class="min-w-0 truncate">
+                        <span class="min-w-0 flex-1 wrap-anywhere">
                           {{ m.participant.name }}
                           {% if m.participant.id == me_id and not forloop.first %}<span class="badge badge-xs badge-primary align-middle" data-export-hide>{% translate 'you' %}</span>{% endif %}
                           {% if not m.participant.is_active and not forloop.first %}<span class="badge badge-xs badge-ghost align-middle">{% translate 'inactive' %}</span>{% endif %}
@@ -198,9 +198,9 @@
 
     <div class="lg:col-span-2">
       <div class="card bg-base-100 card-border shadow">
-        <div class="px-5 pt-4 pb-1 font-semibold">{% translate 'Activity' %}</div>
+        <div class="px-4 sm:px-5 pt-4 pb-1 font-semibold">{% translate 'Activity' %}</div>
         {% if activity %}
-          <ul class="px-3 pb-2 flex flex-col">
+          <ul class="px-2 sm:px-3 pb-2 flex flex-col">
             {% for item in activity %}
               {% include 'splits/fragments/event/activity_item.html' %}
             {% endfor %}

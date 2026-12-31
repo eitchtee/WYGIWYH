@@ -151,13 +151,6 @@ def _build_event_context(request, actor: SplitActor) -> dict:
         )
         exp.can_sync = sync_id is not None and exp.paid_by_id == sync_id
         exp.user_tx_links = expense_links.get(exp.id, [])
-        # What this expense means for the viewer: > 0 lent, < 0 borrowed, None not involved
-        my_share = next((s.amount for s in exp.shares.all() if s.participant_id == me_id), None)
-        if exp.paid_by_id == me_id:
-            exp.my_delta = exp.amount - (my_share or 0)
-        else:
-            exp.my_delta = -my_share if my_share is not None else None
-        exp.my_delta_abs = abs(exp.my_delta) if exp.my_delta is not None else None
 
     for pay in payments:
         pay.is_payment = True
