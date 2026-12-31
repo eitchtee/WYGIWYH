@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 02:26+0000\n"
+"POT-Creation-Date: 2026-12-31 00:09+0000\n"
 "PO-Revision-Date: 2026-12-24 14:35+0000\n"
 "Last-Translator: Herculino Trotta <netotrotta@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translations.herculino.com/"
@@ -78,7 +78,7 @@ msgstr "Novo saldo"
 #: apps/accounts/forms.py:206 apps/dca/forms.py:84 apps/dca/forms.py:91
 #: apps/insights/forms.py:117 apps/insights/views.py:44 apps/rules/forms.py:185
 #: apps/rules/forms.py:202 apps/rules/models.py:106 apps/rules/models.py:373
-#: apps/splits/forms.py:360 apps/transactions/forms.py:145
+#: apps/splits/forms.py:366 apps/transactions/forms.py:145
 #: apps/transactions/forms.py:415 apps/transactions/forms.py:596
 #: apps/transactions/forms.py:693 apps/transactions/forms.py:700
 #: apps/transactions/forms.py:942 apps/transactions/forms.py:1219
@@ -92,7 +92,7 @@ msgstr "Categoria"
 #: apps/accounts/forms.py:213 apps/dca/forms.py:100 apps/dca/forms.py:108
 #: apps/export_app/forms.py:46 apps/export_app/forms.py:124
 #: apps/insights/views.py:57 apps/rules/forms.py:188 apps/rules/forms.py:199
-#: apps/rules/models.py:107 apps/rules/models.py:377 apps/splits/forms.py:368
+#: apps/rules/models.py:107 apps/rules/models.py:377 apps/splits/forms.py:374
 #: apps/transactions/filters.py:109 apps/transactions/filters.py:184
 #: apps/transactions/forms.py:153 apps/transactions/forms.py:423
 #: apps/transactions/forms.py:604 apps/transactions/forms.py:709
@@ -126,15 +126,15 @@ msgstr "Balancear contra"
 
 #: apps/accounts/forms.py:266 apps/currencies/forms.py:72
 #: apps/dca/models.py:169 apps/rules/forms.py:180 apps/rules/forms.py:194
-#: apps/rules/models.py:99 apps/rules/models.py:341 apps/splits/forms.py:387
-#: apps/splits/models.py:237 apps/splits/models.py:348
+#: apps/rules/models.py:99 apps/rules/models.py:341 apps/splits/forms.py:393
+#: apps/splits/models.py:266 apps/splits/models.py:377
 #: apps/transactions/forms.py:169 apps/transactions/forms.py:568
 #: apps/transactions/forms.py:738 apps/transactions/models.py:421
 #: templates/dca/fragments/strategy/details.html:49
 #: templates/exchange_rates/fragments/table.html:10
 #: templates/exchange_rates_services/fragments/table.html:11
-#: templates/splits/pages/event_report.html:87
-#: templates/splits/pages/event_report.html:120
+#: templates/splits/pages/event_report.html:89
+#: templates/splits/pages/event_report.html:122
 msgid "Date"
 msgstr "Data"
 
@@ -329,7 +329,7 @@ msgstr ""
 #: apps/accounts/models.py:196 apps/bank_sync/models.py:89
 #: apps/import_app/forms.py:50 apps/import_app/models.py:88
 #: apps/rules/forms.py:177 apps/rules/forms.py:191 apps/rules/models.py:96
-#: apps/rules/models.py:329 apps/splits/forms.py:353
+#: apps/rules/models.py:329 apps/splits/forms.py:359
 #: apps/transactions/forms.py:165 apps/transactions/forms.py:435
 #: apps/transactions/forms.py:563 apps/transactions/forms.py:927
 #: apps/transactions/forms.py:1204 apps/transactions/models.py:411
@@ -453,61 +453,62 @@ msgstr "Somente importações de transações podem usar uma conta."
 msgid "%(name)s is not part of this event."
 msgstr "%(name)s não faz parte deste evento."
 
-#: apps/api/serializers/splits.py:44
+#: apps/api/serializers/splits.py:44 apps/api/serializers/splits.py:143
+#: apps/splits/views.py:717
 #, python-format
 msgid "%(name)s is inactive."
 msgstr "%(name)s está inativo."
 
-#: apps/api/serializers/splits.py:90 apps/api/serializers/splits.py:232
-#: apps/api/serializers/splits.py:327
+#: apps/api/serializers/splits.py:99 apps/api/serializers/splits.py:258
+#: apps/api/serializers/splits.py:353
 msgid "Can't be changed."
 msgstr "Não pode ser alterado."
 
-#: apps/api/serializers/splits.py:93 apps/splits/views.py:637
+#: apps/api/serializers/splits.py:102 apps/splits/views.py:651
 msgid "The event creator cannot be deactivated."
 msgstr "O criador do evento não pode ser desativado."
 
-#: apps/api/serializers/splits.py:102
+#: apps/api/serializers/splits.py:111
 msgid "Already in this event."
 msgstr "Já está neste evento."
 
-#: apps/api/serializers/splits.py:106 apps/api/serializers/transactions.py:74
+#: apps/api/serializers/splits.py:115 apps/api/serializers/transactions.py:74
 #: apps/api/serializers/transactions.py:237
 #: apps/api/serializers/transactions.py:391 apps/dca/forms.py:298
 #: apps/transactions/models.py:1185
 msgid "This field is required."
 msgstr "Este campo é obrigatório."
 
-#: apps/api/serializers/splits.py:117 apps/splits/forms.py:147
+#: apps/api/serializers/splits.py:126 apps/splits/forms.py:153
 #, python-format
 msgid "A participant named '%(name)s' already exists in this event."
 msgstr "Já existe um participante chamado '%(name)s' neste evento."
 
-#: apps/api/serializers/splits.py:165 apps/splits/forms.py:77
+#: apps/api/serializers/splits.py:191 apps/splits/forms.py:77
 msgid "The currency can't be changed after expenses or payments are added."
 msgstr ""
 "A moeda não pode ser alterada depois que despesas ou pagamentos forem "
 "adicionados."
 
-#: apps/api/serializers/splits.py:251
+#: apps/api/serializers/splits.py:277
 msgid "Required unless split_type is EQUAL."
 msgstr "Obrigatório, a menos que split_type seja EQUAL."
 
-#: apps/api/serializers/splits.py:258
+#: apps/api/serializers/splits.py:284
 msgid "Required when changing split_type."
 msgstr "Obrigatório ao alterar split_type."
 
-#: apps/api/serializers/splits.py:277
+#: apps/api/serializers/splits.py:303
 #, python-format
 msgid "Participant %(id)s is not part of this event."
 msgstr "O participante %(id)s não faz parte deste evento."
 
-#: apps/api/serializers/splits.py:334 apps/splits/forms.py:300
-#: apps/splits/models.py:371
+#: apps/api/serializers/splits.py:360 apps/splits/forms.py:306
+#: apps/splits/models.py:400
 msgid "Sender and recipient must be different participants."
 msgstr "Remetente e destinatário devem ser participantes diferentes."
 
-#: apps/api/serializers/splits.py:339 apps/splits/forms.py:309
+#: apps/api/serializers/splits.py:365 apps/splits/forms.py:315
 msgid "You can only record payments you sent or received."
 msgstr "Você só pode registrar pagamentos que enviou ou recebeu."
 
@@ -542,11 +543,11 @@ msgstr "As contas De e Para devem ser diferentes."
 msgid "Only the event organizer can do this."
 msgstr "Somente o organizador do evento pode fazer isso."
 
-#: apps/api/views/splits.py:127
+#: apps/api/views/splits.py:139
 msgid "The organizer can't leave their own event."
 msgstr "O organizador não pode sair do próprio evento."
 
-#: apps/api/views/splits.py:158
+#: apps/api/views/splits.py:171
 #, python-format
 msgid ""
 "%(name)s has expenses or payments and can't be removed. Deactivate them "
@@ -555,7 +556,7 @@ msgstr ""
 "%(name)s tem despesas ou pagamentos e não pode ser removido. Desative-o em "
 "vez disso."
 
-#: apps/api/views/splits.py:170
+#: apps/api/views/splits.py:183
 msgid "Only the organizer, whoever added it, or whoever paid can change this."
 msgstr "Somente o organizador, quem adicionou ou quem pagou pode alterar isso."
 
@@ -955,8 +956,8 @@ msgid "Now"
 msgstr "Agora"
 
 #: apps/common/widgets/tom_select.py:14
-#: templates/splits/fragments/participants/manage.html:120
-#: templates/splits/fragments/participants/manage.html:121
+#: templates/splits/fragments/participants/manage.html:139
+#: templates/splits/fragments/participants/manage.html:140
 #: templates/transactions/widgets/sub_transaction_row.html:9
 msgid "Remove"
 msgstr "Remover"
@@ -1214,7 +1215,7 @@ msgstr "Conta de destino"
 #: apps/dca/forms.py:117 apps/dca/forms.py:125 apps/export_app/forms.py:40
 #: apps/export_app/forms.py:125 apps/insights/views.py:64
 #: apps/rules/forms.py:189 apps/rules/forms.py:200 apps/rules/models.py:108
-#: apps/rules/models.py:369 apps/splits/forms.py:376
+#: apps/rules/models.py:369 apps/splits/forms.py:382
 #: apps/transactions/filters.py:114 apps/transactions/filters.py:189
 #: apps/transactions/forms.py:161 apps/transactions/forms.py:431
 #: apps/transactions/forms.py:612 apps/transactions/forms.py:726
@@ -1272,7 +1273,7 @@ msgstr "Moeda de pagamento"
 
 #: apps/dca/models.py:26 apps/dca/models.py:192 apps/rules/forms.py:184
 #: apps/rules/forms.py:201 apps/rules/models.py:105 apps/rules/models.py:357
-#: apps/splits/forms.py:402 apps/splits/models.py:244 apps/splits/models.py:349
+#: apps/splits/forms.py:408 apps/splits/models.py:273 apps/splits/models.py:378
 #: apps/transactions/forms.py:590 apps/transactions/forms.py:754
 #: apps/transactions/models.py:435 apps/transactions/models.py:980
 #: apps/transactions/models.py:1256 apps/transactions/models.py:1673
@@ -1405,7 +1406,7 @@ msgid "DCA"
 msgstr "CMP"
 
 #: apps/export_app/forms.py:101 apps/export_app/forms.py:156
-#: apps/splits/apps.py:8 apps/splits/models.py:250
+#: apps/splits/apps.py:8 apps/splits/models.py:279
 #: templates/includes/sidebar.html:130
 #: templates/splits/fragments/event/content.html:22
 #: templates/splits/fragments/event/list.html:8
@@ -1461,19 +1462,19 @@ msgstr "Ações de atualizar ou criar transação"
 msgid "Split Events"
 msgstr "Eventos de divisão"
 
-#: apps/export_app/forms.py:154 apps/splits/models.py:122
+#: apps/export_app/forms.py:154 apps/splits/models.py:130
 msgid "Split Participants"
 msgstr "Participantes da divisão"
 
-#: apps/export_app/forms.py:158 apps/splits/models.py:301
+#: apps/export_app/forms.py:158 apps/splits/models.py:330
 msgid "Split Expense Shares"
 msgstr "Partes da despesa dividida"
 
-#: apps/export_app/forms.py:160 apps/splits/models.py:355
+#: apps/export_app/forms.py:160 apps/splits/models.py:384
 msgid "Split Payments"
 msgstr "Pagamentos de divisão"
 
-#: apps/export_app/forms.py:162 apps/splits/models.py:520
+#: apps/export_app/forms.py:162 apps/splits/models.py:549
 msgid "Split Transaction Links"
 msgstr "Vínculos de transação da divisão"
 
@@ -1751,7 +1752,7 @@ msgstr "Você pode adicionar ações à esta regra na próxima tela."
 msgid "Set field"
 msgstr "Definir campo"
 
-#: apps/rules/forms.py:81 apps/splits/models.py:332
+#: apps/rules/forms.py:81 apps/splits/models.py:361
 #: templates/cotton/transaction/item.html:125
 #: templates/insights/fragments/sankey.html:102
 msgid "To"
@@ -1804,8 +1805,8 @@ msgid "Reference Date"
 msgstr "Data de Referência"
 
 #: apps/rules/forms.py:182 apps/rules/forms.py:196 apps/rules/models.py:102
-#: apps/rules/models.py:349 apps/splits/forms.py:383 apps/splits/models.py:235
-#: apps/splits/models.py:282 apps/splits/models.py:346
+#: apps/rules/models.py:349 apps/splits/forms.py:389 apps/splits/models.py:264
+#: apps/splits/models.py:311 apps/splits/models.py:375
 #: apps/transactions/forms.py:75 apps/transactions/forms.py:581
 #: apps/transactions/models.py:428 apps/transactions/models.py:825
 #: apps/transactions/models.py:1239 apps/transactions/models.py:1666
@@ -1814,14 +1815,14 @@ msgstr "Data de Referência"
 #: templates/mini_tools/simulator.html:70
 #: templates/quick_transactions/fragments/list.html:15
 #: templates/recurring_transactions/fragments/table.html:20
-#: templates/splits/pages/event_report.html:89
-#: templates/splits/pages/event_report.html:122
+#: templates/splits/pages/event_report.html:91
+#: templates/splits/pages/event_report.html:124
 msgid "Amount"
 msgstr "Quantia"
 
 #: apps/rules/forms.py:183 apps/rules/forms.py:198 apps/rules/models.py:17
-#: apps/rules/models.py:104 apps/rules/models.py:353 apps/splits/forms.py:393
-#: apps/splits/models.py:25 apps/splits/models.py:230
+#: apps/rules/models.py:104 apps/rules/models.py:353 apps/splits/forms.py:399
+#: apps/splits/models.py:25 apps/splits/models.py:259
 #: apps/transactions/forms.py:585 apps/transactions/forms.py:745
 #: apps/transactions/models.py:433 apps/transactions/models.py:938
 #: apps/transactions/models.py:1242 apps/transactions/models.py:1671
@@ -1866,7 +1867,7 @@ msgid "Run"
 msgstr "Executar"
 
 #: apps/rules/forms.py:445 apps/rules/forms.py:480 apps/rules/forms.py:515
-#: apps/splits/forms.py:411 apps/splits/models.py:485
+#: apps/splits/forms.py:417 apps/splits/models.py:514
 #: apps/transactions/models.py:503 apps/transactions/models.py:798
 #: apps/transactions/models.py:858
 msgid "Transaction"
@@ -2026,97 +2027,97 @@ msgstr "Usuário do WYGIWYH"
 msgid "e.g. Alex"
 msgstr "ex.: Alex"
 
-#: apps/splits/forms.py:144
+#: apps/splits/forms.py:150
 msgid "Name cannot be empty."
 msgstr "O nome não pode ficar vazio."
 
-#: apps/splits/forms.py:156 apps/splits/forms.py:260 apps/splits/forms.py:317
+#: apps/splits/forms.py:162 apps/splits/forms.py:266 apps/splits/forms.py:323
 #: apps/transactions/forms.py:356 templates/cotton/transaction/item.html:186
 #: templates/transactions/fragments/attachments.html:4
 msgid "Attachments"
 msgstr "Anexos"
 
-#: apps/splits/forms.py:157
+#: apps/splits/forms.py:163
 msgid "Optional receipts or files."
 msgstr "Recibos ou arquivos opcionais."
 
-#: apps/splits/forms.py:197 apps/splits/forms.py:289
+#: apps/splits/forms.py:203 apps/splits/forms.py:295
 #, python-format
 msgid "Amount (%(code)s)"
 msgstr "Valor (%(code)s)"
 
-#: apps/splits/forms.py:244
+#: apps/splits/forms.py:250
 #, python-format
 msgid "Invalid split value for %(name)s."
 msgstr "Valor de divisão inválido para %(name)s."
 
-#: apps/splits/forms.py:261
+#: apps/splits/forms.py:267
 msgid "Optional proof of payment."
 msgstr "Comprovante de pagamento opcional."
 
-#: apps/splits/forms.py:340
+#: apps/splits/forms.py:346
 msgid "Create new WYGIWYH transaction"
 msgstr "Criar nova transação no WYGIWYH"
 
-#: apps/splits/forms.py:341
+#: apps/splits/forms.py:347
 msgid "Link existing WYGIWYH transaction"
 msgstr "Vincular transação existente do WYGIWYH"
 
-#: apps/splits/forms.py:347
+#: apps/splits/forms.py:353
 msgid "Action"
 msgstr "Ação"
 
-#: apps/splits/forms.py:398 templates/includes/transactions_bulk_actions.html:9
+#: apps/splits/forms.py:404 templates/includes/transactions_bulk_actions.html:9
 msgid "Mark as paid"
 msgstr "Marcar como pago"
 
-#: apps/splits/forms.py:414
+#: apps/splits/forms.py:420
 msgid "Type to search for a transaction to link"
 msgstr "Digite para buscar uma transação para vincular"
 
-#: apps/splits/forms.py:457
+#: apps/splits/forms.py:463
 msgid "Please select an account."
 msgstr "Selecione uma conta."
 
-#: apps/splits/forms.py:459
+#: apps/splits/forms.py:465
 msgid "Amount must be greater than zero."
 msgstr "O valor deve ser maior que zero."
 
-#: apps/splits/forms.py:467
+#: apps/splits/forms.py:473
 msgid "Please select a transaction to link."
 msgstr "Selecione uma transação para vincular."
 
-#: apps/splits/forms.py:472
+#: apps/splits/forms.py:478
 #, python-format
 msgid "Pick a %(type)s in %(currency)s."
 msgstr "Escolha uma %(type)s em %(currency)s."
 
-#: apps/splits/forms.py:484
+#: apps/splits/forms.py:490
 msgid "Who are you?"
 msgstr "Quem é você?"
 
-#: apps/splits/forms.py:489
+#: apps/splits/forms.py:495
 msgid "Username / nickname (optional)"
 msgstr "Nome de usuário / apelido (opcional)"
 
-#: apps/splits/forms.py:494 apps/users/forms.py:41 apps/users/forms.py:46
+#: apps/splits/forms.py:500 apps/users/forms.py:41 apps/users/forms.py:46
 #: templates/users/login.html:19
 msgid "Password"
 msgstr "Senha"
 
-#: apps/splits/forms.py:499
+#: apps/splits/forms.py:505
 msgid "Confirm password"
 msgstr "Confirmar senha"
 
-#: apps/splits/forms.py:521
+#: apps/splits/forms.py:527
 msgid "Incorrect password."
 msgstr "Senha incorreta."
 
-#: apps/splits/forms.py:525
+#: apps/splits/forms.py:531
 msgid "Password must be at least 4 characters long."
 msgstr "A senha deve ter pelo menos 4 caracteres."
 
-#: apps/splits/forms.py:528
+#: apps/splits/forms.py:534
 msgid "Passwords do not match."
 msgstr "As senhas não coincidem."
 
@@ -2142,8 +2143,8 @@ msgstr ""
 msgid "Split Event"
 msgstr "Evento de divisão"
 
-#: apps/splits/models.py:90 apps/splits/models.py:212 apps/splits/models.py:320
-#: apps/splits/models.py:398 apps/splits/models.py:473
+#: apps/splits/models.py:90 apps/splits/models.py:241 apps/splits/models.py:349
+#: apps/splits/models.py:427 apps/splits/models.py:502
 msgid "Event"
 msgstr "Evento"
 
@@ -2163,58 +2164,84 @@ msgstr "Hash da senha externa"
 msgid "Claimed at"
 msgstr "Reivindicado em"
 
-#: apps/splits/models.py:121
+#: apps/splits/models.py:124
+#, fuzzy
+#| msgid "Settle up"
+msgid "Settled by"
+msgstr "Acertar contas"
+
+#: apps/splits/models.py:129
 msgid "Split Participant"
 msgstr "Participante da divisão"
 
-#: apps/splits/models.py:193
+#: apps/splits/models.py:201
 msgid "An external participant cannot be linked to a WYGIWYH user."
 msgstr ""
 "Um participante externo não pode ser vinculado a um usuário do WYGIWYH."
 
-#: apps/splits/models.py:197
+#: apps/splits/models.py:205
 msgid "A non-external participant must be linked to a WYGIWYH user."
 msgstr ""
 "Um participante não externo deve ser vinculado a um usuário do WYGIWYH."
 
-#: apps/splits/models.py:203
+#: apps/splits/models.py:215
+msgid "Someone can't be settled by themselves."
+msgstr ""
+
+#: apps/splits/models.py:217
+#, fuzzy
+#| msgid "Sender must be a participant of this event."
+msgid "Whoever settles must be a participant of this event."
+msgstr "O remetente deve ser participante deste evento."
+
+#: apps/splits/models.py:219
+#, python-format
+msgid "%(name)s is already settled by someone else."
+msgstr ""
+
+#: apps/splits/models.py:223
+#, python-format
+msgid "%(name)s already settles for other people."
+msgstr ""
+
+#: apps/splits/models.py:232
 msgid "Equal"
 msgstr "Igual"
 
-#: apps/splits/models.py:204
+#: apps/splits/models.py:233
 msgid "Exact amounts"
 msgstr "Valores exatos"
 
-#: apps/splits/models.py:205
+#: apps/splits/models.py:234
 msgid "Percentages"
 msgstr "Porcentagens"
 
-#: apps/splits/models.py:206 apps/splits/models.py:296
+#: apps/splits/models.py:235 apps/splits/models.py:325
 msgid "Shares"
 msgstr "Cotas"
 
-#: apps/splits/models.py:220
+#: apps/splits/models.py:249
 msgid "Paid by"
 msgstr "Pago por"
 
-#: apps/splits/models.py:228 apps/splits/models.py:340
+#: apps/splits/models.py:257 apps/splits/models.py:369
 msgid "Created by"
 msgstr "Criado por"
 
-#: apps/splits/models.py:242
+#: apps/splits/models.py:271
 msgid "Split type"
 msgstr "Tipo de divisão"
 
-#: apps/splits/models.py:249
+#: apps/splits/models.py:278
 msgid "Split Expense"
 msgstr "Despesa dividida"
 
-#: apps/splits/models.py:261
+#: apps/splits/models.py:290
 msgid "Payer must be a participant of this event."
 msgstr "O pagador deve ser participante deste evento."
 
-#: apps/splits/models.py:270 apps/splits/models.py:406
-#: apps/splits/models.py:498 apps/transactions/models.py:406
+#: apps/splits/models.py:299 apps/splits/models.py:435
+#: apps/splits/models.py:527 apps/transactions/models.py:406
 #: apps/transactions/models.py:1218 apps/transactions/models.py:1639
 #: templates/calendar_view/fragments/list.html:46
 #: templates/calendar_view/fragments/list.html:48
@@ -2225,110 +2252,110 @@ msgstr "O pagador deve ser participante deste evento."
 #: templates/insights/fragments/overview/_results.html:13
 #: templates/mini_tools/simulator.html:65
 #: templates/splits/fragments/event/content.html:9
-#: templates/splits/pages/event_report.html:88
+#: templates/splits/pages/event_report.html:90
 msgid "Expense"
 msgstr "Despesa"
 
-#: apps/splits/models.py:276
+#: apps/splits/models.py:305
 msgid "Participant"
 msgstr "Participante"
 
-#: apps/splits/models.py:289 templates/insights/fragments/sankey.html:104
+#: apps/splits/models.py:318 templates/insights/fragments/sankey.html:104
 msgid "Percentage"
 msgstr "Porcentagem"
 
-#: apps/splits/models.py:300
+#: apps/splits/models.py:329
 msgid "Split Expense Share"
 msgstr "Parte da despesa dividida"
 
-#: apps/splits/models.py:326 templates/cotton/transaction/item.html:125
+#: apps/splits/models.py:355 templates/cotton/transaction/item.html:125
 #: templates/insights/fragments/sankey.html:101
 msgid "From"
 msgstr "De"
 
-#: apps/splits/models.py:354
+#: apps/splits/models.py:383
 msgid "Split Payment"
 msgstr "Pagamento de divisão"
 
-#: apps/splits/models.py:379
+#: apps/splits/models.py:408
 msgid "Sender must be a participant of this event."
 msgstr "O remetente deve ser participante deste evento."
 
-#: apps/splits/models.py:386
+#: apps/splits/models.py:415
 msgid "Recipient must be a participant of this event."
 msgstr "O destinatário deve ser participante deste evento."
 
-#: apps/splits/models.py:414 apps/splits/models.py:506
+#: apps/splits/models.py:443 apps/splits/models.py:535
 #: templates/splits/fragments/event/content.html:14
-#: templates/splits/pages/event_report.html:121
+#: templates/splits/pages/event_report.html:123
 msgid "Payment"
 msgstr "Pagamento"
 
-#: apps/splits/models.py:419 apps/transactions/models.py:863
+#: apps/splits/models.py:448 apps/transactions/models.py:863
 msgid "File"
 msgstr "Arquivo"
 
-#: apps/splits/models.py:421 apps/transactions/models.py:865
+#: apps/splits/models.py:450 apps/transactions/models.py:865
 msgid "Original Name"
 msgstr "Nome Original"
 
-#: apps/splits/models.py:423 apps/transactions/models.py:867
+#: apps/splits/models.py:452 apps/transactions/models.py:867
 msgid "Content Type"
 msgstr "Tipo de Conteúdo"
 
-#: apps/splits/models.py:425 apps/transactions/models.py:869
+#: apps/splits/models.py:454 apps/transactions/models.py:869
 msgid "Size"
 msgstr "Tamanho"
 
-#: apps/splits/models.py:432 apps/transactions/models.py:874
+#: apps/splits/models.py:461 apps/transactions/models.py:874
 msgid "Uploaded By"
 msgstr "Enviado por"
 
-#: apps/splits/models.py:437
+#: apps/splits/models.py:466
 msgid "Split Attachment"
 msgstr "Anexo de divisão"
 
-#: apps/splits/models.py:438
+#: apps/splits/models.py:467
 msgid "Split Attachments"
 msgstr "Anexos de divisão"
 
-#: apps/splits/models.py:449
+#: apps/splits/models.py:478
 msgid "An attachment must belong to either an expense or a payment."
 msgstr "Um anexo deve pertencer a uma despesa ou a um pagamento."
 
-#: apps/splits/models.py:463
+#: apps/splits/models.py:492
 msgid "Expense paid"
 msgstr "Despesa paga"
 
-#: apps/splits/models.py:464
+#: apps/splits/models.py:493
 msgid "Payment sent"
 msgstr "Pagamento enviado"
 
-#: apps/splits/models.py:465
+#: apps/splits/models.py:494
 msgid "Payment received"
 msgstr "Pagamento recebido"
 
-#: apps/splits/models.py:466
+#: apps/splits/models.py:495
 msgid "Planned payment to send"
 msgstr "Pagamento planejado a enviar"
 
-#: apps/splits/models.py:467
+#: apps/splits/models.py:496
 msgid "Planned payment to receive"
 msgstr "Pagamento planejado a receber"
 
-#: apps/splits/models.py:479 apps/users/models.py:582
+#: apps/splits/models.py:508 apps/users/models.py:582
 msgid "User"
 msgstr "Usuário"
 
-#: apps/splits/models.py:490
+#: apps/splits/models.py:519
 msgid "Kind"
 msgstr "Tipo"
 
-#: apps/splits/models.py:514
+#: apps/splits/models.py:543
 msgid "Counterparty"
 msgstr "Contraparte"
 
-#: apps/splits/models.py:519
+#: apps/splits/models.py:548
 msgid "Split Transaction Link"
 msgstr "Vínculo de transação da divisão"
 
@@ -2375,49 +2402,64 @@ msgstr "O total de cotas deve ser maior que zero."
 msgid "Unsupported split type: %(type)s"
 msgstr "Tipo de divisão não suportado: %(type)s"
 
-#: apps/splits/views.py:426
+#: apps/splits/views.py:430
 msgid "Split event created successfully"
 msgstr "Evento de divisão criado com sucesso"
 
-#: apps/splits/views.py:478
+#: apps/splits/views.py:482
 msgid "Event updated successfully"
 msgstr "Evento atualizado com sucesso"
 
-#: apps/splits/views.py:501
+#: apps/splits/views.py:505
 msgid "Event deleted successfully"
 msgstr "Evento apagado com sucesso"
 
-#: apps/splits/views.py:520
+#: apps/splits/views.py:524
 #, python-format
 msgid "You left %(name)s"
 msgstr "Você saiu de %(name)s"
 
-#: apps/splits/views.py:588
+#: apps/splits/views.py:602
 #, python-format
 msgid "Added %(name)s to the event"
 msgstr "%(name)s adicionado ao evento"
 
-#: apps/splits/views.py:616
+#: apps/splits/views.py:630
 #, python-format
 msgid "Added external participant %(name)s"
 msgstr "Participante externo %(name)s adicionado"
 
-#: apps/splits/views.py:643
+#: apps/splits/views.py:657
 #, python-format
 msgid "Reactivated %(name)s"
 msgstr "%(name)s reativado"
 
-#: apps/splits/views.py:648
+#: apps/splits/views.py:662
 #, python-format
 msgid "Deactivated %(name)s (contributions preserved)"
 msgstr "%(name)s desativado (contribuições preservadas)"
 
-#: apps/splits/views.py:671
+#: apps/splits/views.py:688
+msgid "Name updated"
+msgstr ""
+
+#: apps/splits/views.py:725
+#, python-format
+msgid "%(payer)s now settles up for %(name)s"
+msgstr ""
+
+#: apps/splits/views.py:731
+#, fuzzy, python-format
+#| msgid "%(name)s is not part of this event."
+msgid "%(name)s now settles up on their own"
+msgstr "%(name)s não faz parte deste evento."
+
+#: apps/splits/views.py:753
 #, python-format
 msgid "Removed %(name)s"
 msgstr "%(name)s removido"
 
-#: apps/splits/views.py:676
+#: apps/splits/views.py:758
 #, python-format
 msgid ""
 "%(name)s has existing contributions and cannot be deleted. Deactivate them "
@@ -2425,79 +2467,79 @@ msgid ""
 msgstr ""
 "%(name)s tem contribuições e não pode ser apagado. Desative-o em vez disso."
 
-#: apps/splits/views.py:700
+#: apps/splits/views.py:782
 #, python-format
 msgid "Password reset for %(name)s. They can set a new password on next login."
 msgstr ""
 "Senha de %(name)s redefinida. Uma nova senha poderá ser definida no próximo "
 "login."
 
-#: apps/splits/views.py:719
+#: apps/splits/views.py:801
 msgid ""
 "Share link regenerated. Existing external sessions have been signed out."
 msgstr ""
 "Link de compartilhamento gerado novamente. As sessões externas existentes "
 "foram encerradas."
 
-#: apps/splits/views.py:746
+#: apps/splits/views.py:828
 msgid "Expense added successfully"
 msgstr "Despesa adicionada com sucesso"
 
-#: apps/splits/views.py:789
+#: apps/splits/views.py:871
 msgid "Expense updated successfully"
 msgstr "Despesa atualizada com sucesso"
 
-#: apps/splits/views.py:810
+#: apps/splits/views.py:892
 msgid "Expense deleted successfully"
 msgstr "Despesa apagada com sucesso"
 
-#: apps/splits/views.py:841
+#: apps/splits/views.py:923
 msgid "Payment recorded successfully"
 msgstr "Pagamento registrado com sucesso"
 
-#: apps/splits/views.py:891
+#: apps/splits/views.py:973
 msgid "Payment updated successfully"
 msgstr "Pagamento atualizado com sucesso"
 
-#: apps/splits/views.py:922
+#: apps/splits/views.py:1004
 msgid "Payment deleted successfully"
 msgstr "Pagamento apagado com sucesso"
 
-#: apps/splits/views.py:954
+#: apps/splits/views.py:1036
 msgid "Attachment deleted"
 msgstr "Anexo apagado"
 
-#: apps/splits/views.py:1069
+#: apps/splits/views.py:1151
 msgid "Transaction created and linked"
 msgstr "Transação criada e vinculada"
 
-#: apps/splits/views.py:1082
+#: apps/splits/views.py:1164
 msgid "Transaction linked"
 msgstr "Transação vinculada"
 
-#: apps/splits/views.py:1138
+#: apps/splits/views.py:1220
 msgid "Add expense to my transactions"
 msgstr "Adicionar despesa às minhas transações"
 
-#: apps/splits/views.py:1157
+#: apps/splits/views.py:1239
 msgid "Add received payment to my transactions"
 msgstr "Adicionar pagamento recebido às minhas transações"
 
-#: apps/splits/views.py:1161
+#: apps/splits/views.py:1243
 msgid "Add sent payment to my transactions"
 msgstr "Adicionar pagamento enviado às minhas transações"
 
-#: apps/splits/views.py:1201
+#: apps/splits/views.py:1283
 #, python-format
 msgid "Expected payment from %(name)s"
 msgstr "Pagamento esperado de %(name)s"
 
-#: apps/splits/views.py:1206
+#: apps/splits/views.py:1288
 #, python-format
 msgid "Planned payment to %(name)s"
 msgstr "Pagamento planejado para %(name)s"
 
-#: apps/splits/views.py:1240
+#: apps/splits/views.py:1322
 msgid "Transaction unlinked"
 msgstr "Transação desvinculada"
 
@@ -3580,7 +3622,7 @@ msgstr "Apagar"
 #: templates/rules/fragments/transaction_rule/view.html:96
 #: templates/splits/fragments/attachments_existing.html:17
 #: templates/splits/fragments/event/activity_item.html:103
-#: templates/splits/fragments/participants/manage.html:125
+#: templates/splits/fragments/participants/manage.html:144
 #: templates/tags/fragments/table.html:55
 msgid "Are you sure?"
 msgstr "Tem certeza?"
@@ -3606,7 +3648,7 @@ msgstr "Tem certeza?"
 #: templates/rules/fragments/transaction_rule/view.html:97
 #: templates/splits/fragments/attachments_existing.html:18
 #: templates/splits/fragments/event/activity_item.html:104
-#: templates/splits/fragments/participants/manage.html:126
+#: templates/splits/fragments/participants/manage.html:145
 #: templates/tags/fragments/table.html:56
 msgid "You won't be able to revert this!"
 msgstr "Você não será capaz de reverter isso!"
@@ -3636,7 +3678,7 @@ msgstr "Você não será capaz de reverter isso!"
 #: templates/splits/fragments/attachments_existing.html:19
 #: templates/splits/fragments/event/activity_item.html:105
 #: templates/splits/fragments/event/edit.html:19
-#: templates/splits/fragments/participants/manage.html:127
+#: templates/splits/fragments/participants/manage.html:146
 #: templates/tags/fragments/table.html:57
 #: templates/transactions/fragments/attachments.html:22
 #: templates/users/fragments/api_tokens.html:101
@@ -5160,7 +5202,7 @@ msgid "projected"
 msgstr "previsto"
 
 #: templates/monthly_overview/fragments/monthly_summary.html:105
-#: templates/splits/pages/event_report.html:83
+#: templates/splits/pages/event_report.html:85
 msgid "Expenses"
 msgstr "Despesas"
 
@@ -5337,8 +5379,8 @@ msgid "View"
 msgstr "Visualizar"
 
 #: templates/rules/fragments/list.html:95
-#: templates/splits/fragments/participants/manage.html:103
-#: templates/splits/fragments/participants/manage.html:104
+#: templates/splits/fragments/participants/manage.html:122
+#: templates/splits/fragments/participants/manage.html:123
 msgid "Deactivate"
 msgstr "Desativar"
 
@@ -5618,8 +5660,8 @@ msgid "settled"
 msgstr "quitado"
 
 #: templates/splits/fragments/event/activity_item.html:60
-#: templates/splits/fragments/event/content.html:100
-#: templates/splits/fragments/event/content.html:102
+#: templates/splits/fragments/event/content.html:109
+#: templates/splits/fragments/event/content.html:111
 msgid "You"
 msgstr "Você"
 
@@ -5629,7 +5671,7 @@ msgid "Split by %(mode)s"
 msgstr "Dividido por %(mode)s"
 
 #: templates/splits/fragments/event/activity_item.html:90
-#: templates/splits/fragments/event/content.html:123
+#: templates/splits/fragments/event/content.html:132
 msgid "Add to my transactions"
 msgstr "Adicionar às minhas transações"
 
@@ -5669,7 +5711,7 @@ msgstr "Sair"
 
 #: templates/splits/fragments/event/content.html:52
 #: templates/splits/fragments/event/content.html:59
-#: templates/splits/fragments/event/list.html:63
+#: templates/splits/fragments/event/list.html:76
 #: templates/splits/pages/event_report.html:30
 #, python-format
 msgid "%(counter)s person"
@@ -5678,77 +5720,99 @@ msgstr[0] "%(counter)s pessoa"
 msgstr[1] "%(counter)s pessoas"
 
 #: templates/splits/fragments/event/content.html:60
-#: templates/splits/fragments/event/content.html:83
+#: templates/splits/fragments/event/content.html:92
 #: templates/splits/pages/event_report.html:31
 msgid "Group total"
 msgstr "Total do grupo"
 
 #: templates/splits/fragments/event/content.html:70
+#: templates/splits/fragments/event/list.html:58
+#: templates/splits/fragments/participants/manage.html:99
+#, fuzzy, python-format
+#| msgid "Paid by %(name)s"
+msgid "Settled by %(name)s"
+msgstr "Pago por %(name)s"
+
+#: templates/splits/fragments/event/content.html:72
+#: templates/splits/fragments/event/content.html:170
+#: templates/splits/fragments/event/content.html:186
+msgid "paid"
+msgstr "pago"
+
+#: templates/splits/fragments/event/content.html:73
+#: templates/splits/fragments/event/content.html:171
+#: templates/splits/fragments/event/content.html:187
+msgid "share"
+msgstr "parte"
+
+#: templates/splits/fragments/event/content.html:76
 msgid "You are settled up"
 msgstr "Suas contas estão acertadas"
 
-#: templates/splits/fragments/event/content.html:70
+#: templates/splits/fragments/event/content.html:76
 msgid "Everyone is settled up"
 msgstr "Todos estão quites"
 
-#: templates/splits/fragments/event/content.html:73
+#: templates/splits/fragments/event/content.html:79
 msgid "You are owed"
 msgstr "Devem a você"
 
-#: templates/splits/fragments/event/content.html:73
+#: templates/splits/fragments/event/content.html:79
 msgid "You owe"
 msgstr "Você deve"
 
-#: templates/splits/fragments/event/content.html:94
+#: templates/splits/fragments/event/content.html:88
+#: templates/splits/fragments/event/list.html:68
+#, fuzzy, python-format
+#| msgid "In %(name)s"
+msgid "Includes %(names)s"
+msgstr "Em %(name)s"
+
+#: templates/splits/fragments/event/content.html:103
 #: templates/splits/fragments/event/share_menu.html:23
 #: templates/splits/pages/event_report.html:37
 msgid "Settle up"
 msgstr "Acertar contas"
 
-#: templates/splits/fragments/event/content.html:117
+#: templates/splits/fragments/event/content.html:126
 msgid "Record as paid"
 msgstr "Registrar como pago"
 
-#: templates/splits/fragments/event/content.html:122
+#: templates/splits/fragments/event/content.html:131
 msgid "Add as planned expense in my transactions"
 msgstr "Adicionar como despesa planejada nas minhas transações"
 
-#: templates/splits/fragments/event/content.html:122
+#: templates/splits/fragments/event/content.html:131
 msgid "Add as expected income in my transactions"
 msgstr "Adicionar como receita esperada nas minhas transações"
 
-#: templates/splits/fragments/event/content.html:138
+#: templates/splits/fragments/event/content.html:147
 #: templates/splits/fragments/event/share_menu.html:30
 #: templates/splits/pages/event_report.html:55
 msgid "Balances"
 msgstr "Saldos"
 
-#: templates/splits/fragments/event/content.html:145
+#: templates/splits/fragments/event/content.html:154
+#: templates/splits/fragments/event/content.html:180
 msgid "you"
 msgstr "você"
 
-#: templates/splits/fragments/event/content.html:146
+#: templates/splits/fragments/event/content.html:155
+#: templates/splits/fragments/event/content.html:181
 #: templates/splits/pages/event_report.html:70
+#: templates/splits/pages/event_report.html:75
 msgid "inactive"
 msgstr "inativo"
 
-#: templates/splits/fragments/event/content.html:161
-msgid "paid"
-msgstr "pago"
-
-#: templates/splits/fragments/event/content.html:162
-msgid "share"
-msgstr "parte"
-
-#: templates/splits/fragments/event/content.html:172
+#: templates/splits/fragments/event/content.html:201
 msgid "Activity"
 msgstr "Atividade"
 
-#: templates/splits/fragments/event/content.html:181
+#: templates/splits/fragments/event/content.html:210
 msgid "Nothing here yet"
 msgstr "Nada aqui ainda"
 
-#: templates/splits/fragments/event/content.html:182
+#: templates/splits/fragments/event/content.html:211
 msgid "Add the first expense with the + button"
 msgstr "Adicione a primeira despesa com o botão +"
 
@@ -5788,12 +5852,18 @@ msgstr "Crie um para uma viagem, um apartamento compartilhado ou um jantar"
 msgid "Total spent"
 msgstr "Total gasto"
 
-#: templates/splits/fragments/event/list.html:51
+#: templates/splits/fragments/event/list.html:52
+#, fuzzy
+#| msgid "share"
+msgid "Your share"
+msgstr "parte"
+
+#: templates/splits/fragments/event/list.html:60
 msgid "Your balance"
 msgstr "Seu saldo"
 
-#: templates/splits/fragments/event/list.html:64
-#: templates/splits/fragments/participants/manage.html:74
+#: templates/splits/fragments/event/list.html:77
+#: templates/splits/fragments/participants/manage.html:80
 msgid "Organizer"
 msgstr "Organizador"
 
@@ -5897,41 +5967,63 @@ msgstr "Adicionar usuário"
 msgid "Participants"
 msgstr "Participantes"
 
-#: templates/splits/fragments/participants/manage.html:77
+#: templates/splits/fragments/participants/manage.html:74
+#, fuzzy, python-format
+#| msgid "Removed %(name)s"
+msgid "Rename %(name)s"
+msgstr "%(name)s removido"
+
+#: templates/splits/fragments/participants/manage.html:83
 msgid "Password set"
 msgstr "Senha definida"
 
-#: templates/splits/fragments/participants/manage.html:79
+#: templates/splits/fragments/participants/manage.html:85
 msgid "Never signed in"
 msgstr "Nunca entrou"
 
-#: templates/splits/fragments/participants/manage.html:82
+#: templates/splits/fragments/participants/manage.html:88
 msgid "Inactive"
 msgstr "Inativo"
 
-#: templates/splits/fragments/participants/manage.html:88
-#: templates/splits/fragments/participants/manage.html:89
+#: templates/splits/fragments/participants/manage.html:91
+#, fuzzy, python-format
+#| msgid "Expected payment from %(name)s"
+msgid "Settles up for %(names)s"
+msgstr "Pagamento esperado de %(name)s"
+
+#: templates/splits/fragments/participants/manage.html:94
+#, fuzzy, python-format
+#| msgid "You left %(name)s"
+msgid "Who settles up for %(name)s"
+msgstr "Você saiu de %(name)s"
+
+#: templates/splits/fragments/participants/manage.html:97
+msgid "Settles up on their own"
+msgstr ""
+
+#: templates/splits/fragments/participants/manage.html:107
+#: templates/splits/fragments/participants/manage.html:108
 msgid "Reset password"
 msgstr "Redefinir senha"
 
-#: templates/splits/fragments/participants/manage.html:93
+#: templates/splits/fragments/participants/manage.html:112
 msgid "Reset password?"
 msgstr "Redefinir senha?"
 
-#: templates/splits/fragments/participants/manage.html:94
+#: templates/splits/fragments/participants/manage.html:113
 msgid "They will choose a new one the next time they sign in."
 msgstr "Uma nova senha será escolhida no próximo login."
 
-#: templates/splits/fragments/participants/manage.html:95
+#: templates/splits/fragments/participants/manage.html:114
 msgid "Reset"
 msgstr "Redefinir"
 
-#: templates/splits/fragments/participants/manage.html:111
-#: templates/splits/fragments/participants/manage.html:112
+#: templates/splits/fragments/participants/manage.html:130
+#: templates/splits/fragments/participants/manage.html:131
 msgid "Reactivate"
 msgstr "Reativar"
 
-#: templates/splits/fragments/participants/manage.html:138
+#: templates/splits/fragments/participants/manage.html:157
 msgid "People with expenses or payments can't be removed, only deactivated."
 msgstr ""
 "Pessoas com despesas ou pagamentos não podem ser removidas, apenas "
@@ -6015,20 +6107,20 @@ msgstr "Enviado"
 msgid "Received"
 msgstr "Recebido"
 
-#: templates/splits/pages/event_report.html:99
+#: templates/splits/pages/event_report.html:101
 #, python-format
 msgid "Paid by %(name)s"
 msgstr "Pago por %(name)s"
 
-#: templates/splits/pages/event_report.html:110
+#: templates/splits/pages/event_report.html:112
 msgid "No expenses."
 msgstr "Nenhuma despesa."
 
-#: templates/splits/pages/event_report.html:116
+#: templates/splits/pages/event_report.html:118
 msgid "Payments"
 msgstr "Pagamentos"
 
-#: templates/splits/pages/event_report.html:136
+#: templates/splits/pages/event_report.html:138
 msgid "No payments."
 msgstr "Nenhum pagamento."
 
