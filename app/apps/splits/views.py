@@ -2,7 +2,7 @@ from decimal import Decimal, InvalidOperation
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction as db_transaction
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -24,9 +24,9 @@ from apps.splits.auth import (
     set_external_session,
 )
 from apps.splits.forms import (
-    AddExternalParticipantForm,
     AddWygiwyhParticipantForm,
     ExternalAuthForm,
+    ParticipantNameForm,
     SplitEventForm,
     SplitExpenseForm,
     SplitPaymentForm,
@@ -86,6 +86,15 @@ def _portal_urls(actor: SplitActor) -> dict:
         "url_kwarg_key": "event_id",
         "url_kwarg_val": event.id,
     }
+
+
+def _viewer_balance(summary: dict, participant: SplitParticipant | None):
+    """Combined balance for someone who settles up; their own for someone covered."""
+    if not participant:
+        return None
+    return summary["settled_balances_by_id"].get(participant.id) or summary[
+        "balances_by_id"
+    ].get(participant.id)
 
 
 def _build_event_context(request, actor: SplitActor) -> dict:
@@ -166,14 +175,14 @@ def _build_event_context(request, actor: SplitActor) -> dict:
         [*expenses, *payments], key=lambda i: (i.date, i.created_at), reverse=True
     )
 
-    # Diverging bar per person, scaled to the largest balance
-    max_abs = max((abs(b.net_balance) for b in summary["balances"]), default=0)
+    # Diverging bar per person who settles up, scaled to the largest balance
+    max_abs = max((abs(b.net_balance) for b in summary["settled_balances"]), default=0)
     balance_rows = [
         {
             "balance": b,
             "bar": int(abs(b.net_balance) * 50 / max_abs) if max_abs else 0,
         }
-        for b in summary["balances"]
+        for b in summary["settled_balances"]
     ]
 
     enriched_transfers = []
@@ -202,11 +211,7 @@ def _build_event_context(request, actor: SplitActor) -> dict:
             }
         )
 
-    my_balance = (
-        summary["balances_by_id"].get(actor.participant.id)
-        if actor.participant
-        else None
-    )
+    my_balance = _viewer_balance(summary, actor.participant)
 
     share_url = request.build_absolute_uri(
         reverse("split_external_auth", kwargs={"share_token": event.share_token})
@@ -383,12 +388,11 @@ def event_list(request):
     for event in events_qs:
         summary = get_event_settlement_summary(event)
         me = event.get_wygiwyh_participant(request.user)
-        my_bal = summary["balances_by_id"].get(me.id) if me else None
         event_cards.append(
             {
                 "event": event,
                 "total_spent": summary["total_spent"],
-                "my_balance": my_bal,
+                "my_balance": _viewer_balance(summary, me),
                 "participant_count": sum(
                     1 for p in event.participants.all() if p.is_active
                 ),
@@ -535,6 +539,16 @@ def _render_participants_manage(request, actor: SplitActor, wygiwyh_form=None, e
     for p in participants:
         p.has_contribs = p.has_contributions()
         p.deletable = p.can_be_deleted()
+        p.covered_names = ", ".join(
+            o.name for o in participants if o.covered_by_id == p.id
+        )
+        # The current one stays listed even if they were deactivated since
+        p.payer_options = [
+            o
+            for o in participants
+            if o.id == p.covered_by_id
+            or (o.is_active and o.covered_by_id is None and o.id != p.id)
+        ]
 
     share_url = request.build_absolute_uri(
         reverse("split_external_auth", kwargs={"share_token": event.share_token})
@@ -546,7 +560,7 @@ def _render_participants_manage(request, actor: SplitActor, wygiwyh_form=None, e
             "event": event,
             "participants": participants,
             "wygiwyh_form": wygiwyh_form or AddWygiwyhParticipantForm(event=event),
-            "external_form": external_form or AddExternalParticipantForm(event=event),
+            "external_form": external_form or ParticipantNameForm(event=event),
             "share_url": share_url,
         },
     )
@@ -601,7 +615,7 @@ def participant_add_external(request, event_id):
     if not actor.is_creator:
         raise PermissionDenied
 
-    form = AddExternalParticipantForm(request.POST, event=actor.event)
+    form = ParticipantNameForm(request.POST, event=actor.event)
     if form.is_valid():
         name = form.cleaned_data["name"]
         SplitParticipant.objects.create(
@@ -647,6 +661,74 @@ def participant_toggle_active(request, event_id, participant_id):
                 request,
                 _("Deactivated %(name)s (contributions preserved)")
                 % {"name": participant.name},
+            )
+
+    resp = _render_participants_manage(request, actor)
+    resp["HX-Trigger"] = "updated, toasts"
+    return resp
+
+
+@only_htmx
+@login_required
+@require_http_methods(["POST"])
+def participant_rename(request, event_id, participant_id):
+    actor = get_wygiwyh_actor(request, event_id)
+    if not actor.is_creator:
+        raise PermissionDenied
+
+    participant = get_object_or_404(
+        SplitParticipant, id=participant_id, event=actor.event
+    )
+    form = ParticipantNameForm(
+        request.POST, event=actor.event, participant=participant
+    )
+    if form.is_valid():
+        participant.name = form.cleaned_data["name"]
+        participant.save(update_fields=["name"])
+        messages.success(request, _("Name updated"))
+    else:
+        messages.error(request, form.errors["name"][0])
+
+    resp = _render_participants_manage(request, actor)
+    resp["HX-Trigger"] = "updated, toasts"
+    return resp
+
+
+@only_htmx
+@login_required
+@require_http_methods(["POST"])
+def participant_set_covered_by(request, event_id, participant_id):
+    actor = get_wygiwyh_actor(request, event_id)
+    if not actor.is_creator:
+        raise PermissionDenied
+
+    participants = {str(p.id): p for p in actor.event.participants.all()}
+    participant = participants.get(str(participant_id))
+    payer_id = request.POST.get("covered_by", "")
+    payer = participants.get(payer_id)
+    if not participant or (payer_id and not payer):
+        raise Http404
+
+    is_new = payer and payer.id != participant.covered_by_id
+    participant.covered_by = payer
+    try:
+        participant.clean_covered_by()
+        if is_new and not payer.is_active:
+            raise ValidationError(_("%(name)s is inactive.") % {"name": payer.name})
+    except ValidationError as e:
+        messages.error(request, e.messages[0])
+    else:
+        participant.save(update_fields=["covered_by"])
+        if payer:
+            messages.success(
+                request,
+                _("%(payer)s now settles up for %(name)s")
+                % {"payer": payer.name, "name": participant.name},
+            )
+        else:
+            messages.success(
+                request,
+                _("%(name)s now settles up on their own") % {"name": participant.name},
             )
 
     resp = _render_participants_manage(request, actor)

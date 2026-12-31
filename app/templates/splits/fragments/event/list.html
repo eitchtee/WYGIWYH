@@ -48,6 +48,15 @@
               </div>
               {% if card.my_balance %}
                 <div class="text-right">
+                  {% if card.my_balance.participant.covered_by %}
+                  <div class="text-sm text-base-content/60">{% translate 'Your share' %}</div>
+                  <c-amount.display
+                      :amount="card.my_balance.total_owed"
+                      :prefix="card.event.currency.prefix"
+                      :suffix="card.event.currency.suffix"
+                      :decimal_places="card.event.currency.decimal_places"></c-amount.display>
+                  <div class="text-xs text-base-content/60">{% blocktranslate with name=card.my_balance.participant.covered_by.name %}Settled by {{ name }}{% endblocktranslate %}</div>
+                  {% else %}
                   <div class="text-sm text-base-content/60">{% translate 'Your balance' %}</div>
                   <c-amount.display
                       :amount="card.my_balance.net_balance"
@@ -55,6 +64,10 @@
                       :suffix="card.event.currency.suffix"
                       :decimal_places="card.event.currency.decimal_places"
                       color="auto"></c-amount.display>
+                  {% if card.my_balance.covered_balances %}
+                  <div class="text-xs text-base-content/60">{% blocktranslate with names=card.my_balance.covered_names %}Includes {{ names }}{% endblocktranslate %}</div>
+                  {% endif %}
+                  {% endif %}
                 </div>
               {% endif %}
             </div>

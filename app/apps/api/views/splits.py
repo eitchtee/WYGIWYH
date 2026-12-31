@@ -33,6 +33,19 @@ def _require_organizer(event, user):
         raise PermissionDenied(_("Only the event organizer can do this."))
 
 
+def _balance_data(b):
+    return {
+        "participant": b.participant.id,
+        "name": b.participant.name,
+        "is_active": b.participant.is_active,
+        "paid": b.total_paid,
+        "share": b.total_owed,
+        "sent": b.payments_sent,
+        "received": b.payments_received,
+        "balance": b.net_balance,
+    }
+
+
 class SplitEventViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
     """Shared-expense events (trips, flats, dinners) you organize or take part in.
 
@@ -68,7 +81,8 @@ class SplitEventViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
     @extend_schema(
         summary="Balances and how to settle up",
         description=(
-            "Each person's totals and net balance, and the fewest payments that settle "
+            "Each person's totals and net balance, the combined balances of the people who "
+            "settle up for others (`covered_by`), and the fewest payments that settle "
             "everyone up. Amounts are in the event's currency."
         ),
         responses=SplitSummarySerializer,
@@ -83,17 +97,15 @@ class SplitEventViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
                     "currency": event.currency.code,
                     "total_spent": summary["total_spent"],
                     "balances": [
-                        {
-                            "participant": b.participant.id,
-                            "name": b.participant.name,
-                            "is_active": b.participant.is_active,
-                            "paid": b.total_paid,
-                            "share": b.total_owed,
-                            "sent": b.payments_sent,
-                            "received": b.payments_received,
-                            "balance": b.net_balance,
-                        }
+                        {**_balance_data(b), "covered_by": b.participant.covered_by_id}
                         for b in summary["balances"]
+                    ],
+                    "settled_balances": [
+                        {
+                            **_balance_data(b),
+                            "covers": [m.participant.id for m in b.covered_balances],
+                        }
+                        for b in summary["settled_balances"]
                     ],
                     "settle_up": [
                         {
@@ -133,7 +145,8 @@ class SplitParticipantViewSet(SplitsQuerysetMixin, viewsets.ModelViewSet):
     """People in an event: WYGIWYH users (`user` set) or people without an account.
 
     Only the organizer can add, rename, deactivate (`is_active: false`) or remove
-    people. Someone with expenses or payments can't be removed, only deactivated."""
+    people, or set who settles up for them (`covered_by`). Someone with expenses or
+    payments can't be removed, only deactivated."""
 
     serializer_class = SplitParticipantSerializer
     filterset_fields = {"event": ["exact"], "is_active": ["exact"], "is_external": ["exact"]}

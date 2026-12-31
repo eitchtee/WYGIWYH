@@ -69,7 +69,13 @@
     {% for p in participants %}
       <li class="list-row items-center {% if not p.is_active %}opacity-60{% endif %}">
         <div class="list-col-grow min-w-0">
-          <div class="truncate">{{ p.display_name }}</div>
+          <input type="text" name="name" value="{{ p.name }}" maxlength="150" required
+                 class="input input-sm w-full" autocomplete="off"
+                 aria-label="{% blocktranslate with name=p.name %}Rename {{ name }}{% endblocktranslate %}"
+                 hx-post="{% url 'split_participant_rename' event_id=event.id participant_id=p.id %}"
+                 hx-trigger="change" hx-target="#generic-offcanvas"
+                 onkeydown="if (event.key === 'Enter' && !event.isComposing) this.blur()" />
+          {% if p.external_username %}<div class="text-xs text-base-content/60 truncate mt-1">@{{ p.external_username }}</div>{% endif %}
           <div class="flex flex-wrap gap-1 mt-1">
             {% if p.is_creator %}<span class="badge badge-xs badge-primary">{% translate 'Organizer' %}</span>{% endif %}
             {% if p.is_external %}
@@ -81,6 +87,19 @@
             {% endif %}
             {% if not p.is_active %}<span class="badge badge-xs badge-warning">{% translate 'Inactive' %}</span>{% endif %}
           </div>
+          {% if p.covered_names %}
+            <div class="text-xs text-base-content/60 mt-1">{% blocktranslate with names=p.covered_names %}Settles up for {{ names }}{% endblocktranslate %}</div>
+          {% elif p.payer_options %}
+            <select name="covered_by" class="select select-sm w-full mt-2"
+                    aria-label="{% blocktranslate with name=p.name %}Who settles up for {{ name }}{% endblocktranslate %}"
+                    hx-post="{% url 'split_participant_set_covered_by' event_id=event.id participant_id=p.id %}"
+                    hx-target="#generic-offcanvas">
+              <option value="">{% translate 'Settles up on their own' %}</option>
+              {% for o in p.payer_options %}
+                <option value="{{ o.id }}" {% if o.id == p.covered_by_id %}selected{% endif %}>{% blocktranslate with name=o.name %}Settled by {{ name }}{% endblocktranslate %}</option>
+              {% endfor %}
+            </select>
+          {% endif %}
         </div>
         <div class="join">
           {% if p.is_external and p.is_claimed %}

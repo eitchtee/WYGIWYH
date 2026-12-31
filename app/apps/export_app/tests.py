@@ -264,6 +264,8 @@ class SplitBackupTests(TestCase):
             event=event, name="Charlie", is_external=True
         )
         charlie.set_external_password("secret", username="chaz")
+        # Created and sorted before the person who settles for them
+        SplitParticipant.objects.filter(name="Admin").update(covered_by=charlie)
 
         expense = SplitExpense.objects.create(
             event=event, paid_by=bob_p, created_by_participant=charlie,
@@ -302,7 +304,7 @@ class SplitBackupTests(TestCase):
             )),
             sorted(SplitParticipant.objects.values_list(
                 "name", "user__email", "is_external", "is_active",
-                "external_username", "external_password_hash",
+                "external_username", "external_password_hash", "covered_by__name",
             )),
             sorted(SplitExpense.objects.values_list(
                 "description", "paid_by__name", "created_by_participant__name",

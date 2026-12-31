@@ -63,6 +63,14 @@ class SplitParticipantSerializer(serializers.ModelSerializer):
         help_text="For people without an account: whether they set a password through the share link.",
     )
     is_creator = serializers.BooleanField(read_only=True)
+    covered_by = EventParticipantField(
+        required=False,
+        allow_null=True,
+        help_text=(
+            "Participant who settles up for this person, or null if they settle up themselves. "
+            "Can't be someone who is covered too."
+        ),
+    )
 
     class Meta:
         model = SplitParticipant
@@ -75,6 +83,7 @@ class SplitParticipantSerializer(serializers.ModelSerializer):
             "is_active",
             "is_claimed",
             "is_creator",
+            "covered_by",
             "created_at",
         ]
         read_only_fields = ["is_external", "created_at"]
@@ -84,7 +93,7 @@ class SplitParticipantSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if self.instance:
-            # Who a participant is can't change; only name and is_active
+            # Who a participant is can't change; only name, is_active and covered_by
             for field in ("event", "user"):
                 if field in attrs and attrs[field] != getattr(self.instance, field):
                     raise serializers.ValidationError({field: _("Can't be changed.")})
@@ -115,6 +124,23 @@ class SplitParticipantSerializer(serializers.ModelSerializer):
             if clash.exists():
                 raise serializers.ValidationError(
                     {"name": _("A participant named '%(name)s' already exists in this event.") % {"name": name}}
+                )
+
+        payer = attrs.get("covered_by")
+        if payer:
+            try:
+                SplitParticipant(
+                    pk=self.instance.pk if self.instance else None,
+                    event=event,
+                    name=name or self.instance.name,
+                    covered_by=payer,
+                ).clean_covered_by()
+            except DjangoValidationError as e:
+                raise serializers.ValidationError(e.message_dict)
+            is_new = not self.instance or payer.id != self.instance.covered_by_id
+            if is_new and not payer.is_active:
+                raise serializers.ValidationError(
+                    {"covered_by": _("%(name)s is inactive.") % {"name": payer.name}}
                 )
         return attrs
 
@@ -359,6 +385,17 @@ class SplitBalanceSerializer(serializers.Serializer):
     balance = serializers.DecimalField(
         max_digits=20, decimal_places=6, help_text="Above 0: others owe them. Below 0: they owe."
     )
+    covered_by = serializers.IntegerField(
+        allow_null=True, help_text="Participant who settles up for them, if any."
+    )
+
+
+class SplitSettledBalanceSerializer(SplitBalanceSerializer):
+    covered_by = None
+    covers = serializers.ListField(
+        child=serializers.IntegerField(),
+        help_text="Participants whose balances are included in this one.",
+    )
 
 
 class SplitTransferSerializer(serializers.Serializer):
@@ -372,7 +409,11 @@ class SplitTransferSerializer(serializers.Serializer):
 class SplitSummarySerializer(serializers.Serializer):
     currency = serializers.CharField()
     total_spent = serializers.DecimalField(max_digits=20, decimal_places=6)
-    balances = SplitBalanceSerializer(many=True)
+    balances = SplitBalanceSerializer(many=True, help_text="Each person's own numbers.")
+    settled_balances = SplitSettledBalanceSerializer(
+        many=True,
+        help_text="Only the people who settle up, combined with everyone they cover.",
+    )
     settle_up = SplitTransferSerializer(
-        many=True, help_text="The fewest payments that settle everyone up."
+        many=True, help_text="The fewest payments that settle everyone up, between the people in `settled_balances`."
     )

@@ -115,6 +115,14 @@ class SplitParticipant(models.Model):
         blank=True,
         verbose_name=_("Claimed at"),
     )
+    covered_by = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="covered_participants",
+        verbose_name=_("Settled by"),
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -196,6 +204,27 @@ class SplitParticipant(models.Model):
             raise ValidationError(
                 _("A non-external participant must be linked to a WYGIWYH user.")
             )
+        self.clean_covered_by()
+
+    def clean_covered_by(self):
+        """One level only, so every balance rolls up to someone who settles for themselves."""
+        if self.covered_by_id is None:
+            return
+        error = None
+        if self.covered_by_id == self.pk:
+            error = _("Someone can't be settled by themselves.")
+        elif self.covered_by.event_id != self.event_id:
+            error = _("Whoever settles must be a participant of this event.")
+        elif self.covered_by.covered_by_id is not None:
+            error = _("%(name)s is already settled by someone else.") % {
+                "name": self.covered_by.name
+            }
+        elif self.pk and self.covered_participants.exists():
+            error = _("%(name)s already settles for other people.") % {
+                "name": self.name
+            }
+        if error:
+            raise ValidationError({"covered_by": error})
 
 
 class SplitExpense(models.Model):
