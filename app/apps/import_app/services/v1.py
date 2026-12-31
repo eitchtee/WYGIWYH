@@ -1,3 +1,4 @@
+import codecs
 import csv
 import hashlib
 import logging
@@ -851,8 +852,13 @@ class ImportService:
             self._file_lines[number] = (",".join(cells), cells)
 
     def _process_csv(self, file_path):
+        encoding = self.settings.encoding
+        # Excel and many banks start UTF-8 files with a BOM; utf-8-sig reads both
+        if codecs.lookup(encoding).name == "utf-8":
+            encoding = "utf-8-sig"
+
         # First pass: count rows, and capture the lines `line` transformations read
-        with open(file_path, "r", encoding=self.settings.encoding) as csv_file:
+        with open(file_path, "r", encoding=encoding) as csv_file:
             lines = self._capture_csv_lines(csv_file)
             # Skip specified number of rows
             for _ in range(self.settings.skip_lines):
@@ -861,7 +867,7 @@ class ImportService:
             reader = csv.DictReader(lines, delimiter=self.settings.delimiter)
             self._update_totals("total", value=sum(1 for _ in reader))
 
-        with open(file_path, "r", encoding=self.settings.encoding) as csv_file:
+        with open(file_path, "r", encoding=encoding) as csv_file:
             # Skip specified number of rows
             for _ in range(self.settings.skip_lines):
                 next(csv_file)
