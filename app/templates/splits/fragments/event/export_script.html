@@ -1,15 +1,15 @@
 {% load i18n %}
 <script>
-  // Renders tagged sections ([data-export]) into one phone-width PNG, then shares (touch devices) or downloads it
+  // Renders tagged sections ([data-export]) into one PNG as wide as its longest row, then shares (touch devices) or downloads it
   async function splitExportImage(button) {
     if (button.disabled) return;
     button.disabled = true;
     document.activeElement?.blur(); // closes the daisyUI dropdown
 
     const card = document.createElement('div');
-    card.className = 'bg-base-200 text-base-content font-mono p-6 flex flex-col gap-4';
-    // Off-screen but laid out, so it renders at a fixed phone-friendly width
-    card.style.cssText = 'position: fixed; left: -10000px; top: 0; width: 480px;';
+    card.className = 'bg-base-200 text-base-content font-mono p-4 flex flex-col gap-4';
+    // Off-screen but laid out; grows with long names so rows stay on one line
+    card.style.cssText = 'position: fixed; left: -10000px; top: 0; width: max-content; min-width: 440px; max-width: 720px;';
 
     for (const name of ['header', ...button.dataset.sections.split(',')]) {
       const source = document.querySelector(`[data-export="${name}"]`);
@@ -27,6 +27,8 @@
     footer.textContent = 'WYGIWYH';
     card.append(footer);
     document.body.append(card);
+    // The capture freezes computed widths and re-renders text slightly wider; without slack, exact-fit rows wrap
+    card.style.width = `${card.offsetWidth + 16}px`;
 
     try {
       const blob = await window.domToBlob(card, {
