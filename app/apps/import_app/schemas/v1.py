@@ -89,13 +89,6 @@ class LineTransformationRule(BaseModel):
     )
 
 
-def _skip_utf8_bom(encoding: str) -> str:
-    """Read UTF-8 files with or without a BOM, which Excel and many banks add."""
-    if encoding.lower().replace("_", "-") in ("utf-8", "utf8"):
-        return "utf-8-sig"
-    return encoding
-
-
 class CSVImportSettings(BaseModel):
     skip_errors: bool = Field(
         default=False,
@@ -103,9 +96,7 @@ class CSVImportSettings(BaseModel):
     )
     file_type: Literal["csv"] = "csv"
     delimiter: str = Field(default=",", description="CSV delimiter character")
-    encoding: str = Field(
-        default="utf-8", description="File encoding", validate_default=True
-    )
+    encoding: str = Field(default="utf-8", description="File encoding")
     skip_lines: int = Field(
         default=0, description="Number of rows to skip at the beginning of the file"
     )
@@ -113,8 +104,6 @@ class CSVImportSettings(BaseModel):
     importing: Literal[
         "transactions", "accounts", "currencies", "categories", "tags", "entities"
     ]
-
-    skip_bom = field_validator("encoding")(_skip_utf8_bom)
 
 
 class ExcelImportSettings(BaseModel):
