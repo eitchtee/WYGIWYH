@@ -29,9 +29,13 @@ def localize_number(value, decimal_places=None):
     except (TypeError, ValueError, DecimalException):
         return value
 
+    if decimal_places is None:
+        # A positive exponent (1.2E+6) means there are no decimals to show
+        decimal_places = max(0, -value.as_tuple().exponent)
+
     return number_format(
         value,
-        decimal_pos=decimal_places or abs(value.as_tuple().exponent),
+        decimal_pos=decimal_places,
         use_l10n=True,
         force_grouping=True,
     )

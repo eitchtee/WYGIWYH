@@ -298,6 +298,28 @@ class CurrencyConverterRatesTests(TestCase):
         )
         self.assertEqual(converted.context["converted_amount"], Decimal("1170"))
 
+    def test_converted_value_uses_the_decimal_places_of_the_currency(self):
+        jpy = Currency.objects.create(code="JPY", name="Yen", decimal_places=0)
+        self._rate(self.usd, jpy, "149.123456789")
+        self._rate(self.usd, self.eur, "0.923456789")
+        self.client.force_login(
+            get_user_model().objects.create_user(
+                email="testuser@test.com", password="testpass123"
+            )
+        )
+
+        for currency, expected in ((jpy, "1,491"), (self.eur, "9.23")):
+            with self.subTest(currency=currency.code):
+                response = self.client.get(
+                    reverse("currency_converter_convert"),
+                    {
+                        "from_value": "10",
+                        "from_currency": self.usd.id,
+                        "to_currency": currency.id,
+                    },
+                )
+                self.assertContains(response, f'value="{expected}"')
+
     def test_value_that_is_not_a_usable_number_converts_to_nothing(self):
         self._rate(self.eur, self.usd, "1.17")
         self.client.force_login(
